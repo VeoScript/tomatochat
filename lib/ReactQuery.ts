@@ -3,7 +3,7 @@ import {
   useInfiniteQuery,
   useMutation,
   useQueryClient
-} from 'react-query'
+} from './reactQueryCompat'
 
 import {
   changeProfile,
@@ -52,7 +52,6 @@ export function useGetUser(email: string) {
     },
     {
       enabled: !!email,
-      refetchInterval: 1000
     }
   )
 }
@@ -72,7 +71,6 @@ export function useGetProfile(userId: string) {
     },
     {
       enabled: !!userId,
-      refetchInterval: 1000
     }
   )
 }
@@ -142,8 +140,7 @@ export function useGetRooms() {
       return (await rooms).json()
     },
     {
-      refetchInterval: 1000,
-      getNextPageParam: (lastPage) => lastPage.nextId ?? false,
+      getNextPageParam: (lastPage) => lastPage.nextId ?? undefined,
     }
   )
 }
@@ -157,7 +154,6 @@ export function useGetRoom(roomSlug: string) {
     },
     {
       enabled: !!roomSlug,
-      refetchInterval: 1000
     }
   )
 }
@@ -166,19 +162,21 @@ export function useGetRoom(roomSlug: string) {
 export function useGetJoinedRooms(userId: string) {
   return useInfiniteQuery(['joined_rooms', userId], 
     async ({ pageParam = '' }) => {
-      const joined_rooms = fetch(`/api/modules/read/joined-rooms?cursor=${ pageParam }`, {
+      const response = await fetch(`/api/modules/read/joined-rooms?cursor=${ pageParam }`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({ userId })
       })
-      return (await joined_rooms).json()
+      if (!response.ok) {
+        throw new Error(`Failed to fetch joined rooms (${response.status})`)
+      }
+      return response.json()
     },
     {
       enabled: !!userId,
-      refetchInterval: 1000,
-      getNextPageParam: (lastPage) => lastPage.nextId ?? false,
+      getNextPageParam: (lastPage) => lastPage.nextId ?? undefined,
     }
   )
 }
@@ -193,7 +191,6 @@ export function useGetJoinedRoom(roomSlug: string) {
     {
       retry: false,
       enabled: !!roomSlug,
-      refetchInterval: 1000
     }
   )
 }
@@ -213,7 +210,6 @@ export function useGetMembers(roomSlug: string) {
     },
     {
       enabled: !!roomSlug,
-      refetchInterval: 1000
     }
   )
 }
@@ -233,12 +229,11 @@ export function useGetChats(roomSlug: string) {
     },
     {
       enabled: !!roomSlug,
-      refetchInterval: 1000,
       select: chats => ({
         pages: [...chats.pages],
         pageParams: [...chats.pageParams].reverse()
       }),
-      getNextPageParam: (lastPage) => lastPage.nextId ?? false
+      getNextPageParam: (lastPage) => lastPage.nextId ?? undefined
     }
   )
 }
@@ -258,8 +253,7 @@ export function useGetUserPosts(userId: string) {
     },
     {
       enabled: !!userId,
-      refetchInterval: 1000,
-      getNextPageParam: (lastPage) => lastPage.nextId ?? false,
+      getNextPageParam: (lastPage) => lastPage.nextId ?? undefined,
     }
   )
 }
@@ -279,7 +273,6 @@ export function useGetUserPost(postId: string) {
     },
     {
       enabled: !!postId,
-      refetchInterval: 1000
     }
   )
 }
@@ -292,8 +285,7 @@ export function useGetNewsFeedPosts() {
       return (await get_newsfeed_posts).json()
     },
     {
-      refetchInterval: 1000,
-      getNextPageParam: (lastPage) => lastPage.nextId ?? false,
+      getNextPageParam: (lastPage) => lastPage.nextId ?? undefined,
     }
   )
 }
@@ -313,8 +305,7 @@ export function useGetPostComments(postId: string) {
     },
     {
       enabled: !!postId,
-      refetchInterval: 1000,
-      getNextPageParam: (lastPage) => lastPage.nextId ?? false,
+      getNextPageParam: (lastPage) => lastPage.nextId ?? undefined,
     }
   )
 }
@@ -334,7 +325,6 @@ export function useGetTotalComments(postId: string) {
     },
     {
       enabled: !!postId,
-      refetchInterval: 1000
     }
   )
 }
@@ -354,8 +344,7 @@ export function useGetBookmarks(userId: string) {
     },
     {
       enabled: !!userId,
-      refetchInterval: 1000,
-      getNextPageParam: (lastPage) => lastPage.nextId ?? false,
+      getNextPageParam: (lastPage) => lastPage.nextId ?? undefined,
     }
   )
 }
@@ -375,8 +364,7 @@ export function useGetFollowers(profileId: string) {
     },
     {
       enabled: !!profileId,
-      refetchInterval: 1000,
-      getNextPageParam: (lastPage) => lastPage.nextId ?? false,
+      getNextPageParam: (lastPage) => lastPage.nextId ?? undefined,
     }
   )
 }
@@ -396,8 +384,7 @@ export function useGetFollowing(profileId: string) {
     },
     {
       enabled: !!profileId,
-      refetchInterval: 1000,
-      getNextPageParam: (lastPage) => lastPage.nextId ?? false,
+      getNextPageParam: (lastPage) => lastPage.nextId ?? undefined,
     }
   )
 }
@@ -489,7 +476,7 @@ export const useCreateRoomMutation = () => {
     }),
     {
       onSuccess: () => {
-        queryClient.invalidateQueries('rooms')
+        queryClient.invalidateQueries({ queryKey: ['rooms'] })
       }
     }
   )
@@ -509,7 +496,7 @@ export const useUpdateRoomMutation = () => {
     }),
     {
       onSuccess: () => {
-        queryClient.invalidateQueries('rooms')
+        queryClient.invalidateQueries({ queryKey: ['rooms'] })
       }
     }
   )
@@ -685,7 +672,9 @@ export const useCreatePost = () => {
       description: _args.description,
       postId: _args.postId,
       userId: _args.userId
-    })
+    }), {
+      meta: { skipGlobalInvalidation: true }
+    }
   )
 }
 
@@ -702,7 +691,9 @@ export const useCreateStory = () => {
   return useMutation((_args: any) => createStory({
       imageUrl: _args.imageUrl,
       postId: _args.postId
-    })
+    }), {
+      meta: { skipGlobalInvalidation: true }
+    }
   )
 }
 

@@ -2,6 +2,9 @@
 
 # dependencies
 /node_modules
+/generated
+/.wrangler
+/.open-next
 /.pnp
 .pnp.js
 

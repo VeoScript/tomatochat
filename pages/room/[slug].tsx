@@ -1,21 +1,17 @@
-import type { GetStaticPaths, GetStaticProps, GetStaticPropsContext, NextPage } from 'next'
+import type { NextPage } from 'next'
 import React from 'react'
 import Head from 'next/head'
 import Router from 'next/router'
+import { useRouter } from 'next/router'
 import MainLayout from '../../layouts/Main'
 import Chats from '../../layouts/Panels/Chats'
 import LoadingPage from '../../layouts/Loading'
 import ErrorPage from '../../layouts/Error'
-import { useSession } from 'next-auth/react'
+import { useSession } from '../../lib/auth-client'
 import { useGetUser } from '../../lib/ReactQuery'
-import prisma from '../../lib/Prisma'
-
-interface IProps {
-  params: any
-  room: any
-}
-
-const RoomSlug: NextPage<IProps> = ({ params, room }) => {
+const RoomSlug: NextPage = () => {
+  const router = useRouter()
+  const roomSlug = typeof router.query.slug === 'string' ? router.query.slug : ''
 
   const { data: session, status } = useSession()
 
@@ -23,7 +19,7 @@ const RoomSlug: NextPage<IProps> = ({ params, room }) => {
 
   const { data: user, isLoading, isError } = useGetUser(email as string)
 
-  if (status === 'loading' || isLoading) {
+  if (!router.isReady || !roomSlug || status === 'loading' || isLoading || !user) {
     return (
       <LoadingPage />
     )
@@ -48,54 +44,13 @@ const RoomSlug: NextPage<IProps> = ({ params, room }) => {
   return (
     <React.Fragment>
       <Head>
-        <title>TomatoChat - {room.name}</title>
+        <title>TomatoChat - {roomSlug}</title>
       </Head>
       <MainLayout user={user}>
-        <Chats user={user} room={params} />
+        <Chats user={user} room={{ slug: roomSlug }} />
       </MainLayout>
     </React.Fragment>
   )
-}
-
-export const getStaticProps: GetStaticProps = async (ctx: GetStaticPropsContext) => {
-  const { params } = ctx
-  const room = await prisma.room.findFirst({
-    where: {
-      slug: String(params?.slug),
-    },
-    select: {
-      id: true,
-      index: true,
-      photo: true,
-      name: true,
-      description: true,
-      privacy: true,
-      slug: true,
-      userId: true
-    }
-  })
-  return {
-    props: {
-      params,
-      room
-    }
-  }
-}
-
-export const getStaticPaths: GetStaticPaths = async () => {
-  const rooms = await prisma.room.findMany({
-    select: {
-      slug: true
-    }
-  })
-  return {
-    paths: rooms.map((room: { slug: string }) => ({
-      params: {
-        slug: room.slug
-      }
-    })),
-    fallback: 'blocking'
-  }
 }
 
 export default RoomSlug

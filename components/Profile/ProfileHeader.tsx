@@ -33,13 +33,13 @@ const ProfileHeader: React.FC<IProps> = ({ user, profile }) => {
         )}
       </div>
       <div className="absolute left-10 -bottom-28 flex w-full">
-        <div className="relative flex w-full max-w-[10rem] overflow-auto">
+        <div className="relative flex w-[9rem] h-[9rem] shrink-0 overflow-visible">
           <Image
             src={profile.image}
             blurDataURL={profile.image}
             width={150}
             height={150}
-            className="flex w-full max-w-[2.5rem] rounded-full object-cover bg-tomato-light dark:bg-tomato-dark-slight"
+            className="block w-[9rem] h-[9rem] rounded-full object-cover bg-tomato-light dark:bg-tomato-dark-slight"
             layout="intrinsic"
             quality={100}
             alt="Profile"
@@ -50,22 +50,20 @@ const ProfileHeader: React.FC<IProps> = ({ user, profile }) => {
         </div>
         <div className="flex flex-row items-start justify-between w-full mr-10 mt-[4rem]">
           <div className="flex flex-col ml-3 space-y-2">
-            <Link href={`/profile/${profile.id}`}>
-              <a className="font-bold text-2xl tracking-tight">{profile.name}</a>
+            <Link
+              href={`/profile/${profile.id}`}
+              className="font-bold text-2xl tracking-tight">
+              {profile.name}
             </Link>
             <div className="flex flex-col">
               <h3 className="inline-flex items-center space-x-1 font-normal text-sm tracking-tight text-zinc-500 dark:text-zinc-400">
                 <RiUserHeartLine />
-                <Link href={`/profile/${profile.id}/followers`}>
-                  <a className="hover:underline">
-                    <span className="font-bold">{profile.followers.length}</span> followers
-                  </a>
+                <Link href={`/profile/${profile.id}/followers`} className="hover:underline">
+                  <span className="font-bold">{profile.followers.length}</span>followers
                 </Link>
                 <span>&bull;</span>
-                <Link href={`/profile/${profile.id}/following`}>
-                  <a className="hover:underline">
-                    <span className="font-bold">{profile.following.length}</span> following
-                  </a>
+                <Link href={`/profile/${profile.id}/following`} className="hover:underline">
+                  <span className="font-bold">{profile.following.length}</span>following
                 </Link>
               </h3>
               {profile.location && (
@@ -107,7 +105,7 @@ const ProfileHeader: React.FC<IProps> = ({ user, profile }) => {
         </div>
       </div>
     </div>
-  )
+  );
 }
 
 export default ProfileHeader

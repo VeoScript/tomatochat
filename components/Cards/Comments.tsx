@@ -105,7 +105,6 @@ const Comments: React.FC<IProps> = ({ post, user, closeModal }) => {
           <div
             id="commentbox"
             className="w-full h-full max-h-[15rem] overflow-y-auto cursor-text whitespace-pre outline-none font-normal text-sm"
-            placeholder="Your comment here..."
             title="Shift+Enter to execute new line."
             contentEditable="true"
             suppressContentEditableWarning

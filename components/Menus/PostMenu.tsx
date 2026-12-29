@@ -40,23 +40,25 @@ const PostMenu: React.FC<IProps> = ({ children, title, user, post }) => {
             <div className="flex w-full overflow-hidden shadow-sm rounded-md ring-1 ring-zinc-300 dark:ring-[#464A4D] bg-white dark:bg-tomato-dark-secondary focus:outline-none">
               <div className="flex flex-col w-full divide-y divide-zinc-300 dark:divide-[#464A4D]">
                 {Router.pathname !== '/profile/[id]/post/[postId]' && (
-                  <Link href={`/profile/${post.user.id}/post/${post.id}`}>
-                    <a
-                      className="inline-flex items-center space-x-2 p-3 font-light text-xs text-left cursor-pointer transition ease-in-out duration-200 hover:bg-zinc-100 dark:hover:bg-[#464A4D]"
-                      onClick={() => {
-                        setIsDropdown(false)
-                      }} 
-                    >
-                      <RiExternalLinkLine className="w-5 h-5 text-zinc-400 transition ease-in-out duration-200 transform hover:scale-90" />
-                      <span>View Post</span>
-                    </a>
+                  <Link
+                    href={`/profile/${post.user.id}/post/${post.id}`}
+                    className="inline-flex items-center space-x-2 p-3 font-light text-xs text-left cursor-pointer transition ease-in-out duration-200 hover:bg-zinc-100 dark:hover:bg-[#464A4D]"
+                    onClick={() => {
+                      setIsDropdown(false)
+                    }}>
+
+                    <RiExternalLinkLine className="w-5 h-5 text-zinc-400 transition ease-in-out duration-200 transform hover:scale-90" />
+                    <span>View Post</span>
+
                   </Link>
                 )}
-                <Link href={`/profile/${post.user.id}/post/${post.id}`}>
-                  <a className="inline-flex items-center space-x-2 p-3 font-light text-xs text-left cursor-pointer transition ease-in-out duration-200 hover:bg-zinc-100 dark:hover:bg-[#464A4D]">
-                    <RiFeedbackLine className="w-5 h-5 text-zinc-400 transition ease-in-out duration-200 transform hover:scale-90" />
-                    <span>Report</span>
-                  </a>
+                <Link
+                  href={`/profile/${post.user.id}/post/${post.id}`}
+                  className="inline-flex items-center space-x-2 p-3 font-light text-xs text-left cursor-pointer transition ease-in-out duration-200 hover:bg-zinc-100 dark:hover:bg-[#464A4D]">
+
+                  <RiFeedbackLine className="w-5 h-5 text-zinc-400 transition ease-in-out duration-200 transform hover:scale-90" />
+                  <span>Report</span>
+
                 </Link>
                 {post.user.id === user.id && (
                   <DeletePost
@@ -70,7 +72,7 @@ const PostMenu: React.FC<IProps> = ({ children, title, user, post }) => {
         </React.Fragment>
       )}
     </React.Fragment>
-  )
+  );
 }
 
 export default PostMenu

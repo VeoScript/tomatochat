@@ -1,5 +1,4 @@
 import type { NextApiRequest, NextApiResponse } from 'next'
-import { Prisma } from '@prisma/client'
 import prisma from '../../../../lib/Prisma'
 import bcrypt from 'bcryptjs'
 
@@ -54,12 +53,10 @@ export default async function handler( req: NextApiRequest, res: NextApiResponse
       res.status(500).json({ error: `Unauthorized` })
     }
   } catch (error) {
-    if (error instanceof Prisma.PrismaClientKnownRequestError) {
-      if (error.code === 'P2002') {
+    if (error instanceof Error && 'code' in error && error.code === 'P2002') {
         res.status(500).json({
           message: `Name is already existed, room cannot be updated using this name.`
         })
-      }
     }
     throw error
   }

@@ -259,7 +259,7 @@ const ProfileSettings: React.FC<IProps> = ({ user, profile }) => {
           </div>
           <div className="flex flex-col w-full space-y-2">
             <h3 className="font-bold text-base">Logged in Account</h3>
-            {profile.accounts[0].provider === 'facebook' && (
+            {profile.accounts[0].providerId === 'facebook' && (
               <div className="flex flex-row items-center w-full px-5 py-3 space-x-2 rounded-xl bg-white">
                 <RiFacebookCircleFill className="w-10 h-10 fill-current text-blue-600" />
                 <h3 className="font-light text-sm text-tomato-dark">
@@ -267,7 +267,7 @@ const ProfileSettings: React.FC<IProps> = ({ user, profile }) => {
                 </h3>
               </div>
             )}
-            {profile.accounts[0].provider === 'google' && (
+            {profile.accounts[0].providerId === 'google' && (
               <div className="flex flex-row items-center w-full px-5 py-3 space-x-2 rounded-xl bg-white">
                 <FcGoogle className="w-10 h-10" />
                 <h3 className="font-light text-sm text-tomato-dark">

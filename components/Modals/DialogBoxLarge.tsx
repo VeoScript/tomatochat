@@ -1,9 +1,9 @@
 import React from 'react'
-import { Dialog } from '@headlessui/react'
+import { Dialog, DialogBackdrop } from '@headlessui/react'
 import { RiCloseLine } from 'react-icons/ri'
 
 interface IProps {
-  children: any
+  children?: React.ReactNode
   isOpen: any
   openModal: any
   closeModal: any
@@ -28,7 +28,7 @@ const DialogBoxLarge: React.FC<IProps> = ({ children, button, className, isOpen,
         className="fixed z-30 inset-0 overflow-y-auto"
       >
         <div className="relative flex items-center justify-center min-h-screen">
-          <Dialog.Overlay className="fixed inset-0 bg-zinc-100 dark:bg-tomato-dark bg-opacity-80 dark:bg-opacity-80" />
+          <DialogBackdrop className="fixed inset-0 bg-zinc-100 dark:bg-tomato-dark bg-opacity-80 dark:bg-opacity-80" />
           <button
             title="Close (Esc)"
             type="button"

@@ -13,6 +13,21 @@ interface IProps {
   user: any
 }
 
+type JoinedRoom = {
+  id: string
+  seen: boolean
+  lastChat: string | null
+  lastChatType: string
+  lastSentUserName: string
+  lastSentDate: string
+  room: any
+  index: number
+}
+
+type JoinedRoomPage = {
+  joined_rooms?: JoinedRoom[]
+}
+
 const Rooms: React.FC<IProps> = ({ user }) => {
 
   const seenChat = useSeenChatMutation()
@@ -29,6 +44,8 @@ const Rooms: React.FC<IProps> = ({ user }) => {
   
   const { data: joined_rooms, isLoading, isError, refetch, isFetchingNextPage, fetchNextPage, hasNextPage } = useGetJoinedRooms(userId)
   const { data: searchInbox, isLoading: searchInboxLoading, isError: searchInboxError } = useGetSearchInbox(searchTerm, userId)
+  const joinedRoomPages = (joined_rooms?.pages ?? []) as JoinedRoomPage[]
+  const firstJoinedRoomPage = joinedRoomPages[0]
 
   React.useEffect(() => {
     if (inView && hasNextPage) {
@@ -43,13 +60,10 @@ const Rooms: React.FC<IProps> = ({ user }) => {
           <div className="inline-flex items-center justify-between w-full">
             <h3 className="font-bold">Inbox</h3>
             <span className="inline-flex items-center space-x-2">
-              <Link href="/">
-                <a
-                  title="Home"
-                  className="outline-none"
-                >
-                  <RiHome5Line className={`${pathname === '/' ? 'text-tomato-orange' : 'text-zinc-500'} w-6 h-6 transition ease-in-out duration-200 transform hover:scale-90`} />
-                </a>
+              <Link href="/" title="Home" className="outline-none">
+
+                <RiHome5Line className={`${pathname === '/' ? 'text-tomato-orange' : 'text-zinc-500'} w-6 h-6 transition ease-in-out duration-200 transform hover:scale-90`} />
+
               </Link>
               <button
                 title="Discover"
@@ -64,7 +78,7 @@ const Rooms: React.FC<IProps> = ({ user }) => {
               <CreateRoom user={user} />
             </span>
           </div>
-          {joined_rooms?.pages[0].joined_rooms.length > 0 && (
+          {firstJoinedRoomPage && Array.isArray(firstJoinedRoomPage.joined_rooms) && firstJoinedRoomPage.joined_rooms.length > 0 && (
             <div className="flex justify-center w-full">
               <SearchInbox
                 searchTerm={searchTerm}
@@ -125,7 +139,7 @@ const Rooms: React.FC<IProps> = ({ user }) => {
                           }
                         </div>
                         <div className="block w-full space-y-1">
-                          <div className="inline-flex items-center space-x-2">
+                          <div className="flex items-center space-x-2">
                             <h3 className="font-light text-sm">{ joined_room.room.name }</h3>
                             {joined_room.room.privacy === 'Private' && <RiLockFill className="w-3 h-3 text-tomato-orange" />}
                           </div>
@@ -137,13 +151,13 @@ const Rooms: React.FC<IProps> = ({ user }) => {
                             : (
                                 <React.Fragment>
                                   {(joined_room.lastChatType === 'JOIN' || joined_room.lastChatType === 'IMAGE') && (
-                                    <div className="inline-block text-xs text-zinc-400 line-clamp-2">
+                                    <div className="block w-full text-xs text-zinc-400 line-clamp-2">
                                       { joined_room.lastChat }
                                     </div>
                                   )}
                                   {joined_room.lastChatType === 'NORMAL' && (
-                                    <div className="inline-block text-xs text-zinc-400 line-clamp-2">
-                                      <span className="text-tomato-orange">{ joined_room.lastSentUserName }: &nbsp;</span>
+                                    <div className="block w-full text-xs text-zinc-400 line-clamp-2">
+                                      <span className="text-zinc-400">{ joined_room.lastSentUserName }: &nbsp;</span>
                                       { joined_room.lastChat }
                                     </div>
                                   )}
@@ -190,24 +204,24 @@ const Rooms: React.FC<IProps> = ({ user }) => {
             )}
             {!isLoading && (
               <React.Fragment>
-                {joined_rooms && joined_rooms.pages[0].joined_rooms.length === 0 && (
+                {firstJoinedRoomPage && Array.isArray(firstJoinedRoomPage.joined_rooms) && firstJoinedRoomPage.joined_rooms.length === 0 && (
                   <div className="inline-flex items-center justify-center w-full max-w-full h-full">
                     <div className="flex flex-col items-center w-full space-y-3">
                       <div className="flex flex-col items-center space-y-2 text-zinc-400">
                         <RiChat3Line className="w-14 h-14" />
                         <h3 className="font-light text-xs">Your inbox is empty.</h3>
                       </div>
-                      <Link href="/discover">
-                        <a className="w-[12rem] p-2 rounded-md text-center text-sm text-white bg-tomato-orange transition ease-in-out duration-200 hover:bg-opacity-80">
+                      <Link
+                        href="/discover"
+                        className="w-[12rem] p-2 rounded-md text-center text-sm text-white bg-tomato-orange transition ease-in-out duration-200 hover:bg-opacity-80">
                           Discover
-                        </a>
                       </Link>
                     </div>
                   </div>
                 )}
-                {joined_rooms && joined_rooms.pages.map((page: any, i: number) => (
+                {joinedRoomPages.map((page, i: number) => (
                   <React.Fragment key={i}>
-                    {page.joined_rooms.map((joined_room: { id: string, seen: boolean, lastChat: string, lastChatType: string, lastSentUserName: string, lastSentDate: string, room: any, index: number }) => {
+                    {(Array.isArray(page?.joined_rooms) ? page.joined_rooms : []).map((joined_room: JoinedRoom) => {
                       return (
                         <button
                           key={joined_room.index}
@@ -230,25 +244,25 @@ const Rooms: React.FC<IProps> = ({ user }) => {
                               }
                             </div>
                             <div className="block w-full space-y-1">
-                              <div className="inline-flex items-center space-x-2">
+                              <div className="flex items-center space-x-2">
                                 <h3 className="font-light text-sm">{ joined_room.room.name }</h3>
                                 {joined_room.room.privacy === 'Private' && <RiLockFill className="w-3 h-3 text-tomato-orange" />}
                               </div>
                               {/* check if the last chat is null (if null it will display the room description otherwise, it will displaying the last chat of the room...) */}
                               {joined_room.lastChat === null
                                 ? (
-                                    <h3 className="text-xs text-tomato-orange line-clamp-2">{ joined_room.room.description }</h3>
+                                    <h3 className="text-xs text-zinc-400 line-clamp-2">{ joined_room.room.description }</h3>
                                   )
                                 : (
                                     <React.Fragment>
                                       {(joined_room.lastChatType === 'JOIN' || joined_room.lastChatType === 'IMAGE') && (
-                                        <div className="inline-block text-xs text-zinc-400 line-clamp-2">
+                                        <div className="block w-full text-xs text-zinc-400 line-clamp-2">
                                           { joined_room.lastChat }
                                         </div>
                                       )}
                                       {joined_room.lastChatType === 'NORMAL' && (
-                                        <div className="inline-block text-xs text-zinc-400 line-clamp-2">
-                                          <span className="text-tomato-orange">{ joined_room.lastSentUserName }: &nbsp;</span>
+                                        <div className="block w-full text-xs text-zinc-400 line-clamp-2">
+                                          <span className="text-zinc-400">{ joined_room.lastSentUserName }: &nbsp;</span>
                                           { joined_room.lastChat }
                                         </div>
                                       )}
@@ -286,7 +300,7 @@ const Rooms: React.FC<IProps> = ({ user }) => {
         )}
       </div>
     </div>
-  )
+  );
 }
 
 export default Rooms

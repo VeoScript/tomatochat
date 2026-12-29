@@ -69,22 +69,20 @@ const SearchPeople = () => {
                   <Link
                     key={i}
                     href={`/profile/${user.id}`}
-                  >
-                    <a
-                      className="inline-flex items-center space-x-2 p-2 font-light text-sm text-left cursor-pointer transition ease-in-out duration-200 hover:bg-zinc-100 dark:hover:bg-[#464A4D]"
-                      onClick={() => {
-                        setIsDisplay(false)
-                        setSearchTerm('')
-                      }}
-                    >
-                      <RoomImage src={ user.image } />
-                      <div className="flex flex-col">
-                        <span className="font-normal">{ user.name }</span>
-                        {user.username && (
-                          <span>@{ user.username }</span>
-                        )}
-                      </div>
-                    </a>
+                    className="inline-flex items-center space-x-2 p-2 font-light text-sm text-left cursor-pointer transition ease-in-out duration-200 hover:bg-zinc-100 dark:hover:bg-[#464A4D]"
+                    onClick={() => {
+                      setIsDisplay(false)
+                      setSearchTerm('')
+                    }}>
+
+                    <RoomImage src={ user.image } />
+                    <div className="flex flex-col">
+                      <span className="font-normal">{ user.name }</span>
+                      {user.username && (
+                        <span>@{ user.username }</span>
+                      )}
+                    </div>
+
                   </Link>
                 ))}
               </div>
@@ -93,7 +91,7 @@ const SearchPeople = () => {
         </React.Fragment>
       )}
     </React.Fragment>
-  )
+  );
 }
 
 export default SearchPeople

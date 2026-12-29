@@ -31,14 +31,12 @@ const MainLayout: React.FC<IProps> = ({ user, children }) => {
             <SearchPeople />
           </div>
           <div className="flex items-center justify-center w-full">
-            <Link href="/">
-              <a className="flex">
+            <Link href="/" className="flex">
                 <TomatoChatLogo
                   width={30}
                   height={30}
                   fontSize="text-2xl"
                 />
-              </a>
             </Link>
           </div>
           <div className="flex items-center justify-end w-full">

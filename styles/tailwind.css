@@ -1,6 +1,5 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@config "../tailwind.config.js";
+@import "tailwindcss";
 
 @layer components {
   .back-shadow {
@@ -16,7 +15,7 @@
   content: "Unfollow";
 }
 
-[contenteditable][placeholder]:empty:before {
-  content: attr(placeholder);
+[contenteditable][data-placeholder]:empty:before {
+  content: attr(data-placeholder);
   color: #999999;
 }

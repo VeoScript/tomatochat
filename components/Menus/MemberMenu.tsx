@@ -41,16 +41,16 @@ const MemberMenu: React.FC<IProps> = ({ room, children, role, title, memberUserI
           <div className="absolute right-0 z-20 w-48">
             <div className="flex w-full overflow-hidden shadow-sm rounded-md ring-1 ring-zinc-300 dark:ring-[#464A4D] bg-white dark:bg-tomato-dark-secondary focus:outline-none">
               <div className="flex flex-col w-full divide-y divide-zinc-300 dark:divide-[#464A4D]">
-                <Link href={`/profile/${memberUserId}`}>
-                  <a
-                    className="inline-flex items-center space-x-2 p-3 font-light text-xs text-left cursor-pointer transition ease-in-out duration-200 hover:bg-zinc-100 dark:hover:bg-[#464A4D]"
-                    onClick={() => {
-                      setIsDropdown(false)
-                    }} 
-                  >
-                    <RiUser3Line className="w-5 h-5 text-zinc-400 transition ease-in-out duration-200 transform hover:scale-90" />
-                    <span>View Profile</span>
-                  </a>
+                <Link
+                  href={`/profile/${memberUserId}`}
+                  className="inline-flex items-center space-x-2 p-3 font-light text-xs text-left cursor-pointer transition ease-in-out duration-200 hover:bg-zinc-100 dark:hover:bg-[#464A4D]"
+                  onClick={() => {
+                    setIsDropdown(false)
+                  }}>
+
+                  <RiUser3Line className="w-5 h-5 text-zinc-400 transition ease-in-out duration-200 transform hover:scale-90" />
+                  <span>View Profile</span>
+
                 </Link>
                 {(role === 'ADMIN') && (
                   <React.Fragment>
@@ -76,7 +76,7 @@ const MemberMenu: React.FC<IProps> = ({ room, children, role, title, memberUserI
         </React.Fragment>
       )}
     </React.Fragment>
-  )
+  );
 }
 
 export default MemberMenu

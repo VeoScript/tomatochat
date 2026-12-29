@@ -142,68 +142,86 @@ const ProfileInfoCard: React.FC<IProps> = ({ user, profile }) => {
           </p>
         )}
         {profile.facebook && (
-          <Link href={`https://www.facebook.com/${profile.facebook}`}>
-            <a className="flex items-center space-x-2 hover:text-zinc-400 dark:hover:text-tomato-orange" target="_blank">
-              <Facebook className="w-4 h-4 fill-current text-zinc-500" />
-              <span className="font-normal text-sm">
-                @{profile.facebook}
-              </span>
-            </a>
+          <Link
+            href={`https://www.facebook.com/${profile.facebook}`}
+            className="flex items-center space-x-2 hover:text-zinc-400 dark:hover:text-tomato-orange"
+            target="_blank">
+
+            <Facebook className="w-4 h-4 fill-current text-zinc-500" />
+            <span className="font-normal text-sm">
+              @{profile.facebook}
+            </span>
+
           </Link>
         )}
         {profile.instagram && (
-          <Link href={`https://www.instagram.com/${profile.instagram}`}>
-            <a className="flex items-center space-x-2 hover:text-zinc-400 dark:hover:text-tomato-orange" target="_blank">
-              <Instagram className="w-4 h-4 fill-current text-zinc-500" />
-              <span className="font-normal text-sm">
-                @{profile.instagram}
-              </span>
-            </a>
+          <Link
+            href={`https://www.instagram.com/${profile.instagram}`}
+            className="flex items-center space-x-2 hover:text-zinc-400 dark:hover:text-tomato-orange"
+            target="_blank">
+
+            <Instagram className="w-4 h-4 fill-current text-zinc-500" />
+            <span className="font-normal text-sm">
+              @{profile.instagram}
+            </span>
+
           </Link>
         )}
         {profile.twitter && (
-          <Link href={`https://www.twitter.com/${profile.twitter}`}>
-            <a className="flex items-center space-x-2 hover:text-zinc-400 dark:hover:text-tomato-orange" target="_blank">
-              <Twitter className="w-4 h-4 fill-current text-zinc-500" />
-              <span className="font-normal text-sm">
-                @{profile.twitter}
-              </span>
-            </a>
+          <Link
+            href={`https://www.twitter.com/${profile.twitter}`}
+            className="flex items-center space-x-2 hover:text-zinc-400 dark:hover:text-tomato-orange"
+            target="_blank">
+
+            <Twitter className="w-4 h-4 fill-current text-zinc-500" />
+            <span className="font-normal text-sm">
+              @{profile.twitter}
+            </span>
+
           </Link>
         )}
         {profile.tiktok && (
-          <Link href={`https://www.tiktok.com/${profile.tiktok}`}>
-            <a className="flex items-center space-x-2 hover:text-zinc-400 dark:hover:text-tomato-orange" target="_blank">
-              <TikTok className="w-4 h-4 fill-current text-zinc-500" />
-              <span className="font-normal text-sm">
-                @{profile.tiktok}
-              </span>
-            </a>
+          <Link
+            href={`https://www.tiktok.com/${profile.tiktok}`}
+            className="flex items-center space-x-2 hover:text-zinc-400 dark:hover:text-tomato-orange"
+            target="_blank">
+
+            <TikTok className="w-4 h-4 fill-current text-zinc-500" />
+            <span className="font-normal text-sm">
+              @{profile.tiktok}
+            </span>
+
           </Link>
         )}
         {profile.linkedin && (
-          <Link href={`${profile.linkedin}`}>
-            <a className="flex items-center space-x-2 hover:text-zinc-400 dark:hover:text-tomato-orange" target="_blank">
-              <RiLinkedinFill className="w-4 h-4 fill-current text-zinc-500" />
-              <span className="font-normal text-sm">
-                LinkedIn
-              </span>
-            </a>
+          <Link
+            href={`${profile.linkedin}`}
+            className="flex items-center space-x-2 hover:text-zinc-400 dark:hover:text-tomato-orange"
+            target="_blank">
+
+            <RiLinkedinFill className="w-4 h-4 fill-current text-zinc-500" />
+            <span className="font-normal text-sm">
+              LinkedIn
+            </span>
+
           </Link>
         )}
         {profile.youtube && (
-          <Link href={`${profile.youtube}`}>
-            <a className="flex items-center space-x-2 hover:text-zinc-400 dark:hover:text-tomato-orange" target="_blank">
-              <Youtube className="w-4 h-4 fill-current text-zinc-500" />
-              <span className="font-normal text-sm">
-                YouTube
-              </span>
-            </a>
+          <Link
+            href={`${profile.youtube}`}
+            className="flex items-center space-x-2 hover:text-zinc-400 dark:hover:text-tomato-orange"
+            target="_blank">
+
+            <Youtube className="w-4 h-4 fill-current text-zinc-500" />
+            <span className="font-normal text-sm">
+              YouTube
+            </span>
+
           </Link>
         )}
       </div>
     </div>
-  )
+  );
 }
 
 export default ProfileInfoCard

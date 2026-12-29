@@ -11,7 +11,7 @@ const Seeners: React.FC<IProps> = ({ src }) => {
       src={src}
       width={17}
       height={17}
-      className="flex max-w-[2.5rem] h-full max-h-[3rem] rounded-full object-cover bg-white dark:bg-[#161818]"
+      className="block w-[17px] h-[17px] shrink-0 rounded-full object-cover bg-white dark:bg-[#161818]"
       layout="intrinsic"
       quality={100}
       alt="Profile"

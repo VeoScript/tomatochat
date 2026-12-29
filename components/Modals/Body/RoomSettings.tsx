@@ -7,6 +7,7 @@ import RoomImage from '../../Images/RoomImage'
 import { toast } from 'react-hot-toast'
 import { useForm } from 'react-hook-form'
 import { useUpdateRoomMutation, useSendChatJoinMutation, useLastChatMutation } from '../../../lib/ReactQuery'
+import { uploadImageToImgBB } from '../../../lib/ImgBB'
 import { RiSettingsLine, RiCameraFill , RiText, RiAlignRight, RiKey2Line, RiCloseLine } from 'react-icons/ri'
 
 interface IProps {
@@ -80,19 +81,6 @@ const RoomSettings: React.FC<IProps> = ({ room, user }) => {
         return
       }
 
-      if(e.target.files[0].size > 2097152) {
-        setImageUploaded('')
-        setPreviewImage('')
-        toast.custom((trigger) => (
-          <CustomToaster
-            toast={toast}
-            trigger={trigger}
-            type={'Info'}
-            message={'Selected photo size exceeds 2 MB. Choose another one.'}
-          />
-        ))
-        return
-      }
 
       reader.onloadend = function () {
         setPreviewImage(reader.result)
@@ -124,17 +112,7 @@ const RoomSettings: React.FC<IProps> = ({ room, user }) => {
 
       // check if there is selected photo, hence it will upload it to the gallery hosting
       if (imageUploaded || previewImage) {
-        const body = new FormData()
-        body.append('image', imageUploaded)
-
-        await fetch(`https://api.imgbb.com/1/upload?key=${process.env.IMGBB_API}`, {
-          method: 'POST',
-          body: body
-        })
-        .then((response) => response.json())
-        .then((result) => {
-          photo = result.data.url
-        })
+        photo = await uploadImageToImgBB(imageUploaded)
         .catch(() => {
           console.error('Upload Failed')
         })
