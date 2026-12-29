@@ -407,7 +407,7 @@ export const createStory = (_args: any) => {
 }
 
 // API-ROUTE FOR LIKING THE POST
-export const likePost = (_args: { postId: string, userId: string }) => {
+export const likePost = (_args: { postId: string; userId: string }) => {
   return fetch('/api/modules/create/reactions/like', {
     method: 'POST',
     headers: {
@@ -421,7 +421,7 @@ export const likePost = (_args: { postId: string, userId: string }) => {
 }
 
 // API-ROUTE FOR UNLIKING THE POST
-export const unlikePost = (_args: { postId: string, userId: string }) => {
+export const unlikePost = (_args: { postId: string; userId: string }) => {
   return fetch('/api/modules/create/reactions/unlike', {
     method: 'DELETE',
     headers: {
@@ -435,7 +435,7 @@ export const unlikePost = (_args: { postId: string, userId: string }) => {
 }
 
 // API-ROUTE FOR COMMENTING THE POST
-export const commentPost = (_args: { message: string, postId: string, userId: string }) => {
+export const commentPost = (_args: { message: string; postId: string; userId: string }) => {
   return fetch('/api/modules/create/comment', {
     method: 'POST',
     headers: {
@@ -463,7 +463,7 @@ export const deleteCommentPost = (_args: { commentId: string }) => {
 }
 
 // API-ROUTE FOR ADD POST TO USER BOOKMARKS
-export const addToBookmark = (_args: { postId: string, userId: string }) => {
+export const addToBookmark = (_args: { postId: string; userId: string }) => {
   return fetch('/api/modules/create/bookmark', {
     method: 'POST',
     headers: {
@@ -477,7 +477,7 @@ export const addToBookmark = (_args: { postId: string, userId: string }) => {
 }
 
 // API-ROUTE FOR ADD POST TO USER BOOKMARKS
-export const deleteToBookmark = (_args: { postId: string, userId: string }) => {
+export const deleteToBookmark = (_args: { postId: string; userId: string }) => {
   return fetch('/api/modules/delete/bookmark', {
     method: 'DELETE',
     headers: {
@@ -491,7 +491,7 @@ export const deleteToBookmark = (_args: { postId: string, userId: string }) => {
 }
 
 // API-ROUTE FOR FOLLOW FUNCTION
-export const followUser = (_args: { profileId: string, userId: string }) => {
+export const followUser = (_args: { profileId: string; userId: string }) => {
   return fetch('/api/modules/create/follow', {
     method: 'POST',
     headers: {
@@ -505,7 +505,7 @@ export const followUser = (_args: { profileId: string, userId: string }) => {
 }
 
 // API-ROUTE FOR UNFOLLOW FUNCTION
-export const unfollowUser = (_args: { profileId: string, userId: string }) => {
+export const unfollowUser = (_args: { profileId: string; userId: string }) => {
   return fetch('/api/modules/delete/unfollow', {
     method: 'DELETE',
     headers: {

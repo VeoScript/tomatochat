@@ -7,9 +7,7 @@ const PostIndex: NextPage = () => {
   React.useEffect(() => {
     Router.replace('/')
   }, [])
-  return (
-    <LoadingPage />
-  )
+  return <LoadingPage />
 }
 
 export default PostIndex

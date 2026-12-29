@@ -19,7 +19,9 @@ const LoadingPage = () => {
         <div className="flex flex-col items-center w-full space-y-2">
           <CubeLoader />
           <span className="flex font-poppins text-3xl">
-            <p className="font-rubikglitch text-tomato-red">tomato<span className="text-tomato-orange">chat</span></p>
+            <p className="font-rubikglitch text-tomato-red">
+              tomato<span className="text-tomato-orange">chat</span>
+            </p>
           </span>
           <span className="font-light">Loading...</span>
         </div>

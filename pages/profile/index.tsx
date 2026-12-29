@@ -7,9 +7,7 @@ const ProfileIndex: NextPage = () => {
   React.useEffect(() => {
     Router.replace('/')
   }, [])
-  return (
-    <LoadingPage />
-  )
+  return <LoadingPage />
 }
 
 export default ProfileIndex

@@ -3,10 +3,21 @@ import ProfileInfoCard from './ProfileInfoCard'
 import Spinner from '../../utils/Spinner'
 import CustomToaster from '../CustomToaster'
 import { toast } from 'react-hot-toast'
-import { useChangeUserAccountMutation, useAddUserHobbiesMutation, useDeleteUserHobbiesMutation } from '../../lib/ReactQuery'
+import {
+  useChangeUserAccountMutation,
+  useAddUserHobbiesMutation,
+  useDeleteUserHobbiesMutation
+} from '../../lib/ReactQuery'
 import { useForm } from 'react-hook-form'
 import { FcGoogle } from 'react-icons/fc'
-import { RiUserLine, RiMapPinLine, RiLink, RiMailLine, RiFacebookCircleFill, RiCloseLine } from 'react-icons/ri'
+import {
+  RiUserLine,
+  RiMapPinLine,
+  RiLink,
+  RiMailLine,
+  RiFacebookCircleFill,
+  RiCloseLine
+} from 'react-icons/ri'
 
 import { hobbies } from '../../mock/hobbies'
 
@@ -23,7 +34,6 @@ interface AccountSettingFormData {
 }
 
 const ProfileSettings: React.FC<IProps> = ({ user, profile }) => {
-
   const changeUserAccountMutation = useChangeUserAccountMutation()
   const addUserHobbiesMutation = useAddUserHobbiesMutation()
   const deleteUserHobbiesMutation = useDeleteUserHobbiesMutation()
@@ -33,9 +43,7 @@ const ProfileSettings: React.FC<IProps> = ({ user, profile }) => {
   const {
     handleSubmit: handleSubmitAccountSetting,
     register: registerAccountSetting,
-    formState: {
-      isSubmitting: isSubmittingAccountSetting
-    }
+    formState: { isSubmitting: isSubmittingAccountSetting }
   } = useForm<AccountSettingFormData>({
     defaultValues: {
       name: user.name,
@@ -47,39 +55,41 @@ const ProfileSettings: React.FC<IProps> = ({ user, profile }) => {
 
   const {
     handleSubmit: handleSubmitHobbies,
-    formState: {
-      isSubmitting: isSubmittingHobbies
-    }
+    formState: { isSubmitting: isSubmittingHobbies }
   } = useForm()
 
   const onSaveAccountSetting = async (formData: AccountSettingFormData) => {
-    await changeUserAccountMutation.mutateAsync({
-      userId: user.id,
-      name: formData.name,
-      location: formData.location,
-      username: formData.username
-    },
-    {
-      onError: (error) => {
-        console.error(error)
+    await changeUserAccountMutation.mutateAsync(
+      {
+        userId: user.id,
+        name: formData.name,
+        location: formData.location,
+        username: formData.username
       },
-      onSuccess: () => {
-        toast.custom((trigger) => (
-          <CustomToaster
-            toast={toast}
-            trigger={trigger}
-            type={'Success'}
-            message={'Your account is updated successfully.'}
-          />
-        ))
+      {
+        onError: (error) => {
+          console.error(error)
+        },
+        onSuccess: () => {
+          toast.custom((trigger) => (
+            <CustomToaster
+              toast={toast}
+              trigger={trigger}
+              type={'Success'}
+              message={'Your account is updated successfully.'}
+            />
+          ))
+        }
       }
-    })
+    )
   }
 
   const onAddHobby = async () => {
     const seletedHobby = String(addedHobbies[0].name)
 
-    const checkExistingHobbies = profile.hobbies.some((hobby: { name: string }) => hobby.name === seletedHobby)
+    const checkExistingHobbies = profile.hobbies.some(
+      (hobby: { name: string }) => hobby.name === seletedHobby
+    )
 
     if (checkExistingHobbies) {
       toast.custom((trigger) => (
@@ -91,30 +101,34 @@ const ProfileSettings: React.FC<IProps> = ({ user, profile }) => {
         />
       ))
     } else {
-      await addUserHobbiesMutation.mutateAsync({
-        hobbyName: seletedHobby,
-        userId: user.id
-      },
-      {
-        onError: (error) => {
-          console.error(error)
+      await addUserHobbiesMutation.mutateAsync(
+        {
+          hobbyName: seletedHobby,
+          userId: user.id
+        },
+        {
+          onError: (error) => {
+            console.error(error)
+          }
         }
-      })
+      )
     }
   }
 
   return (
     <div className="relative flex flex-row items-start w-full max-w-full mt-[9rem] mb-[1rem] space-x-3">
-      <ProfileInfoCard
-        user={user}
-        profile={profile}
-      />
+      <ProfileInfoCard user={user} profile={profile} />
       <div className="inline-flex w-full max-w-full h-full overflow-hidden">
         <div className="flex flex-col items-center justify-start w-full max-w-full h-full space-y-5">
-          <form onSubmit={handleSubmitAccountSetting(onSaveAccountSetting)} className="flex flex-col w-full space-y-2">
+          <form
+            onSubmit={handleSubmitAccountSetting(onSaveAccountSetting)}
+            className="flex flex-col w-full space-y-2"
+          >
             <h3 className="font-bold text-base">Account Settings</h3>
             <div className="flex flex-col w-full space-y-2">
-              <label htmlFor="name" className="font-light text-xs text-neutral-400 ml-1">Name</label>
+              <label htmlFor="name" className="font-light text-xs text-neutral-400 ml-1">
+                Name
+              </label>
               <span className="inline-flex items-center w-full px-3 py-2 space-x-2 rounded-lg text-zinc-800 dark:text-zinc-100 bg-tomato-light dark:bg-tomato-dark-secondary border border-transparent focus-within:border-tomato-orange">
                 <input
                   id="name"
@@ -127,7 +141,9 @@ const ProfileSettings: React.FC<IProps> = ({ user, profile }) => {
               </span>
             </div>
             <div className="flex flex-col w-full space-y-2">
-              <label htmlFor="name" className="font-light text-xs text-neutral-400 ml-1">Location</label>
+              <label htmlFor="name" className="font-light text-xs text-neutral-400 ml-1">
+                Location
+              </label>
               <span className="inline-flex items-center w-full px-3 py-2 space-x-2 rounded-lg text-zinc-800 dark:text-zinc-100 bg-tomato-light dark:bg-tomato-dark-secondary border border-transparent focus-within:border-tomato-orange">
                 <input
                   id="name"
@@ -140,7 +156,9 @@ const ProfileSettings: React.FC<IProps> = ({ user, profile }) => {
               </span>
             </div>
             <div className="flex flex-col w-full space-y-2">
-              <label htmlFor="name" className="font-light text-xs text-neutral-400 ml-1">Username</label>
+              <label htmlFor="name" className="font-light text-xs text-neutral-400 ml-1">
+                Username
+              </label>
               <span className="inline-flex items-center w-full px-3 py-2 space-x-2 rounded-lg text-zinc-800 dark:text-zinc-100 bg-tomato-light dark:bg-tomato-dark-secondary border border-transparent focus-within:border-tomato-orange">
                 <input
                   id="name"
@@ -153,7 +171,9 @@ const ProfileSettings: React.FC<IProps> = ({ user, profile }) => {
               </span>
             </div>
             <div className="flex flex-col w-full space-y-2">
-              <label htmlFor="email" className="font-light text-xs text-neutral-400 ml-1">Email</label>
+              <label htmlFor="email" className="font-light text-xs text-neutral-400 ml-1">
+                Email
+              </label>
               <span className="inline-flex items-center w-full px-3 py-2 space-x-2 rounded-lg text-zinc-800 dark:text-zinc-100 bg-tomato-light dark:bg-tomato-dark-secondary border border-transparent focus-within:border-tomato-orange">
                 <input
                   id="email"
@@ -168,11 +188,7 @@ const ProfileSettings: React.FC<IProps> = ({ user, profile }) => {
             <div className="flex pt-3 w-full">
               {isSubmittingAccountSetting && (
                 <div className="inline-flex items-center justify-center w-full space-x-2 p-2 cursor-wait rounded-md text-sm text-white bg-tomato-orange bg-opacity-80">
-                  <Spinner
-                    width={20}
-                    height={20}
-                    color={'#FFFFFF'}
-                  />
+                  <Spinner width={20} height={20} color={'#FFFFFF'} />
                   <span className="font-light">Saving...</span>
                 </div>
               )}
@@ -196,17 +212,16 @@ const ProfileSettings: React.FC<IProps> = ({ user, profile }) => {
                   id="hobbies"
                   className="w-full outline-none cursor-pointer bg-transparent text-sm"
                   onChange={(e) => {
-                    setAddedHobbies([{
-                      name: e.currentTarget.value
-                    }])
+                    setAddedHobbies([
+                      {
+                        name: e.currentTarget.value
+                      }
+                    ])
                   }}
                 >
-                  <option
-                    value=""
-                    className="bg-white dark:bg-tomato-dark-slight"
-                  ></option>
+                  <option value="" className="bg-white dark:bg-tomato-dark-slight"></option>
                   {hobbies.map((hobby: { name: string }, i: number) => (
-                    <option 
+                    <option
                       key={i}
                       className="bg-white dark:bg-tomato-dark-slight"
                       value={`${hobby.name}`}
@@ -236,7 +251,7 @@ const ProfileSettings: React.FC<IProps> = ({ user, profile }) => {
               </span>
             </div>
             <div className="inline w-full">
-              {profile.hobbies.map((hobby: { id: string, name: string }) => (
+              {profile.hobbies.map((hobby: { id: string; name: string }) => (
                 <p
                   key={hobby.id}
                   className="inline-flex items-center justify-between mx-0.5 my-0.5 px-3 py-1 space-x-1 rounded-full text-xs text-center text-white cursor-default bg-tomato-orange"

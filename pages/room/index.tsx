@@ -7,9 +7,7 @@ const RoomIndex: NextPage = () => {
   React.useEffect(() => {
     Router.replace('/')
   }, [])
-  return (
-    <LoadingPage />
-  )
+  return <LoadingPage />
 }
 
 export default RoomIndex

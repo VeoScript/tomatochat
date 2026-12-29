@@ -8,6 +8,9 @@
     "prebuild": "prisma generate",
     "build": "NEXT_PRIVATE_BUILD_WORKER=1 next build --turbopack",
     "start": "BETTER_AUTH_URL=http://localhost:8787 opennextjs-cloudflare build && BETTER_AUTH_URL=http://localhost:8787 opennextjs-cloudflare preview",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "postinstall": "prisma generate",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
@@ -45,11 +48,14 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "eslint": "^10.17.0",
     "postcss": "^8.5.35",
+    "prettier": "^3.10.3",
     "prisma": "^7.10.1",
     "tailwind-scrollbar": "^4.0.2",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
+    "typescript-eslint": "^8.79.0",
     "wrangler": "^4.68.1"
   }
 }

@@ -2,7 +2,7 @@ import type { NextApiRequest, NextApiResponse } from 'next'
 import prisma from '../../../../lib/Prisma'
 import bcrypt from 'bcryptjs'
 
-export default async function handler( req: NextApiRequest, res: NextApiResponse) {
+export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   try {
     if (req.method === 'POST') {
       const date = new Date()
@@ -31,7 +31,7 @@ export default async function handler( req: NextApiRequest, res: NextApiResponse
       } else {
         passcodeDecide = null // kung ang privacy is public - (return password to null)...
       }
-      
+
       await prisma.room.update({
         where: {
           slug: req.body.roomSlug
@@ -54,9 +54,9 @@ export default async function handler( req: NextApiRequest, res: NextApiResponse
     }
   } catch (error) {
     if (error instanceof Error && 'code' in error && error.code === 'P2002') {
-        res.status(500).json({
-          message: `Name is already existed, room cannot be updated using this name.`
-        })
+      res.status(500).json({
+        message: `Name is already existed, room cannot be updated using this name.`
+      })
     }
     throw error
   }

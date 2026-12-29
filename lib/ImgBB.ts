@@ -18,7 +18,7 @@ async function upload(file: Blob, apiKey: string): Promise<string> {
     method: 'POST',
     body
   })
-  const result = await response.json() as ImgBBUploadResponse
+  const result = (await response.json()) as ImgBBUploadResponse
 
   if (!response.ok || !result.success || !result.data?.url) {
     throw new Error(result.error?.message ?? 'ImgBB upload failed')

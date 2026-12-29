@@ -12,6 +12,7 @@ TomatoChat - Aesthetic social media with messenger featuring minimal designs. <b
 Discover the world of simplicity.
 
 ## Technologies Used
+
 - NextJS
 - Prisma
 - React Query w/ Infinite Scroll

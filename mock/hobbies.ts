@@ -25,5 +25,5 @@ export const hobbies = [
   },
   {
     name: 'Listening to Music'
-  },
+  }
 ]

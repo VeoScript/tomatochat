@@ -8,10 +8,11 @@ const client = createAuthClient({
 })
 
 export const authClient = client
-export const signIn = (provider: string) => client.signIn.social({
-  provider,
-  callbackURL: '/'
-})
+export const signIn = (provider: string) =>
+  client.signIn.social({
+    provider,
+    callbackURL: '/'
+  })
 export const signOut = () => client.signOut()
 
 export function useSession() {
@@ -24,11 +25,7 @@ export function useSession() {
           expires: result.data.session.expiresAt.toISOString()
         }
       : null,
-    status: result.isPending
-      ? 'loading'
-      : result.data
-        ? 'authenticated'
-        : 'unauthenticated',
+    status: result.isPending ? 'loading' : result.data ? 'authenticated' : 'unauthenticated',
     error: result.error
   } as const
 }

@@ -8,10 +8,9 @@ interface IProps {
 }
 
 const SearchInbox: React.FC<IProps> = ({ searchTerm, setSearchTerm, setIsDisplay }) => {
-
   const handleChange = async (e: { target: { value: any } }) => {
     setSearchTerm(e.target.value)
-    if(!e.target.value) {
+    if (!e.target.value) {
       setIsDisplay(false)
     } else {
       setIsDisplay(true)

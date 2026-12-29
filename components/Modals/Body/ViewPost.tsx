@@ -38,24 +38,18 @@ const ViewPost: React.FC<IProps> = ({ post, user, commentDisplaySmall }) => {
     <Fragment>
       {commentDisplaySmall === true && (
         <>
-          {post.stories.length === 0
-            ? <TextDisplay
-                post={post} 
-                user={user}
-              />
-            : <TextStoriesDisplay
-                post={post} 
-                user={user}
-                stories={post.stories}
-              />
-          }
+          {post.stories.length === 0 ? (
+            <TextDisplay post={post} user={user} />
+          ) : (
+            <TextStoriesDisplay post={post} user={user} stories={post.stories} />
+          )}
         </>
       )}
       {commentDisplaySmall === false && (
         <Swiper className="w-full h-full max-h-[20rem] overflow-auto rounded-xl">
           {post.stories.map((story: any, i: number) => (
             <SwiperSlide key={i}>
-              <PhotoDisplay 
+              <PhotoDisplay
                 post={post}
                 user={user}
                 story={story}
@@ -80,13 +74,18 @@ const PhotoDisplay: React.FC<ViewStoryProps> = ({ post, user, story, stories, st
   function closeModal() {
     setIsOpen(false)
     if (Router.pathname === '/') Router.push(`/`, undefined, { shallow: true })
-    if (Router.pathname === '/profile/[id]') return Router.push(`/profile/${post.user.id}`, undefined, { shallow: true })
+    if (Router.pathname === '/profile/[id]')
+      return Router.push(`/profile/${post.user.id}`, undefined, { shallow: true })
   }
 
   function openModal() {
     setCurrentStoryIndex(storyIndex)
-    if (Router.pathname === '/') Router.push(`?post=${post.id}`, `/profile/${post.user.id}/post/${post.id}`, { shallow: true })
-    if (Router.pathname === '/profile/[id]') Router.push(`?post=${post.id}`, `/profile/${post.user.id}/?post=${post.id}`, { shallow: true })
+    if (Router.pathname === '/')
+      Router.push(`?post=${post.id}`, `/profile/${post.user.id}/post/${post.id}`, { shallow: true })
+    if (Router.pathname === '/profile/[id]')
+      Router.push(`?post=${post.id}`, `/profile/${post.user.id}/?post=${post.id}`, {
+        shallow: true
+      })
     setIsOpen(true)
   }
 
@@ -114,7 +113,7 @@ const PhotoDisplay: React.FC<ViewStoryProps> = ({ post, user, story, stories, st
           width={100}
           height={100}
           quality={100}
-          objectFit='cover'
+          objectFit="cover"
           alt="Post Image"
         />
       }
@@ -161,12 +160,7 @@ const PhotoDisplay: React.FC<ViewStoryProps> = ({ post, user, story, stories, st
           )}
         </div>
         <div className="flex w-full lg:w-1/3 min-h-0 max-h-[22rem] overflow-y-auto">
-          <Comments
-            post={post}
-            user={user}
-            withImage={true}
-            closeModal={closeModal}
-          />
+          <Comments post={post} user={user} withImage={true} closeModal={closeModal} />
         </div>
       </div>
     </DialogBox>
@@ -180,12 +174,17 @@ const TextStoriesDisplay: React.FC<ViewTextStoriesProps> = ({ post, user, storie
   function closeModal() {
     setIsOpen(false)
     if (Router.pathname === '/') Router.push(`/`, undefined, { shallow: true })
-    if (Router.pathname === '/profile/[id]') return Router.push(`/profile/${post.user.id}`, undefined, { shallow: true })
+    if (Router.pathname === '/profile/[id]')
+      return Router.push(`/profile/${post.user.id}`, undefined, { shallow: true })
   }
 
   function openModal() {
-    if (Router.pathname === '/') Router.push(`?post=${post.id}`, `/profile/${post.user.id}/post/${post.id}`, { shallow: true })
-    if (Router.pathname === '/profile/[id]') Router.push(`?post=${post.id}`, `/profile/${post.user.id}/?post=${post.id}`, { shallow: true })
+    if (Router.pathname === '/')
+      Router.push(`?post=${post.id}`, `/profile/${post.user.id}/post/${post.id}`, { shallow: true })
+    if (Router.pathname === '/profile/[id]')
+      Router.push(`?post=${post.id}`, `/profile/${post.user.id}/?post=${post.id}`, {
+        shallow: true
+      })
     setIsOpen(true)
   }
 
@@ -231,19 +230,14 @@ const TextStoriesDisplay: React.FC<ViewTextStoriesProps> = ({ post, user, storie
                 width={100}
                 height={100}
                 quality={100}
-                objectFit='contain'
+                objectFit="contain"
                 alt="Post Image"
               />
             </SwiperSlide>
           ))}
         </Swiper>
         <div className="flex w-full max-w-sm">
-          <Comments
-            post={post}
-            user={user}
-            withImage={true}
-            closeModal={closeModal}
-          />
+          <Comments post={post} user={user} withImage={true} closeModal={closeModal} />
         </div>
       </div>
     </DialogBox>
@@ -257,12 +251,17 @@ const TextDisplay: React.FC<ViewTextProps> = ({ post, user }) => {
   function closeModal() {
     setIsOpen(false)
     if (Router.pathname === '/') Router.push(`/`, undefined, { shallow: true })
-    if (Router.pathname === '/profile/[id]') Router.push(`/profile/${post.user.id}`, undefined, { shallow: true })
+    if (Router.pathname === '/profile/[id]')
+      Router.push(`/profile/${post.user.id}`, undefined, { shallow: true })
   }
 
   function openModal() {
-    if (Router.pathname === '/') Router.push(`?post=${post.id}`, `/profile/${post.user.id}/post/${post.id}`, { shallow: true })
-    if (Router.pathname === '/profile/[id]') Router.push(`?post=${post.id}`, `/profile/${post.user.id}/?post=${post.id}`, { shallow: true })
+    if (Router.pathname === '/')
+      Router.push(`?post=${post.id}`, `/profile/${post.user.id}/post/${post.id}`, { shallow: true })
+    if (Router.pathname === '/profile/[id]')
+      Router.push(`?post=${post.id}`, `/profile/${post.user.id}/?post=${post.id}`, {
+        shallow: true
+      })
     setIsOpen(true)
   }
 
@@ -287,12 +286,7 @@ const TextDisplay: React.FC<ViewTextProps> = ({ post, user }) => {
       <div className="flex flex-col items-start justify-center w-full h-full space-y-5">
         <p className="text-xl break-all whitespace-pre-wrap">{post.description}</p>
         <div className="flex w-full max-w-full">
-          <Comments
-            post={post}
-            user={user}
-            withImage={false}
-            closeModal={closeModal}
-          />
+          <Comments post={post} user={user} withImage={false} closeModal={closeModal} />
         </div>
       </div>
     </DialogBox>

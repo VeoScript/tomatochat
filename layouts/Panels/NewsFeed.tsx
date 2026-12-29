@@ -6,7 +6,7 @@ import PostCardSkeleton from '../../components/SkeletonLoader/PostCardSkeleton'
 import NavBarSearch from '../../components/NavBar/NavBarSearch'
 import { useGetNewsFeedPosts } from '../../lib/ReactQuery'
 import { useInView } from 'react-intersection-observer'
-import {RiEmotionSadLine, RiFilter2Fill } from 'react-icons/ri'
+import { RiEmotionSadLine, RiFilter2Fill } from 'react-icons/ri'
 
 interface IProps {
   user: any
@@ -14,10 +14,17 @@ interface IProps {
 }
 
 const NewsFeed: React.FC<IProps> = ({ user, profile }) => {
-
   const { ref, inView } = useInView()
 
-  const { data: newsfeedPosts, isLoading: newsfeedLoading, isError: newsfeedError, refetch, isFetchingNextPage, fetchNextPage, hasNextPage } = useGetNewsFeedPosts()
+  const {
+    data: newsfeedPosts,
+    isLoading: newsfeedLoading,
+    isError: newsfeedError,
+    refetch,
+    isFetchingNextPage,
+    fetchNextPage,
+    hasNextPage
+  } = useGetNewsFeedPosts()
 
   React.useEffect(() => {
     if (inView && hasNextPage) {
@@ -29,13 +36,8 @@ const NewsFeed: React.FC<IProps> = ({ user, profile }) => {
     <div className="inline-flex w-full max-w-full h-full overflow-hidden">
       <div className="flex flex-col items-center justify-start w-full max-w-full h-full px-0 md:px-4 space-y-2 overflow-y-scroll scroll-smooth scrollbar-thin scrollbar-thumb-zinc-300 dark:scrollbar-thumb-neutral-700 scrollbar-track-transparent">
         <NavBarSearch />
-        <CreatePost
-          user={user}
-          profile={profile}
-        />
-        {newsfeedLoading && (
-          <PostCardSkeleton />
-        )}
+        <CreatePost user={user} profile={profile} />
+        {newsfeedLoading && <PostCardSkeleton />}
         {newsfeedError && (
           <div className="flex flex-col items-center justify-center w-full h-screen space-y-2 text-zinc-400">
             <RiEmotionSadLine className="w-14 h-14 text-tomato-orange text-opacity-50" />
@@ -65,29 +67,21 @@ const NewsFeed: React.FC<IProps> = ({ user, profile }) => {
                 </div>
               </div>
             )}
-            {newsfeedPosts && newsfeedPosts.pages.map((page: any, i: number) => (
-              <React.Fragment key={i}>
-                {page.newsfeed.map((post: any, i: number) => (
-                  <CardPost
-                    key={i}
-                    profile={profile}
-                    user={user}
-                    post={post}                      
-                  />
-                ))}
-              </React.Fragment>
-            ))}
+            {newsfeedPosts &&
+              newsfeedPosts.pages.map((page: any, i: number) => (
+                <React.Fragment key={i}>
+                  {page.newsfeed.map((post: any, i: number) => (
+                    <CardPost key={i} profile={profile} user={user} post={post} />
+                  ))}
+                </React.Fragment>
+              ))}
             <button
               className="flex flex-col items-center justify-center w-full space-y-2"
               ref={ref}
               onClick={() => fetchNextPage()}
               disabled={!hasNextPage || isFetchingNextPage}
             >
-              {isFetchingNextPage
-                ? <PostCardSkeleton />
-                : hasNextPage
-                ? ''
-                : ''}
+              {isFetchingNextPage ? <PostCardSkeleton /> : hasNextPage ? '' : ''}
             </button>
           </React.Fragment>
         )}

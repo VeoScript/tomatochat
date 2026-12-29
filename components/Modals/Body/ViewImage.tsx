@@ -7,7 +7,6 @@ interface IProps {
 }
 
 const ViewImage: React.FC<IProps> = ({ imageURL }) => {
-
   let [viewImageIsOpen, setViewImageIsOpen] = React.useState(false)
 
   const openModal = () => {

@@ -13,12 +13,14 @@ interface IProps {
 }
 
 const DeleteRoom: React.FC<IProps> = ({ room }) => {
-
   const deleteRoom = useDeleteRoom()
 
   let [isOpen, setIsOpen] = React.useState(false)
 
-  const { handleSubmit, formState: { isSubmitting } } = useForm()
+  const {
+    handleSubmit,
+    formState: { isSubmitting }
+  } = useForm()
 
   const openModal = () => {
     setIsOpen(true)
@@ -29,52 +31,54 @@ const DeleteRoom: React.FC<IProps> = ({ room }) => {
   }
 
   const onDeleteRoom = async () => {
-    await deleteRoom.mutateAsync({
-      roomId: String(room.id)
-    }, 
-    {
-      onError() {
-        toast.custom((trigger) => (
-          <CustomToaster
-            toast={toast}
-            trigger={trigger}
-            type={'Error'}
-            message="There is an error while deleting this room. Check your internet"
-          />
-        ))
+    await deleteRoom.mutateAsync(
+      {
+        roomId: String(room.id)
       },
-      onSuccess() {
-        toast.custom((trigger) => (
-          <CustomToaster
-            toast={toast}
-            trigger={trigger}
-            type={'Success'}
-            message="Deleted Successfully."
-          />
-        ))
-        Router.push('/')
+      {
+        onError() {
+          toast.custom((trigger) => (
+            <CustomToaster
+              toast={toast}
+              trigger={trigger}
+              type={'Error'}
+              message="There is an error while deleting this room. Check your internet"
+            />
+          ))
+        },
+        onSuccess() {
+          toast.custom((trigger) => (
+            <CustomToaster
+              toast={toast}
+              trigger={trigger}
+              type={'Success'}
+              message="Deleted Successfully."
+            />
+          ))
+          Router.push('/')
+        }
       }
-    })
+    )
   }
 
   return (
-    <DialogBox 
+    <DialogBox
       title="Delete Room"
-      isOpen={isOpen} 
-      openModal={openModal} 
-      closeModal={closeModal} 
+      isOpen={isOpen}
+      openModal={openModal}
+      closeModal={closeModal}
       className="outline-none flex w-full"
       maxWidth="max-w-md"
       button={
-       <div className="inline-flex items-center w-full space-x-2 p-3 font-light text-xs text-left cursor-pointer text-black dark:text-white hover:bg-red-600 hover:text-tomato-light transition ease-in-out duration-200">
-         <RiDeleteBin6Line className="w-5 h-5 text-zinc-400" />
+        <div className="inline-flex items-center w-full space-x-2 p-3 font-light text-xs text-left cursor-pointer text-black dark:text-white hover:bg-red-600 hover:text-tomato-light transition ease-in-out duration-200">
+          <RiDeleteBin6Line className="w-5 h-5 text-zinc-400" />
           <span>Delete Room</span>
-       </div>
-      } 
+        </div>
+      }
     >
       <div className="flex flex-col items-center justify-center w-full space-y-5 text-sm">
         <p className="inline w-full">
-          Are you sure you want to permanently delete { room.name }? This action cannot be undone.
+          Are you sure you want to permanently delete {room.name}? This action cannot be undone.
         </p>
         <div className="inline-flex items-center w-full space-x-2">
           {!isSubmitting && (
@@ -97,11 +101,7 @@ const DeleteRoom: React.FC<IProps> = ({ room }) => {
           )}
           {isSubmitting && (
             <div className="inline-flex items-center justify-center w-full space-x-2 p-2 cursor-wait rounded-md text-sm text-white bg-red-600 bg-opacity-80">
-              <Spinner
-                width={20}
-                height={20}
-                color={'#FFFFFF'}
-              />
+              <Spinner width={20} height={20} color={'#FFFFFF'} />
               <span className="font-light">Loading...</span>
             </div>
           )}

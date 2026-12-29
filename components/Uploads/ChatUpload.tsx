@@ -7,7 +7,6 @@ interface IProps {
 }
 
 const ChatUpload: React.FC<IProps> = ({ handleAddImage, disabled = false }) => {
-
   return (
     <React.Fragment>
       <label

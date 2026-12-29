@@ -14,7 +14,7 @@ let client: PrismaClient | undefined
 let clientDatabase: D1Database | undefined
 
 async function getClient(): Promise<PrismaClient> {
-  const context = await getCloudflareContext({ async: true }) as unknown as CloudflareContext
+  const context = (await getCloudflareContext({ async: true })) as unknown as CloudflareContext
   const database = context.env.DB
 
   if (!client || clientDatabase !== database) {
@@ -31,23 +31,28 @@ const prisma = new Proxy({} as PrismaClient, {
   get(_target, model: string | symbol) {
     if (typeof model !== 'string') return undefined
 
-    return new Proxy({}, {
-      get(_delegate, method: string | symbol) {
-        if (typeof method !== 'string') return undefined
+    return new Proxy(
+      {},
+      {
+        get(_delegate, method: string | symbol) {
+          if (typeof method !== 'string') return undefined
 
-        return async (...args: readonly unknown[]) => {
-          const databaseClient = await getClient()
-          const delegate = (databaseClient as unknown as Record<string, Record<string, unknown>>)[model]
-          const operation = delegate?.[method] as PrismaMethod | undefined
+          return async (...args: readonly unknown[]) => {
+            const databaseClient = await getClient()
+            const delegate = (databaseClient as unknown as Record<string, Record<string, unknown>>)[
+              model
+            ]
+            const operation = delegate?.[method] as PrismaMethod | undefined
 
-          if (!operation) {
-            throw new Error(`Unknown Prisma operation: ${model}.${method}`)
+            if (!operation) {
+              throw new Error(`Unknown Prisma operation: ${model}.${method}`)
+            }
+
+            return Reflect.apply(operation, delegate, [...args])
           }
-
-          return Reflect.apply(operation, delegate, [...args])
         }
       }
-    })
+    )
   }
 })
 

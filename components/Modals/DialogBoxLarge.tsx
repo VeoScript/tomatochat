@@ -11,22 +11,21 @@ interface IProps {
   className: string
 }
 
-const DialogBoxLarge: React.FC<IProps> = ({ children, button, className, isOpen, openModal, closeModal }) => {
+const DialogBoxLarge: React.FC<IProps> = ({
+  children,
+  button,
+  className,
+  isOpen,
+  openModal,
+  closeModal
+}) => {
   return (
     <>
-      <button
-        type="button"
-        onClick={openModal}
-        className={className}
-      >
+      <button type="button" onClick={openModal} className={className}>
         {button}
       </button>
 
-      <Dialog
-        open={isOpen}
-        onClose={closeModal}
-        className="fixed z-30 inset-0 overflow-y-auto"
-      >
+      <Dialog open={isOpen} onClose={closeModal} className="fixed z-30 inset-0 overflow-y-auto">
         <div className="relative flex items-center justify-center min-h-screen">
           <DialogBackdrop className="fixed inset-0 bg-zinc-100 dark:bg-tomato-dark bg-opacity-80 dark:bg-opacity-80" />
           <button
@@ -37,13 +36,11 @@ const DialogBoxLarge: React.FC<IProps> = ({ children, button, className, isOpen,
           >
             <RiCloseLine className="w-5 h-5 text-white dark:text-white" />
           </button>
-          <div className="flex">
-            {children}
-          </div>
+          <div className="flex">{children}</div>
         </div>
       </Dialog>
     </>
-  ) 
+  )
 }
 
 export default DialogBoxLarge

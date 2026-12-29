@@ -1,0 +1,93 @@
+name: CI/CD
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: 24
+
+jobs:
+  quality:
+    name: Quality gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check formatting
+        run: npm run format:check
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Production build
+        run: npm run build
+        env:
+          BETTER_AUTH_URL: https://tomatochat.jeromevillaruel.com
+          BETTER_AUTH_SECRET: ci-build-placeholder
+          GOOGLE_CLIENT_ID: ci-build-placeholder
+          GOOGLE_CLIENT_SECRET: ci-build-placeholder
+          IMGBB_API: ci-build-placeholder
+
+  deploy:
+    name: Deploy to Cloudflare Workers
+    needs: quality
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: https://tomatochat.jeromevillaruel.com
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build OpenNext Worker bundle
+        run: npx opennextjs-cloudflare build
+        env:
+          BETTER_AUTH_URL: https://tomatochat.jeromevillaruel.com
+          BETTER_AUTH_SECRET: ci-build-placeholder
+          GOOGLE_CLIENT_ID: ci-build-placeholder
+          GOOGLE_CLIENT_SECRET: ci-build-placeholder
+          IMGBB_API: ci-build-placeholder
+
+      - name: Build and deploy Worker
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          command: deploy

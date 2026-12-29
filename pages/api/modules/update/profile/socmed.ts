@@ -1,7 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from 'next'
 import prisma from '../../../../../lib/Prisma'
 
-export default async function handler( req: NextApiRequest, res: NextApiResponse) {  
+export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method === 'PUT') {
     const updateUserSocMeds = await prisma.user.update({
       where: {

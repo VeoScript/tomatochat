@@ -22,7 +22,6 @@ interface FormData {
 const imageTypeRegex = /image\/(png|jpg|jpeg)/gm
 
 const CreatePost: React.FC<IProps> = ({ user, profile }) => {
-
   const createPost = useCreatePost()
   const createStory = useCreateStory()
   const queryClient = useQueryClient()
@@ -30,7 +29,13 @@ const CreatePost: React.FC<IProps> = ({ user, profile }) => {
   const [imageFiles, setImageFiles] = React.useState<any>([])
   const [images, setImages] = React.useState<any>([])
 
-  const { handleSubmit, register, reset, setValue, formState: { isSubmitting } } = useForm<FormData>()
+  const {
+    handleSubmit,
+    register,
+    reset,
+    setValue,
+    formState: { isSubmitting }
+  } = useForm<FormData>()
 
   const handleAddImage = (e: any) => {
     const { files } = e.target
@@ -52,7 +57,6 @@ const CreatePost: React.FC<IProps> = ({ user, profile }) => {
         ))
         return
       }
-
     }
 
     if (validImagesFiles.length > 4) {
@@ -81,7 +85,8 @@ const CreatePost: React.FC<IProps> = ({ user, profile }) => {
 
     // for post caption text input
     register('postcaption', {
-      validate: (value) => String(value).trim().length > 0 || imageFiles.length > 0 || 'Add text or select an image.'
+      validate: (value) =>
+        String(value).trim().length > 0 || imageFiles.length > 0 || 'Add text or select an image.'
     })
 
     if (imageFiles.length) {
@@ -106,7 +111,7 @@ const CreatePost: React.FC<IProps> = ({ user, profile }) => {
 
     return () => {
       isCancel = true
-      fileReaders.forEach(fileReader => {
+      fileReaders.forEach((fileReader) => {
         if (fileReader.readyState === 1) {
           fileReader.abort()
         }
@@ -116,8 +121,8 @@ const CreatePost: React.FC<IProps> = ({ user, profile }) => {
 
   const onSubmitPost = async (formData: FormData) => {
     try {
-      let photo = new Array
-      
+      let photo = new Array()
+
       // check if there is selected photo, hence it will upload it to the gallery hosting
       if (imageFiles || images) {
         // uploading multiple images
@@ -131,9 +136,8 @@ const CreatePost: React.FC<IProps> = ({ user, profile }) => {
       // for creating a dynamic unique post uuid
       const postId = Math.random().toString(36).slice(-8)
       const userId = user.id
-      const description = typeof formData.postcaption === 'string'
-        ? formData.postcaption.trim()
-        : ''
+      const description =
+        typeof formData.postcaption === 'string' ? formData.postcaption.trim() : ''
 
       if (!description && imageFiles.length === 0) {
         toast.custom((trigger) => (
@@ -148,51 +152,46 @@ const CreatePost: React.FC<IProps> = ({ user, profile }) => {
       }
 
       // send this post to post model
-      await createPost.mutateAsync({
-        description,
-        postId: String(postId),
-        userId: String(userId)
-      },
-      {
-        onError: async (error: any) => {
-          toast.custom((trigger) => (
-            <CustomToaster
-              toast={toast}
-              trigger={trigger}
-              type={'Error'}
-              message={`${ error }`}
-            />
-          ))
+      await createPost.mutateAsync(
+        {
+          description,
+          postId: String(postId),
+          userId: String(userId)
         },
-        onSuccess: async () => {
-          // for sending all of the selected images to database
-          for (let i = 0; i < photo.length; i++) {
-            await createStory.mutateAsync({
-              imageUrl: String(photo[i]),
-              postId: String(postId)
-            })
+        {
+          onError: async (error: any) => {
+            toast.custom((trigger) => (
+              <CustomToaster toast={toast} trigger={trigger} type={'Error'} message={`${error}`} />
+            ))
+          },
+          onSuccess: async () => {
+            // for sending all of the selected images to database
+            for (let i = 0; i < photo.length; i++) {
+              await createStory.mutateAsync({
+                imageUrl: String(photo[i]),
+                postId: String(postId)
+              })
+            }
+            await queryClient.invalidateQueries()
+            toast.custom((trigger) => (
+              <CustomToaster
+                toast={toast}
+                trigger={trigger}
+                type={'Success'}
+                message="Post created successfully."
+              />
+            ))
           }
-          await queryClient.invalidateQueries()
-          toast.custom((trigger) => (
-            <CustomToaster
-              toast={toast}
-              trigger={trigger}
-              type={'Success'}
-              message="Post created successfully."
-            />
-          ))
         }
-      })
+      )
 
       setImages([])
       setImageFiles([])
       reset()
 
-      postcaption !== null ?
-      postcaption.innerHTML = '' : ''
+      postcaption !== null ? (postcaption.innerHTML = '') : ''
       postcaption?.focus()
-
-    } catch(err) {
+    } catch (err) {
       console.error(err)
       toast.custom((trigger) => (
         <CustomToaster
@@ -226,7 +225,7 @@ const CreatePost: React.FC<IProps> = ({ user, profile }) => {
             quality={100}
             alt="Profile"
           />
-          <h3 className="flex lg:hidden font-bold text-lg">{ user.name }</h3>
+          <h3 className="flex lg:hidden font-bold text-lg">{user.name}</h3>
         </div>
         <div className="flex flex-row items-start w-full px-5 py-3 rounded-3xl bg-zinc-100 dark:bg-tomato-dark-secondary border border-transparent dark:border-transparent focus-within:border-transparent dark:focus-within:border-tomato-orange">
           <div
@@ -243,18 +242,17 @@ const CreatePost: React.FC<IProps> = ({ user, profile }) => {
               document.execCommand('insertText', false, text)
             }}
             onKeyPress={handleLineBreak}
-            onInput={(e: any) => setValue('postcaption', e.currentTarget.textContent, { shouldValidate: true })}
+            onInput={(e: any) =>
+              setValue('postcaption', e.currentTarget.textContent, { shouldValidate: true })
+            }
           />
-          <PostUpload
-            handleAddImage={handleAddImage}
-            disabled={imageFiles.length >= 4}
-          />
+          <PostUpload handleAddImage={handleAddImage} disabled={imageFiles.length >= 4} />
         </div>
       </div>
       <div className="flex items-center w-full">
         {images.length > 0 && (
           <div className="flex items-center justify-center w-full space-x-1">
-            {images.map(( image: any, i: number ) => {
+            {images.map((image: any, i: number) => {
               return (
                 <div className="relative" key={i}>
                   {!isSubmitting && (
@@ -289,7 +287,8 @@ const CreatePost: React.FC<IProps> = ({ user, profile }) => {
       <div className="inline-flex items-start justify-between w-full space-x-2">
         <div className="w-[25rem]">
           <p className="font-light text-[12px] text-neutral-400">
-            Note: Be responsible with your post, any hateful or offensive posts will be automatically deleted.
+            Note: Be responsible with your post, any hateful or offensive posts will be
+            automatically deleted.
           </p>
         </div>
         {!isSubmitting && (
@@ -304,11 +303,7 @@ const CreatePost: React.FC<IProps> = ({ user, profile }) => {
         )}
         {isSubmitting && (
           <div className="inline-flex items-center justify-center w-[6rem] space-x-2 p-2 cursor-wait rounded-lg text-sm text-white bg-tomato-orange bg-opacity-80">
-            <Spinner
-              width={20}
-              height={20}
-              color={'#FFFFFF'}
-            />
+            <Spinner width={20} height={20} color={'#FFFFFF'} />
             <span className="font-light">Posting...</span>
           </div>
         )}

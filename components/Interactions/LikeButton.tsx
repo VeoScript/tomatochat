@@ -8,14 +8,15 @@ interface IProps {
   }
   post: {
     id: string
-    likes: [{
-      userId: string
-    }]
+    likes: [
+      {
+        userId: string
+      }
+    ]
   }
 }
 
 const LikeButton: React.FC<IProps> = ({ user, post }) => {
-
   const likePost = useLikePost()
   const unlikePost = useUnlikePost()
 
@@ -53,15 +54,15 @@ const LikeButton: React.FC<IProps> = ({ user, post }) => {
       title="Reaction"
       className="outline-none transition ease-in-out duration-200 transform hover:scale-90"
       onClick={async () => {
-      like ? await onUnlike(postId) : await onLike(postId)
-      setLike(!like)
-    }}>
+        like ? await onUnlike(postId) : await onLike(postId)
+        setLike(!like)
+      }}
+    >
       {like ? (
-          <RiHeart3Fill className="w-6 h-6 text-red-600 focus:text-neutral-400" />
-        ) : (
-          <RiHeart3Fill className="w-6 h-6 text-neutral-400 focus:text-red-600" />
-        )
-      }
+        <RiHeart3Fill className="w-6 h-6 text-red-600 focus:text-neutral-400" />
+      ) : (
+        <RiHeart3Fill className="w-6 h-6 text-neutral-400 focus:text-red-600" />
+      )}
     </button>
   )
 }

@@ -2,7 +2,7 @@ import type { NextApiRequest, NextApiResponse } from 'next'
 import { getSession } from '../../../../lib/auth-server'
 import prisma from '../../../../lib/Prisma'
 
-export default async function handler(req: NextApiRequest,  res: NextApiResponse) {
+export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   const session = await getSession({ req })
 
   if (!session) {
@@ -26,7 +26,7 @@ export default async function handler(req: NextApiRequest,  res: NextApiResponse
         select: {
           id: true,
           image: true,
-          name: true,
+          name: true
         }
       },
       post: {
@@ -79,10 +79,7 @@ export default async function handler(req: NextApiRequest,  res: NextApiResponse
         }
       }
     },
-    orderBy: [
-      { createdAt: 'desc' },
-      { id: 'desc' }
-    ],
+    orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
     take: limit,
     cursor: cursorObj,
     skip: cursor === '' ? 0 : 1
@@ -90,6 +87,6 @@ export default async function handler(req: NextApiRequest,  res: NextApiResponse
 
   res.status(200).json({
     bookmarks,
-    nextId:  bookmarks.length === limit ? bookmarks[limit - 1].id : undefined
+    nextId: bookmarks.length === limit ? bookmarks[limit - 1].id : undefined
   })
 }

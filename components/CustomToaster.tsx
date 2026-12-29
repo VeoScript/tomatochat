@@ -1,5 +1,10 @@
 import React from 'react'
-import { RiCheckboxCircleFill, RiInformationFill, RiAlarmWarningFill, RiCloseFill } from 'react-icons/ri'
+import {
+  RiCheckboxCircleFill,
+  RiInformationFill,
+  RiAlarmWarningFill,
+  RiCloseFill
+} from 'react-icons/ri'
 
 interface IProps {
   toast: any
@@ -24,12 +29,12 @@ const CustomToaster: React.FC<IProps> = ({ toast, trigger, type, message }) => {
             {type === 'Error' && <RiCloseFill className="w-10 h-10 text-red-600" />}
           </div>
           <div className="ml-3 flex-1">
-            <p className={`text-sm font-medium ${ type === 'Success' && 'text-green-500' || type === 'Info' && 'text-blue-500' || type === 'Warning' && 'text-orange-500' || type === 'Error' && 'text-red-600' }`}>
-              { type }
+            <p
+              className={`text-sm font-medium ${(type === 'Success' && 'text-green-500') || (type === 'Info' && 'text-blue-500') || (type === 'Warning' && 'text-orange-500') || (type === 'Error' && 'text-red-600')}`}
+            >
+              {type}
             </p>
-            <p className="mt-1 font-light text-xs text-zinc-400">
-              { message }
-            </p>
+            <p className="mt-1 font-light text-xs text-zinc-400">{message}</p>
           </div>
         </div>
       </div>

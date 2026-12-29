@@ -13,7 +13,6 @@ interface IProps {
 }
 
 const ProfileUpload: React.FC<IProps> = ({ profile }) => {
-
   const changeProfileMutation = useChangeProfileMutation()
 
   const [previewProfileImage, setPreviewProfileImage] = React.useState<any>('')
@@ -21,7 +20,10 @@ const ProfileUpload: React.FC<IProps> = ({ profile }) => {
 
   const [isOpenProfile, setIsOpenProfile] = React.useState(false)
 
-  const { handleSubmit, formState: { isSubmitting } } = useForm()
+  const {
+    handleSubmit,
+    formState: { isSubmitting }
+  } = useForm()
 
   function closeModal() {
     setIsOpenProfile(false)
@@ -37,11 +39,11 @@ const ProfileUpload: React.FC<IProps> = ({ profile }) => {
     try {
       setImageProfileUploaded(e.target.files[0])
 
-      var file    = e.target.files[0]
-      var reader  = new FileReader()
+      var file = e.target.files[0]
+      var reader = new FileReader()
       var allowedExtensions = /(\.jpg|\.jpeg|\.jfif|\.png)$/i
 
-      if(e.target.value !== '' && !allowedExtensions.exec(e.target.value)) {
+      if (e.target.value !== '' && !allowedExtensions.exec(e.target.value)) {
         e.target.value = ''
         setImageProfileUploaded('')
         toast.custom((trigger) => (
@@ -55,20 +57,18 @@ const ProfileUpload: React.FC<IProps> = ({ profile }) => {
         return
       }
 
-
       reader.onloadend = function () {
         setPreviewProfileImage(reader.result)
       }
 
-      if(file) {
+      if (file) {
         reader.readAsDataURL(file)
       } else {
         setPreviewProfileImage('')
       }
 
       openModal()
-      
-    } catch(error) {
+    } catch (error) {
       console.error(error)
     }
   }
@@ -87,8 +87,7 @@ const ProfileUpload: React.FC<IProps> = ({ profile }) => {
       }
 
       closeModal()
-
-    } catch(err) {
+    } catch (err) {
       console.error(err)
       toast.custom((trigger) => (
         <CustomToaster
@@ -144,11 +143,7 @@ const ProfileUpload: React.FC<IProps> = ({ profile }) => {
             )}
             {isSubmitting && (
               <div className="inline-flex items-center justify-center w-full space-x-2 p-2 cursor-wait rounded-md text-sm text-white bg-tomato-orange bg-opacity-80">
-                <Spinner
-                  width={20}
-                  height={20}
-                  color={'#FFFFFF'}
-                />
+                <Spinner width={20} height={20} color={'#FFFFFF'} />
                 <span className="font-light">Saving...</span>
               </div>
             )}

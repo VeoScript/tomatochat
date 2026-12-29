@@ -1,7 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from 'next'
 import prisma from '../../../../../lib/Prisma'
 
-export default async function handler(req: NextApiRequest,  res: NextApiResponse) {
+export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   const limit = 10
   const cursor = req.query.cursor ?? ''
   const cursorObj = cursor === '' ? undefined : { id: String(cursor) }
@@ -23,10 +23,7 @@ export default async function handler(req: NextApiRequest,  res: NextApiResponse
         }
       }
     },
-    orderBy: [
-      { createdAt: 'desc' },
-      { id: 'desc' }
-    ],
+    orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
     take: limit,
     cursor: cursorObj,
     skip: cursor === '' ? 0 : 1
@@ -34,6 +31,6 @@ export default async function handler(req: NextApiRequest,  res: NextApiResponse
 
   res.status(200).json({
     comments,
-    nextId:  comments.length === limit ? comments[limit - 1].id : undefined
+    nextId: comments.length === limit ? comments[limit - 1].id : undefined
   })
 }

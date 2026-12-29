@@ -2,7 +2,7 @@ import type { NextApiRequest, NextApiResponse } from 'next'
 import prisma from '../../../../../lib/Prisma'
 import bcrypt from 'bcryptjs'
 
-export default async function handler( req: NextApiRequest, res: NextApiResponse) {
+export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method === 'POST') {
     const date = new Date()
 
@@ -31,7 +31,7 @@ export default async function handler( req: NextApiRequest, res: NextApiResponse
         date: String(date),
         roomSlug: req.body.slug,
         lastSentUserId: req.body.userId,
-        userId: req.body.userId,
+        userId: req.body.userId
       }
     })
 

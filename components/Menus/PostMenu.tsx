@@ -12,7 +12,6 @@ interface IProps {
 }
 
 const PostMenu: React.FC<IProps> = ({ children, title, user, post }) => {
-
   const [isDropdown, setIsDropdown] = React.useState(false)
 
   return (
@@ -29,12 +28,12 @@ const PostMenu: React.FC<IProps> = ({ children, title, user, post }) => {
       </button>
       {isDropdown && (
         <React.Fragment>
-          <button 
+          <button
             className={`${isDropdown ? 'z-10 block fixed inset-0 w-full h-full cursor-default focus:outline-none' : 'hidden'}`}
             type="button"
             onClick={() => {
               setIsDropdown(false)
-            }} 
+            }}
           />
           <div className="absolute top-10 right-0 z-20 w-48">
             <div className="flex w-full overflow-hidden shadow-sm rounded-md ring-1 ring-zinc-300 dark:ring-[#464A4D] bg-white dark:bg-tomato-dark-secondary focus:outline-none">
@@ -45,26 +44,21 @@ const PostMenu: React.FC<IProps> = ({ children, title, user, post }) => {
                     className="inline-flex items-center space-x-2 p-3 font-light text-xs text-left cursor-pointer transition ease-in-out duration-200 hover:bg-zinc-100 dark:hover:bg-[#464A4D]"
                     onClick={() => {
                       setIsDropdown(false)
-                    }}>
-
+                    }}
+                  >
                     <RiExternalLinkLine className="w-5 h-5 text-zinc-400 transition ease-in-out duration-200 transform hover:scale-90" />
                     <span>View Post</span>
-
                   </Link>
                 )}
                 <Link
                   href={`/profile/${post.user.id}/post/${post.id}`}
-                  className="inline-flex items-center space-x-2 p-3 font-light text-xs text-left cursor-pointer transition ease-in-out duration-200 hover:bg-zinc-100 dark:hover:bg-[#464A4D]">
-
+                  className="inline-flex items-center space-x-2 p-3 font-light text-xs text-left cursor-pointer transition ease-in-out duration-200 hover:bg-zinc-100 dark:hover:bg-[#464A4D]"
+                >
                   <RiFeedbackLine className="w-5 h-5 text-zinc-400 transition ease-in-out duration-200 transform hover:scale-90" />
                   <span>Report</span>
-
                 </Link>
                 {post.user.id === user.id && (
-                  <DeletePost
-                    post={post}
-                    setIsDropdown={setIsDropdown}
-                  />
+                  <DeletePost post={post} setIsDropdown={setIsDropdown} />
                 )}
               </div>
             </div>
@@ -72,7 +66,7 @@ const PostMenu: React.FC<IProps> = ({ children, title, user, post }) => {
         </React.Fragment>
       )}
     </React.Fragment>
-  );
+  )
 }
 
 export default PostMenu

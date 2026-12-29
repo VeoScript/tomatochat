@@ -13,12 +13,14 @@ interface IProps {
 }
 
 const DeleteComment: React.FC<IProps> = ({ user, commentId }) => {
-
   const deleteComment = useDeleteCommentPost()
 
   let [isOpen, setIsOpen] = React.useState(false)
 
-  const { handleSubmit, formState: { isSubmitting } } = useForm()
+  const {
+    handleSubmit,
+    formState: { isSubmitting }
+  } = useForm()
 
   const openModal = () => {
     setIsOpen(true)
@@ -31,50 +33,43 @@ const DeleteComment: React.FC<IProps> = ({ user, commentId }) => {
   const onDeleteChat = async () => {
     const chatbox = `${user.name} removed one of its chat.`
 
-    deleteComment.mutateAsync({
-      commentId: String(commentId)
-    },
-    {
-      onError: async (err) => {
-        toast.custom((trigger) => (
-          <CustomToaster
-            toast={toast}
-            trigger={trigger}
-            type={'Error'}
-            message={`${err}`}
-          />
-        ))
+    deleteComment.mutateAsync(
+      {
+        commentId: String(commentId)
       },
-      onSuccess: async () => {
-        toast.custom((trigger) => (
-          <CustomToaster
-            toast={toast}
-            trigger={trigger}
-            type={'Success'}
-            message="Comment deleted successfully."
-          />
-        ))
+      {
+        onError: async (err) => {
+          toast.custom((trigger) => (
+            <CustomToaster toast={toast} trigger={trigger} type={'Error'} message={`${err}`} />
+          ))
+        },
+        onSuccess: async () => {
+          toast.custom((trigger) => (
+            <CustomToaster
+              toast={toast}
+              trigger={trigger}
+              type={'Success'}
+              message="Comment deleted successfully."
+            />
+          ))
+        }
       }
-    })
+    )
     closeModal()
   }
 
   return (
-    <DialogBox 
+    <DialogBox
       title="Delete Comment"
-      isOpen={isOpen} 
-      openModal={openModal} 
-      closeModal={closeModal} 
+      isOpen={isOpen}
+      openModal={openModal}
+      closeModal={closeModal}
       className="outline-none"
       maxWidth="max-w-md"
-      button={
-        <RiDeleteBin6Line className="w-3 h-3 text-zinc-400" />
-      } 
+      button={<RiDeleteBin6Line className="w-3 h-3 text-zinc-400" />}
     >
       <div className="flex flex-col items-center justify-center w-full space-y-5 text-sm">
-      <p className="inline w-full">
-          Delete permanently this comment?
-        </p>
+        <p className="inline w-full">Delete permanently this comment?</p>
         <div className="inline-flex items-center w-full space-x-2">
           {!isSubmitting && (
             <React.Fragment>
@@ -96,11 +91,7 @@ const DeleteComment: React.FC<IProps> = ({ user, commentId }) => {
           )}
           {isSubmitting && (
             <div className="inline-flex items-center justify-center w-full space-x-2 p-2 cursor-wait rounded-md text-sm text-white bg-red-600 bg-opacity-80">
-              <Spinner
-                width={20}
-                height={20}
-                color={'#FFFFFF'}
-              />
+              <Spinner width={20} height={20} color={'#FFFFFF'} />
               <span className="font-light">Deleting...</span>
             </div>
           )}

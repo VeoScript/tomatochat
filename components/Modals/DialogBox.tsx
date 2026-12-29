@@ -22,57 +22,49 @@ interface IProps {
 }
 
 const DialogBox: React.FC<IProps> = ({
-    children,
-    button,
-    title,
-    subtitle,
-    postDate,
-    profile,
-    isLink,
-    linkValue,
-    className,
-    maxWidth,
-    isOpen,
-    openModal,
-    closeModal
-  }) => {
-
+  children,
+  button,
+  title,
+  subtitle,
+  postDate,
+  profile,
+  isLink,
+  linkValue,
+  className,
+  maxWidth,
+  isOpen,
+  openModal,
+  closeModal
+}) => {
   return (
     <>
-      <button
-        type="button"
-        title={title}
-        onClick={openModal}
-        className={className}
-      >
+      <button type="button" title={title} onClick={openModal} className={className}>
         {button}
       </button>
 
-      <Dialog
-        open={isOpen}
-        onClose={closeModal}
-        className="fixed z-30 inset-0 overflow-y-auto"
-      >
+      <Dialog open={isOpen} onClose={closeModal} className="fixed z-30 inset-0 overflow-y-auto">
         <div className="flex items-center justify-center min-h-screen">
           <DialogBackdrop className="fixed inset-0 bg-[#333] dark:bg-white opacity-20" />
-          <div className={`relative flex flex-col w-full max-h-[calc(100vh-2rem)] overflow-hidden ${ maxWidth } mx-auto p-5 space-y-3 rounded-xl text-[#333] dark:text-white bg-tomato-light-secondary dark:bg-tomato-dark`}>
+          <div
+            className={`relative flex flex-col w-full max-h-[calc(100vh-2rem)] overflow-hidden ${maxWidth} mx-auto p-5 space-y-3 rounded-xl text-[#333] dark:text-white bg-tomato-light-secondary dark:bg-tomato-dark`}
+          >
             <div className="inline-flex w-full">
-              {isLink
-                ? <Link
-                href={`/profile/${linkValue}`}
-                className="inline-flex items-center space-x-2 outline-none">
-
-                <PostProfile src={profile} />
-                <div className="flex flex-col">
-                  <span className="font-semibold text-xl outline-none">{ title }</span>
-                  <span className="font-light text-xs text-zinc-400">
-                    {moment(postDate).fromNow()}
-                  </span>
-                </div>
-
-              </Link>
-                : <h2 className="font-semibold">{ title }</h2>
-              }
+              {isLink ? (
+                <Link
+                  href={`/profile/${linkValue}`}
+                  className="inline-flex items-center space-x-2 outline-none"
+                >
+                  <PostProfile src={profile} />
+                  <div className="flex flex-col">
+                    <span className="font-semibold text-xl outline-none">{title}</span>
+                    <span className="font-light text-xs text-zinc-400">
+                      {moment(postDate).fromNow()}
+                    </span>
+                  </div>
+                </Link>
+              ) : (
+                <h2 className="font-semibold">{title}</h2>
+              )}
               <button
                 title="Close"
                 type="button"
@@ -84,7 +76,7 @@ const DialogBox: React.FC<IProps> = ({
             </div>
             {subtitle && (
               <div className="flex w-full">
-                <p className="font-normal text-sm whitespace-pre-wrap">{ subtitle }</p>
+                <p className="font-normal text-sm whitespace-pre-wrap">{subtitle}</p>
               </div>
             )}
             {children}
@@ -92,7 +84,7 @@ const DialogBox: React.FC<IProps> = ({
         </div>
       </Dialog>
     </>
-  );
+  )
 }
 
 export default DialogBox

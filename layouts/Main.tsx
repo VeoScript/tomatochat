@@ -16,16 +16,14 @@ interface IProps {
 }
 
 const MainLayout: React.FC<IProps> = ({ user, children }) => {
-
   const { pathname } = useRouter()
 
   return (
     <main className="relative inline-flex justify-center w-full h-screen overflow-hidden bg-tomato-light-secondary dark:bg-tomato-dark">
-      <div className={`${ pathname === '/room/[slug]' ? 'mb-0' : 'mb-10 md:mb-0' } font-poppins flex flex-col items-center w-full max-w-[1401px] h-auto md:h-full text-[#333] dark:text-white`}>
-        <Toaster
-          position="bottom-left"
-          reverseOrder={true}
-        />
+      <div
+        className={`${pathname === '/room/[slug]' ? 'mb-0' : 'mb-10 md:mb-0'} font-poppins flex flex-col items-center w-full max-w-[1401px] h-auto md:h-full text-[#333] dark:text-white`}
+      >
+        <Toaster position="bottom-left" reverseOrder={true} />
         {/* <div className="inline-flex items-center justify-center md:justify-between w-full p-4 space-x-5 md:space-x-0 md:border-none border-b border-zinc-300 dark:border-tomato-dark-secondary"> 
           <div className="relative flex w-full">
             <SearchPeople />
@@ -61,9 +59,7 @@ const MainLayout: React.FC<IProps> = ({ user, children }) => {
           </div>
         </div> */}
         <div className="flex flex-row w-full h-full overflow-hidden">
-          {user && (
-            <Rooms user={user} />
-          )}
+          {user && <Rooms user={user} />}
           {children}
         </div>
       </div>

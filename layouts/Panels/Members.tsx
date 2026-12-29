@@ -13,8 +13,12 @@ interface IProps {
 }
 
 const Members: React.FC<IProps> = ({ user, userId, roomSlug }) => {
-
-  const { data: members, isLoading: getMembersLoading, isError: getMembersError, refetch } = useGetMembers(roomSlug)
+  const {
+    data: members,
+    isLoading: getMembersLoading,
+    isError: getMembersError,
+    refetch
+  } = useGetMembers(roomSlug)
 
   if (getMembersLoading) {
     return (
@@ -62,82 +66,94 @@ const Members: React.FC<IProps> = ({ user, userId, roomSlug }) => {
       </div>
       <div className="inline-flex w-full h-full overflow-y-scroll scrollbar-thin scrollbar-thumb-zinc-200 dark:scrollbar-thumb-neutral-700 scrollbar-track-transparent">
         <div className="flex flex-col w-full px-2 space-y-2">
-          {checkAdminMembers !== undefined && <h3 className="font-semibold text-xs text-zinc-500 px-3 uppercase">Admins</h3> }
-          {members.map((member: { id: string, index: string, role: string, user: any }, i: number) => {
-            //check if the admin participants are online
-            const onlineUsers = member.user.sessions.some((online: { userId: string }) => online.userId === member.user.id)
-            return (
-              <React.Fragment key={i}>
-                {member.role === 'ADMIN' && (
-                  <div className="inline-flex w-full rounded-xl p-3 space-x-1 back-shadow select-none hover:bg-white dark:hover:bg-gradient-to-r dark:hover:from-[#33383B] dark:hover:to-[#222526]">
-                    <div className="flex w-full max-w-[4rem] h-full max-h-[3.5rem]">
-                      <MemberImage src={member.user.image} />
-                    </div>
-                    <div className="inline-flex items-center justify-between w-full space-x-3">
-                      <div className="block w-full max-w-xs space-y-1">
-                        <div className="inline-flex items-center space-x-2">
-                          <h3 className="font-light text-sm">{ member.user.name }</h3>
-                          {onlineUsers && (
-                            <RiCheckboxBlankCircleFill className="w-2 h-2 text-green-400"/>
-                          )}
+          {checkAdminMembers !== undefined && (
+            <h3 className="font-semibold text-xs text-zinc-500 px-3 uppercase">Admins</h3>
+          )}
+          {members.map(
+            (member: { id: string; index: string; role: string; user: any }, i: number) => {
+              //check if the admin participants are online
+              const onlineUsers = member.user.sessions.some(
+                (online: { userId: string }) => online.userId === member.user.id
+              )
+              return (
+                <React.Fragment key={i}>
+                  {member.role === 'ADMIN' && (
+                    <div className="inline-flex w-full rounded-xl p-3 space-x-1 back-shadow select-none hover:bg-white dark:hover:bg-gradient-to-r dark:hover:from-[#33383B] dark:hover:to-[#222526]">
+                      <div className="flex w-full max-w-[4rem] h-full max-h-[3.5rem]">
+                        <MemberImage src={member.user.image} />
+                      </div>
+                      <div className="inline-flex items-center justify-between w-full space-x-3">
+                        <div className="block w-full max-w-xs space-y-1">
+                          <div className="inline-flex items-center space-x-2">
+                            <h3 className="font-light text-sm">{member.user.name}</h3>
+                            {onlineUsers && (
+                              <RiCheckboxBlankCircleFill className="w-2 h-2 text-green-400" />
+                            )}
+                          </div>
+                          <h3 className="font-light text-xs text-zinc-500">{member.user.email}</h3>
                         </div>
-                        <h3 className="font-light text-xs text-zinc-500">{ member.user.email }</h3>
-                      </div>
-                      <div className="relative inline-flex justify-end w-full max-w-xs space-x-3">
-                        <MemberMenu
-                          title="More"
-                          room={members}
-                          role={checkRole && checkRole.role} 
-                          memberUserId={member.user.id}
-                          loggedInUserId={userId}
-                        >
-                          <RiMore2Fill className="w-5 h-5 text-zinc-400 transition ease-in-out duration-200 transform hover:scale-90" />
-                        </MemberMenu>
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </React.Fragment>
-            )
-          })}
-          {checkUserMembers !== undefined && <h3 className="font-semibold text-xs text-zinc-500 px-3 uppercase">Members</h3> }
-          {members.map((member: { id: string, index: string, role: string, user: any }, i: number) => {
-            //check if the normal participants are online
-            const onlineUsers = member.user.sessions.some((online: { userId: string }) => online.userId === member.user.id)
-            return (
-              <React.Fragment key={i}>
-                {member.role === 'USER' && (
-                  <div className="inline-flex w-full rounded-xl p-3 space-x-1 back-shadow select-none hover:bg-white dark:hover:bg-gradient-to-r dark:hover:from-[#33383B] dark:hover:to-[#222526]">
-                    <div className="flex w-full max-w-[4rem] h-full max-h-[3.5rem]">
-                      <MemberImage src={member.user.image} />
-                    </div>
-                    <div className="inline-flex items-center justify-between w-full">
-                      <div className="block w-full max-w-xs space-y-1">
-                        <div className="inline-flex items-center justify-start space-x-2">
-                          <h3 className="font-light text-sm">{ member.user.name }</h3>
-                          {onlineUsers && (
-                            <RiCheckboxBlankCircleFill className="w-2 h-2 text-green-400"/>
-                          )}
+                        <div className="relative inline-flex justify-end w-full max-w-xs space-x-3">
+                          <MemberMenu
+                            title="More"
+                            room={members}
+                            role={checkRole && checkRole.role}
+                            memberUserId={member.user.id}
+                            loggedInUserId={userId}
+                          >
+                            <RiMore2Fill className="w-5 h-5 text-zinc-400 transition ease-in-out duration-200 transform hover:scale-90" />
+                          </MemberMenu>
                         </div>
-                        <h3 className="font-light text-xs text-zinc-500">{ member.user.email }</h3>
-                      </div>
-                      <div className="relative inline-flex justify-end w-full max-w-xs space-x-3">
-                        <MemberMenu
-                          title={'More'}
-                          room={members}
-                          role={checkRole && checkRole.role}
-                          memberUserId={member.user.id}
-                          loggedInUserId={userId}
-                        >
-                          <RiMore2Fill className="w-5 h-5 text-zinc-400 transition ease-in-out duration-200 transform hover:scale-90" />
-                        </MemberMenu>
                       </div>
                     </div>
-                  </div>
-                )}
-              </React.Fragment>
-            )
-          })}
+                  )}
+                </React.Fragment>
+              )
+            }
+          )}
+          {checkUserMembers !== undefined && (
+            <h3 className="font-semibold text-xs text-zinc-500 px-3 uppercase">Members</h3>
+          )}
+          {members.map(
+            (member: { id: string; index: string; role: string; user: any }, i: number) => {
+              //check if the normal participants are online
+              const onlineUsers = member.user.sessions.some(
+                (online: { userId: string }) => online.userId === member.user.id
+              )
+              return (
+                <React.Fragment key={i}>
+                  {member.role === 'USER' && (
+                    <div className="inline-flex w-full rounded-xl p-3 space-x-1 back-shadow select-none hover:bg-white dark:hover:bg-gradient-to-r dark:hover:from-[#33383B] dark:hover:to-[#222526]">
+                      <div className="flex w-full max-w-[4rem] h-full max-h-[3.5rem]">
+                        <MemberImage src={member.user.image} />
+                      </div>
+                      <div className="inline-flex items-center justify-between w-full">
+                        <div className="block w-full max-w-xs space-y-1">
+                          <div className="inline-flex items-center justify-start space-x-2">
+                            <h3 className="font-light text-sm">{member.user.name}</h3>
+                            {onlineUsers && (
+                              <RiCheckboxBlankCircleFill className="w-2 h-2 text-green-400" />
+                            )}
+                          </div>
+                          <h3 className="font-light text-xs text-zinc-500">{member.user.email}</h3>
+                        </div>
+                        <div className="relative inline-flex justify-end w-full max-w-xs space-x-3">
+                          <MemberMenu
+                            title={'More'}
+                            room={members}
+                            role={checkRole && checkRole.role}
+                            memberUserId={member.user.id}
+                            loggedInUserId={userId}
+                          >
+                            <RiMore2Fill className="w-5 h-5 text-zinc-400 transition ease-in-out duration-200 transform hover:scale-90" />
+                          </MemberMenu>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </React.Fragment>
+              )
+            }
+          )}
         </div>
       </div>
     </div>

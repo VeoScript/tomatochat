@@ -14,14 +14,16 @@ interface IProps {
 }
 
 const DeletePost: React.FC<IProps> = ({ post, setIsDropdown }) => {
-
   const router = useRouter()
 
   const deletePost = useDeletePost()
 
   let [isOpen, setIsOpen] = React.useState(false)
 
-  const { handleSubmit, formState: { isSubmitting } } = useForm()
+  const {
+    handleSubmit,
+    formState: { isSubmitting }
+  } = useForm()
 
   const openModal = () => {
     setIsOpen(true)
@@ -33,54 +35,56 @@ const DeletePost: React.FC<IProps> = ({ post, setIsDropdown }) => {
   }
 
   const ondeletePost = async () => {
-    await deletePost.mutateAsync({
-      postId: String(post.id)
-    }, 
-    {
-      onError() {
-        toast.custom((trigger) => (
-          <CustomToaster
-            toast={toast}
-            trigger={trigger}
-            type={'Error'}
-            message="There is an error while deleting this room. Check your internet"
-          />
-        ))
+    await deletePost.mutateAsync(
+      {
+        postId: String(post.id)
       },
-      onSuccess() {
-        toast.custom((trigger) => (
-          <CustomToaster
-            toast={toast}
-            trigger={trigger}
-            type={'Success'}
-            message="Deleted Successfully."
-          />
-        ))
-        
-        // if the page is in /profile/id/post/postId it will automatically redirect to homepage(newsfeed)
-        if (router.pathname === '/profile/[id]/post/[postId]') {
-          router.push('/')
-        } 
+      {
+        onError() {
+          toast.custom((trigger) => (
+            <CustomToaster
+              toast={toast}
+              trigger={trigger}
+              type={'Error'}
+              message="There is an error while deleting this room. Check your internet"
+            />
+          ))
+        },
+        onSuccess() {
+          toast.custom((trigger) => (
+            <CustomToaster
+              toast={toast}
+              trigger={trigger}
+              type={'Success'}
+              message="Deleted Successfully."
+            />
+          ))
 
-        closeModal()
+          // if the page is in /profile/id/post/postId it will automatically redirect to homepage(newsfeed)
+          if (router.pathname === '/profile/[id]/post/[postId]') {
+            router.push('/')
+          }
+
+          closeModal()
+        }
       }
-    })
+    )
   }
 
   return (
-    <DialogBox 
+    <DialogBox
       title="Delete Post"
-      isOpen={isOpen} 
-      openModal={openModal} 
-      closeModal={closeModal} 
+      isOpen={isOpen}
+      openModal={openModal}
+      closeModal={closeModal}
       className="outline-none flex w-full cursor-pointer transition ease-in-out duration-200 hover:bg-zinc-100 dark:hover:bg-[#464A4D]"
       maxWidth="max-w-md"
       button={
-       <div className="inline-flex items-center space-x-2 p-3 font-light text-xs text-left">
+        <div className="inline-flex items-center space-x-2 p-3 font-light text-xs text-left">
           <RiDeleteBin6Line className="w-5 h-5 text-zinc-400 transition ease-in-out duration-200 transform hover:scale-90" />
           <span>Delete</span>
-       </div>
-      } 
+        </div>
+      }
     >
       <div className="flex flex-col items-center justify-center w-full space-y-5 text-sm">
         <p className="inline w-full">
@@ -107,11 +111,7 @@ const DeletePost: React.FC<IProps> = ({ post, setIsDropdown }) => {
           )}
           {isSubmitting && (
             <div className="inline-flex items-center justify-center w-full space-x-2 p-2 cursor-wait rounded-md text-sm text-white bg-red-600 bg-opacity-80">
-              <Spinner
-                width={20}
-                height={20}
-                color={'#FFFFFF'}
-              />
+              <Spinner width={20} height={20} color={'#FFFFFF'} />
               <span className="font-light">Loading...</span>
             </div>
           )}

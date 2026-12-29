@@ -22,7 +22,6 @@ interface SocMedFormData {
 }
 
 const UpdateSocialMediaLinks: React.FC<IProps> = ({ profile }) => {
-
   const changeSocMedMutation = useChangeSocMedMutation()
 
   let [isOpen, setIsOpen] = React.useState(false)
@@ -36,7 +35,12 @@ const UpdateSocialMediaLinks: React.FC<IProps> = ({ profile }) => {
     youtube: profile.youtube
   }
 
-  const { handleSubmit, register, reset, formState: { isSubmitting } } = useForm<SocMedFormData>({ defaultValues })
+  const {
+    handleSubmit,
+    register,
+    reset,
+    formState: { isSubmitting }
+  } = useForm<SocMedFormData>({ defaultValues })
 
   const openModal = () => {
     setIsOpen(true)
@@ -48,48 +52,53 @@ const UpdateSocialMediaLinks: React.FC<IProps> = ({ profile }) => {
   }
 
   const onChangeSocMed = async (formData: SocMedFormData) => {
-    await changeSocMedMutation.mutateAsync({
-      userId: profile.id,
-      facebook: formData.facebook,
-      instagram: formData.instagram,
-      linkedin: formData.linkedin,
-      twitter: formData.twitter,
-      tiktok: formData.tiktok,
-      youtube: formData.youtube
-    },
-    {
-      onError: (error) => {
-        console.error(error)
+    await changeSocMedMutation.mutateAsync(
+      {
+        userId: profile.id,
+        facebook: formData.facebook,
+        instagram: formData.instagram,
+        linkedin: formData.linkedin,
+        twitter: formData.twitter,
+        tiktok: formData.tiktok,
+        youtube: formData.youtube
       },
-      onSuccess: () => {
-        toast.custom((trigger) => (
-          <CustomToaster
-            toast={toast}
-            trigger={trigger}
-            type={'Success'}
-            message={'Social media links updated successfully.'}
-          />
-        ))
-        closeModal()
+      {
+        onError: (error) => {
+          console.error(error)
+        },
+        onSuccess: () => {
+          toast.custom((trigger) => (
+            <CustomToaster
+              toast={toast}
+              trigger={trigger}
+              type={'Success'}
+              message={'Social media links updated successfully.'}
+            />
+          ))
+          closeModal()
+        }
       }
-    })
+    )
   }
 
   return (
-    <DialogBox 
+    <DialogBox
       title="Edit Social Media Links"
-      isOpen={isOpen} 
-      openModal={openModal} 
-      closeModal={closeModal} 
+      isOpen={isOpen}
+      openModal={openModal}
+      closeModal={closeModal}
       className="outline-none flex w-full"
       maxWidth="max-w-md"
       button={
         <div className="outline-none transition ease-in-out duration-100 transform hover:scale-95">
           <RiEdit2Line className="w-4 h-4 text-neutral-400" />
         </div>
-      } 
+      }
     >
-      <form onSubmit={handleSubmit(onChangeSocMed)} className="flex flex-col items-center justify-center w-full space-y-5 text-sm">
+      <form
+        onSubmit={handleSubmit(onChangeSocMed)}
+        className="flex flex-col items-center justify-center w-full space-y-5 text-sm"
+      >
         <div className="flex flex-col w-full space-y-2">
           <span className="inline-flex items-center w-full px-3 py-2 space-x-2 rounded-lg text-zinc-800 dark:text-zinc-100 bg-tomato-light dark:bg-tomato-dark-secondary border border-transparent focus-within:border-tomato-orange">
             <input
@@ -166,11 +175,7 @@ const UpdateSocialMediaLinks: React.FC<IProps> = ({ profile }) => {
           )}
           {isSubmitting && (
             <div className="inline-flex items-center justify-center w-full space-x-2 p-2 cursor-wait rounded-md text-sm text-white bg-tomato-orange bg-opacity-80">
-              <Spinner
-                width={20}
-                height={20}
-                color={'#FFFFFF'}
-              />
+              <Spinner width={20} height={20} color={'#FFFFFF'} />
               <span className="font-light">Saving...</span>
             </div>
           )}

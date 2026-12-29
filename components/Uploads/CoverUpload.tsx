@@ -13,7 +13,6 @@ interface IProps {
 }
 
 const CoverUpload: React.FC<IProps> = ({ profile }) => {
-
   const changeCoverMutation = useChangeCoverMutation()
 
   const [previewCoverImage, setPreviewCoverImage] = React.useState<any>('')
@@ -21,7 +20,10 @@ const CoverUpload: React.FC<IProps> = ({ profile }) => {
 
   const [isOpenCover, setisOpenCover] = React.useState(false)
 
-  const { handleSubmit, formState: { isSubmitting } } = useForm()
+  const {
+    handleSubmit,
+    formState: { isSubmitting }
+  } = useForm()
 
   function closeModalCover() {
     setisOpenCover(false)
@@ -37,11 +39,11 @@ const CoverUpload: React.FC<IProps> = ({ profile }) => {
     try {
       setImageCoverUploaded(e.target.files[0])
 
-      var file    = e.target.files[0]
-      var reader  = new FileReader()
+      var file = e.target.files[0]
+      var reader = new FileReader()
       var allowedExtensions = /(\.jpg|\.jpeg|\.jfif|\.png)$/i
 
-      if(e.target.value !== '' && !allowedExtensions.exec(e.target.value)) {
+      if (e.target.value !== '' && !allowedExtensions.exec(e.target.value)) {
         e.target.value = ''
         setImageCoverUploaded('')
         toast.custom((trigger) => (
@@ -55,20 +57,18 @@ const CoverUpload: React.FC<IProps> = ({ profile }) => {
         return
       }
 
-
       reader.onloadend = function () {
         setPreviewCoverImage(reader.result)
       }
 
-      if(file) {
+      if (file) {
         reader.readAsDataURL(file)
       } else {
         setPreviewCoverImage('')
       }
 
       openModalCover()
-      
-    } catch(error) {
+    } catch (error) {
       console.error(error)
     }
   }
@@ -86,11 +86,8 @@ const CoverUpload: React.FC<IProps> = ({ profile }) => {
         })
       }
 
-      
-
       closeModalCover()
-
-    } catch(err) {
+    } catch (err) {
       console.error(err)
       toast.custom((trigger) => (
         <CustomToaster
@@ -135,7 +132,9 @@ const CoverUpload: React.FC<IProps> = ({ profile }) => {
             alt="Set Profile"
           />
           <div className="flex flex-col items-center w-full space-y-3">
-            <span className="font-light text-xs">This will be the actual layout of your cover photo.</span>
+            <span className="font-light text-xs">
+              This will be the actual layout of your cover photo.
+            </span>
             {!isSubmitting && (
               <button
                 title="Create"
@@ -148,11 +147,7 @@ const CoverUpload: React.FC<IProps> = ({ profile }) => {
             )}
             {isSubmitting && (
               <div className="inline-flex items-center justify-center w-full space-x-2 p-2 cursor-wait rounded-md text-sm text-white bg-tomato-orange bg-opacity-80">
-                <Spinner
-                  width={20}
-                  height={20}
-                  color={'#FFFFFF'}
-                />
+                <Spinner width={20} height={20} color={'#FFFFFF'} />
                 <span className="font-light">Loading...</span>
               </div>
             )}

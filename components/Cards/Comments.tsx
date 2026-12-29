@@ -27,26 +27,41 @@ interface FormData {
 }
 
 const Comments: React.FC<IProps> = ({ post, user, closeModal }) => {
-
   const commentPost = useCommentPost()
-  
-  const { data: totalComments, isLoading: totalCommentsLoading } = useGetTotalComments(String(post.id))
-  const { data: comments, isLoading: commentsLoading, isError: commentsError, refetch, isFetchingNextPage, fetchNextPage, hasNextPage } = useGetPostComments(String(post.id))
+
+  const { data: totalComments, isLoading: totalCommentsLoading } = useGetTotalComments(
+    String(post.id)
+  )
+  const {
+    data: comments,
+    isLoading: commentsLoading,
+    isError: commentsError,
+    refetch,
+    isFetchingNextPage,
+    fetchNextPage,
+    hasNextPage
+  } = useGetPostComments(String(post.id))
 
   const { ref, inView } = useInView()
 
-  const { handleSubmit, register, reset, setValue, formState: { isSubmitting } } = useForm<FormData>()
+  const {
+    handleSubmit,
+    register,
+    reset,
+    setValue,
+    formState: { isSubmitting }
+  } = useForm<FormData>()
 
   const commentBoxContainer = document.getElementById('commentBoxContainer')
 
   const scrollToTop = async (node: any) => {
-    await node === null ? undefined : node.scrollTop = 0
+    ;(await node) === null ? undefined : (node.scrollTop = 0)
   }
 
   React.useEffect(() => {
     if (inView && hasNextPage) {
       fetchNextPage()
-    } 
+    }
     register('commentbox', { required: true })
   }, [refetch, register, fetchNextPage, hasNextPage, inView])
 
@@ -56,23 +71,24 @@ const Comments: React.FC<IProps> = ({ post, user, closeModal }) => {
     const userId = user.id
     const commentbox = document.getElementById('commentbox')
 
-    await commentPost.mutateAsync({
-      message,
-      postId,
-      userId
-    },
-    {
-      onError: async () => {
-        console.error('Unsuccessful to send comment, check your internet')
+    await commentPost.mutateAsync(
+      {
+        message,
+        postId,
+        userId
       },
-      onSuccess: async () => {
-        console.log('Comment send successfully')
+      {
+        onError: async () => {
+          console.error('Unsuccessful to send comment, check your internet')
+        },
+        onSuccess: async () => {
+          console.log('Comment send successfully')
+        }
       }
-    })
+    )
 
     reset()
-    commentbox !== null ?
-    commentbox.innerHTML = '' : ''
+    commentbox !== null ? (commentbox.innerHTML = '') : ''
     commentbox?.focus()
 
     scrollToTop(commentBoxContainer)
@@ -97,11 +113,18 @@ const Comments: React.FC<IProps> = ({ post, user, closeModal }) => {
       <div className="flex flex-row items-center justify-between w-full px-2">
         <h3 className="font-bold text-lg text-neutral-500">Comments</h3>
         <h4 className="font-light text-sm text-neutral-400">
-          {totalCommentsLoading ? <Spinner width={20} height={20} color={'#F16506'} /> : `${totalComments} Comments`}
+          {totalCommentsLoading ? (
+            <Spinner width={20} height={20} color={'#F16506'} />
+          ) : (
+            `${totalComments} Comments`
+          )}
         </h4>
       </div>
       {user && (
-        <form onSubmit={handleSubmit(onSendComment)} className="flex flex-row items-start w-full mt-3 px-5 py-3 space-x-3 rounded-xl bg-tomato-light dark:bg-tomato-dark-secondary border border-transparent dark:border-transparent focus-within:border-transparent dark:focus-within:border-tomato-orange">
+        <form
+          onSubmit={handleSubmit(onSendComment)}
+          className="flex flex-row items-start w-full mt-3 px-5 py-3 space-x-3 rounded-xl bg-tomato-light dark:bg-tomato-dark-secondary border border-transparent dark:border-transparent focus-within:border-transparent dark:focus-within:border-tomato-orange"
+        >
           <div
             id="commentbox"
             className="w-full h-full max-h-[15rem] overflow-y-auto cursor-text whitespace-pre outline-none font-normal text-sm"
@@ -115,13 +138,12 @@ const Comments: React.FC<IProps> = ({ post, user, closeModal }) => {
               var text = e.clipboardData.getData('text/plain')
               document.execCommand('insertText', false, text)
             }}
-            onInput={(e: any) => setValue('commentbox', e.currentTarget.textContent, { shouldValidate: true })}
+            onInput={(e: any) =>
+              setValue('commentbox', e.currentTarget.textContent, { shouldValidate: true })
+            }
           />
           {!isSubmitting && (
-            <button
-              type="submit"
-              className="outline-none text-sm text-tomato-orange"
-            >
+            <button type="submit" className="outline-none text-sm text-tomato-orange">
               Send
             </button>
           )}
@@ -160,51 +182,63 @@ const Comments: React.FC<IProps> = ({ post, user, closeModal }) => {
             <div className="flex flex-col items-center justify-center w-full h-full">
               <h3 className="font-light text-sm text-neutral-400">There is no comments yet.</h3>
             </div>
-          )}  
+          )}
           <ul className="mr-3 space-y-2">
             {comments?.pages.map((page: any, i: number) => (
               <React.Fragment key={i}>
-                {page.comments.map((comment: { index: number, id: string, message: string, createdAt: Date, user: { id: string, image: string, name: string } }) => (
-                  <li key={comment.index} className="flex flex-col w-full p-3 rounded-xl bg-tomato-light dark:bg-tomato-dark-slight">
-                    <div className="inline-flex items-start w-full space-x-3">
-                      <button
-                        type="button"
-                        className="outline-none"
-                        onClick={() => {
-                          Router.push(`/profile/${comment.user.id}`)
-                          closeModal()
-                        }}
-                      >
-                        <PostProfile src={comment.user.image} />
-                      </button>
-                      <div className="flex flex-col w-full space-y-1">
-                        <div className="flex flex-row items-center justify-between w-full">
-                          <div className="inline-flex items-center space-x-2">
-                            <button
-                              type="button"
-                              className="outline-none font-bold text-base"
-                              onClick={() => {
-                                Router.push(`/profile/${comment.user.id}`)
-                                window.scrollTo(0, 0)
-                                closeModal()
-                              }}
-                            >
-                              {comment.user.name}
-                            </button>
-                            <p className="font-light text-[10px] text-neutral-400 whitespace-pre-wrap">{moment(comment.createdAt).fromNow()}</p>
+                {page.comments.map(
+                  (comment: {
+                    index: number
+                    id: string
+                    message: string
+                    createdAt: Date
+                    user: { id: string; image: string; name: string }
+                  }) => (
+                    <li
+                      key={comment.index}
+                      className="flex flex-col w-full p-3 rounded-xl bg-tomato-light dark:bg-tomato-dark-slight"
+                    >
+                      <div className="inline-flex items-start w-full space-x-3">
+                        <button
+                          type="button"
+                          className="outline-none"
+                          onClick={() => {
+                            Router.push(`/profile/${comment.user.id}`)
+                            closeModal()
+                          }}
+                        >
+                          <PostProfile src={comment.user.image} />
+                        </button>
+                        <div className="flex flex-col w-full space-y-1">
+                          <div className="flex flex-row items-center justify-between w-full">
+                            <div className="inline-flex items-center space-x-2">
+                              <button
+                                type="button"
+                                className="outline-none font-bold text-base"
+                                onClick={() => {
+                                  Router.push(`/profile/${comment.user.id}`)
+                                  window.scrollTo(0, 0)
+                                  closeModal()
+                                }}
+                              >
+                                {comment.user.name}
+                              </button>
+                              <p className="font-light text-[10px] text-neutral-400 whitespace-pre-wrap">
+                                {moment(comment.createdAt).fromNow()}
+                              </p>
+                            </div>
+                            {user && user.id === comment.user.id && (
+                              <DeleteComment user={user} commentId={comment.id} />
+                            )}
                           </div>
-                          {(user && user.id === comment.user.id) && (
-                            <DeleteComment
-                              user={user}
-                              commentId={comment.id}
-                            />
-                          )}
+                          <p className="font-light text-sm text-neutral-600 dark:text-neutral-200 break-all whitespace-pre-wrap">
+                            {comment.message}
+                          </p>
                         </div>
-                        <p className="font-light text-sm text-neutral-600 dark:text-neutral-200 break-all whitespace-pre-wrap">{comment.message}</p>
                       </div>
-                    </div>
-                  </li>
-                ))}
+                    </li>
+                  )
+                )}
               </React.Fragment>
             ))}
           </ul>
@@ -214,11 +248,13 @@ const Comments: React.FC<IProps> = ({ post, user, closeModal }) => {
               onClick={() => fetchNextPage()}
               disabled={!hasNextPage || isFetchingNextPage}
             >
-              {isFetchingNextPage
-                ? <Spinner width={40} height={40} color={'#F16506'} />
-                : hasNextPage
-                ? 'Load more comments...'
-                : ''}
+              {isFetchingNextPage ? (
+                <Spinner width={40} height={40} color={'#F16506'} />
+              ) : hasNextPage ? (
+                'Load more comments...'
+              ) : (
+                ''
+              )}
             </button>
           </div>
         </div>

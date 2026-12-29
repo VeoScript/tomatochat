@@ -13,8 +13,14 @@ interface IProps {
   loggedInUserId: string
 }
 
-const MemberMenu: React.FC<IProps> = ({ room, children, role, title, memberUserId, loggedInUserId }) => {
-
+const MemberMenu: React.FC<IProps> = ({
+  room,
+  children,
+  role,
+  title,
+  memberUserId,
+  loggedInUserId
+}) => {
   const [isDropdown, setIsDropdown] = React.useState(false)
 
   return (
@@ -31,12 +37,12 @@ const MemberMenu: React.FC<IProps> = ({ room, children, role, title, memberUserI
       </button>
       {isDropdown && (
         <React.Fragment>
-          <button 
+          <button
             className={`${isDropdown ? 'z-10 block fixed inset-0 w-full h-full cursor-default focus:outline-none' : 'hidden'}`}
             type="button"
             onClick={() => {
               setIsDropdown(false)
-            }} 
+            }}
           />
           <div className="absolute right-0 z-20 w-48">
             <div className="flex w-full overflow-hidden shadow-sm rounded-md ring-1 ring-zinc-300 dark:ring-[#464A4D] bg-white dark:bg-tomato-dark-secondary focus:outline-none">
@@ -46,13 +52,12 @@ const MemberMenu: React.FC<IProps> = ({ room, children, role, title, memberUserI
                   className="inline-flex items-center space-x-2 p-3 font-light text-xs text-left cursor-pointer transition ease-in-out duration-200 hover:bg-zinc-100 dark:hover:bg-[#464A4D]"
                   onClick={() => {
                     setIsDropdown(false)
-                  }}>
-
+                  }}
+                >
                   <RiUser3Line className="w-5 h-5 text-zinc-400 transition ease-in-out duration-200 transform hover:scale-90" />
                   <span>View Profile</span>
-
                 </Link>
-                {(role === 'ADMIN') && (
+                {role === 'ADMIN' && (
                   <React.Fragment>
                     <ChangeRole
                       room={room}
@@ -76,7 +81,7 @@ const MemberMenu: React.FC<IProps> = ({ room, children, role, title, memberUserI
         </React.Fragment>
       )}
     </React.Fragment>
-  );
+  )
 }
 
 export default MemberMenu

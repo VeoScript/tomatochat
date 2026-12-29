@@ -12,10 +12,17 @@ interface IProps {
 }
 
 const BookmarksPanel: React.FC<IProps> = ({ user, profile }) => {
-
   const { ref, inView } = useInView()
 
-  const { data: bookmarks, isLoading: bookmarksLoading, isError: bookmarksError, refetch, isFetchingNextPage, fetchNextPage, hasNextPage } = useGetBookmarks(String(user.id))
+  const {
+    data: bookmarks,
+    isLoading: bookmarksLoading,
+    isError: bookmarksError,
+    refetch,
+    isFetchingNextPage,
+    fetchNextPage,
+    hasNextPage
+  } = useGetBookmarks(String(user.id))
 
   React.useEffect(() => {
     if (inView && hasNextPage) {
@@ -60,32 +67,32 @@ const BookmarksPanel: React.FC<IProps> = ({ user, profile }) => {
                   <h1 className="font-black text-4xl text-zinc-800 dark:text-zinc-100">
                     {profile.name} has no bookmarks yet.
                   </h1>
-                  <h3 className="text-lg text-zinc-500">When they do, their bookmarks will show up here.</h3>
+                  <h3 className="text-lg text-zinc-500">
+                    When they do, their bookmarks will show up here.
+                  </h3>
                 </div>
               </div>
             )}
-            {bookmarks && bookmarks.pages.map((page: any, i: number) => (
-              <React.Fragment key={i}>
-                {page.bookmarks.map((bookmark: any, i: number) => (
-                  <CardPost
-                    key={i}
-                    profile={profile}
-                    user={user}
-                    post={bookmark.post}                      
-                  />
-                ))}
-              </React.Fragment>
-            ))}
+            {bookmarks &&
+              bookmarks.pages.map((page: any, i: number) => (
+                <React.Fragment key={i}>
+                  {page.bookmarks.map((bookmark: any, i: number) => (
+                    <CardPost key={i} profile={profile} user={user} post={bookmark.post} />
+                  ))}
+                </React.Fragment>
+              ))}
             <button
               ref={ref}
               onClick={() => fetchNextPage()}
               disabled={!hasNextPage || isFetchingNextPage}
             >
-              {isFetchingNextPage
-                ? <Spinner width={40} height={40} color={'#F16506'} />
-                : hasNextPage
-                ? 'Fetching new posts...'
-                : ''}
+              {isFetchingNextPage ? (
+                <Spinner width={40} height={40} color={'#F16506'} />
+              ) : hasNextPage ? (
+                'Fetching new posts...'
+              ) : (
+                ''
+              )}
             </button>
           </React.Fragment>
         )}

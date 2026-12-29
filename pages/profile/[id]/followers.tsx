@@ -18,19 +18,26 @@ const FollowersPage: NextPage = () => {
   const userId = typeof router.query.id === 'string' ? router.query.id : ''
 
   const { data: user, isLoading: userLoading, isError: userError } = useGetUser(email as string)
-  const { data: profile, isLoading: profileLoading, isError: profileError } = useGetProfile(userId as string)
+  const {
+    data: profile,
+    isLoading: profileLoading,
+    isError: profileError
+  } = useGetProfile(userId as string)
 
   if (status === 'unauthenticated') {
     Router.replace('/login')
-    return (
-      <LoadingPage />
-    )
+    return <LoadingPage />
   }
 
-  if (!router.isReady || status === 'loading' || userLoading || profileLoading || !user || !profile) {
-    return (
-      <LoadingPage />
-    )
+  if (
+    !router.isReady ||
+    status === 'loading' ||
+    userLoading ||
+    profileLoading ||
+    !user ||
+    !profile
+  ) {
+    return <LoadingPage />
   }
 
   if (userError || profileError) {
@@ -45,13 +52,10 @@ const FollowersPage: NextPage = () => {
   return (
     <React.Fragment>
       <Head>
-        <title>{ profile.name }</title>
+        <title>{profile.name}</title>
       </Head>
       <MainLayout user={user}>
-        <Profile
-          user={user}
-          profile={profile}
-        />
+        <Profile user={user} profile={profile} />
       </MainLayout>
     </React.Fragment>
   )

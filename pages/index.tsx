@@ -10,25 +10,24 @@ import { useSession } from '../lib/auth-client'
 import { useGetUser, useGetProfile } from '../lib/ReactQuery'
 
 const Home: NextPage = () => {
+  const { data: session, status } = useSession()
 
-  const { data: session, status,  } = useSession()
-  
   const email = session ? session.user?.email : ''
 
   const { data: user, isLoading, isError } = useGetUser(email as string)
-  const { data: profile, isLoading: profileLoading, isError: profileError } = useGetProfile(user && String(user.id))
+  const {
+    data: profile,
+    isLoading: profileLoading,
+    isError: profileError
+  } = useGetProfile(user && String(user.id))
 
   if (status === 'unauthenticated') {
     Router.replace('/login')
-    return (
-      <LoadingPage />
-    )
+    return <LoadingPage />
   }
 
   if (status === 'loading' || isLoading || profileLoading) {
-    return (
-      <LoadingPage />
-    )
+    return <LoadingPage />
   }
 
   if (isError || profileError) {
@@ -46,10 +45,7 @@ const Home: NextPage = () => {
         <title>TomatoChat</title>
       </Head>
       <MainLayout user={user}>
-        <NewsFeed
-          user={user}
-          profile={profile}
-        />
+        <NewsFeed user={user} profile={profile} />
       </MainLayout>
     </React.Fragment>
   )

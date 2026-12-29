@@ -1,9 +1,4 @@
-import {
-  useQuery,
-  useInfiniteQuery,
-  useMutation,
-  useQueryClient
-} from './reactQueryCompat'
+import { useQuery, useInfiniteQuery, useMutation, useQueryClient } from './reactQueryCompat'
 
 import {
   changeProfile,
@@ -40,25 +35,26 @@ import {
   deleteHobby
 } from './API'
 
-
 // ------------- REACT-QUERY (QUERIES) ------------- //
 
 // QUERY FOR GETTING THE LOGGED IN USER DETAILS (FIND-FIRST)
 export function useGetUser(email: string) {
-  return useQuery(['user', email], 
+  return useQuery(
+    ['user', email],
     async () => {
       const user = fetch(`/api/auth/user/${email}`)
       return (await user).json()
     },
     {
-      enabled: !!email,
+      enabled: !!email
     }
   )
 }
 
 // QUERY FOR GETTING THE PROFILE DETAILS OF SPECIFIC USER (FIND-FIRST)
 export function useGetProfile(userId: string) {
-  return useQuery(['userprofile', userId], 
+  return useQuery(
+    ['userprofile', userId],
     async () => {
       const profile = fetch(`/api/modules/read/userprofile`, {
         method: 'POST',
@@ -70,14 +66,15 @@ export function useGetProfile(userId: string) {
       return (await profile).json()
     },
     {
-      enabled: !!userId,
+      enabled: !!userId
     }
   )
 }
 
 // QUERY FOR GETTING THE RESULTS OF SEARCH PEOPLE
 export function useGetSearchPeople(searchTerm: string) {
-  return useQuery(['searchpeople', searchTerm], 
+  return useQuery(
+    ['searchpeople', searchTerm],
     async () => {
       const search = fetch(`/api/modules/read/search/people`, {
         method: 'POST',
@@ -96,7 +93,8 @@ export function useGetSearchPeople(searchTerm: string) {
 
 // QUERY FOR GETTING THE RESULTS OF SEARCH DISCOVER ROOM
 export function useGetSearchDiscover(searchTerm: string) {
-  return useQuery(['searchdiscover', searchTerm], 
+  return useQuery(
+    ['searchdiscover', searchTerm],
     async () => {
       const search = fetch(`/api/modules/read/search/discover`, {
         method: 'POST',
@@ -115,14 +113,15 @@ export function useGetSearchDiscover(searchTerm: string) {
 
 // QUERY FOR GETTING THE RESULTS OF SEARCH INBOX ROOM
 export function useGetSearchInbox(searchTerm: string, userId: string) {
-  return useQuery(['searchinbox', searchTerm, userId], 
+  return useQuery(
+    ['searchinbox', searchTerm, userId],
     async () => {
       const search = fetch(`/api/modules/read/search/inbox`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify({ searchTerm, userId})
+        body: JSON.stringify({ searchTerm, userId })
       })
       return (await search).json()
     },
@@ -134,35 +133,38 @@ export function useGetSearchInbox(searchTerm: string, userId: string) {
 
 // QUERY FOR GETTING ALL THE ROOMS FROM THE DATABASE (FIND-MANY)
 export function useGetRooms() {
-  return useInfiniteQuery('rooms', 
+  return useInfiniteQuery(
+    'rooms',
     async ({ pageParam = '' }) => {
-      const rooms = fetch(`/api/modules/read/rooms?cursor=${ pageParam }`)
+      const rooms = fetch(`/api/modules/read/rooms?cursor=${pageParam}`)
       return (await rooms).json()
     },
     {
-      getNextPageParam: (lastPage) => lastPage.nextId ?? undefined,
+      getNextPageParam: (lastPage) => lastPage.nextId ?? undefined
     }
   )
 }
 
 // QUERY FOR GETTING THE SPECIFIC ROOM BY ROOM SLUG (FIND-FIRST)
 export function useGetRoom(roomSlug: string) {
-  return useQuery(['room', roomSlug], 
+  return useQuery(
+    ['room', roomSlug],
     async () => {
-      const room = fetch(`/api/modules/read/rooms/${ roomSlug }`)
+      const room = fetch(`/api/modules/read/rooms/${roomSlug}`)
       return (await room).json()
     },
     {
-      enabled: !!roomSlug,
+      enabled: !!roomSlug
     }
   )
 }
 
 // QUERY FOR GETTING ALL OF JOINED ROOMS BY THE USER (FIND-MANY)
 export function useGetJoinedRooms(userId: string) {
-  return useInfiniteQuery(['joined_rooms', userId], 
+  return useInfiniteQuery(
+    ['joined_rooms', userId],
     async ({ pageParam = '' }) => {
-      const response = await fetch(`/api/modules/read/joined-rooms?cursor=${ pageParam }`, {
+      const response = await fetch(`/api/modules/read/joined-rooms?cursor=${pageParam}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -176,28 +178,30 @@ export function useGetJoinedRooms(userId: string) {
     },
     {
       enabled: !!userId,
-      getNextPageParam: (lastPage) => lastPage.nextId ?? undefined,
+      getNextPageParam: (lastPage) => lastPage.nextId ?? undefined
     }
   )
 }
 
 // QUERY FOR GETTING THE SPECIFIC JOINED ROOM BY THE USER (FIND-FIRST)
 export function useGetJoinedRoom(roomSlug: string) {
-  return useQuery(['joined_room', roomSlug], 
+  return useQuery(
+    ['joined_room', roomSlug],
     async () => {
-      const joined_room = fetch(`/api/modules/read/joined-rooms/${ roomSlug }`)
+      const joined_room = fetch(`/api/modules/read/joined-rooms/${roomSlug}`)
       return (await joined_room).json()
     },
     {
       retry: false,
-      enabled: !!roomSlug,
+      enabled: !!roomSlug
     }
   )
 }
 
 // QUERY FOR GETTING ALL MEMBERS OF SPECIFIC JOINED ROOM BY THE USER (FIND-FIRST)
 export function useGetMembers(roomSlug: string) {
-  return useQuery(['members', roomSlug], 
+  return useQuery(
+    ['members', roomSlug],
     async () => {
       const members = fetch('/api/modules/read/members', {
         method: 'POST',
@@ -209,16 +213,17 @@ export function useGetMembers(roomSlug: string) {
       return (await members).json()
     },
     {
-      enabled: !!roomSlug,
+      enabled: !!roomSlug
     }
   )
 }
 
 // QUERY FOR GETTING ALL OF THE CHATS BY SPECIFIC ROOMS (FIND-MANY / USE_INFINITE_QUERY)
 export function useGetChats(roomSlug: string) {
-  return useInfiniteQuery(['chats', roomSlug], 
+  return useInfiniteQuery(
+    ['chats', roomSlug],
     async ({ pageParam = '' }) => {
-      const chats = fetch(`/api/modules/read/chats?cursor=${ pageParam }`, {
+      const chats = fetch(`/api/modules/read/chats?cursor=${pageParam}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -229,7 +234,7 @@ export function useGetChats(roomSlug: string) {
     },
     {
       enabled: !!roomSlug,
-      select: chats => ({
+      select: (chats) => ({
         pages: [...chats.pages],
         pageParams: [...chats.pageParams].reverse()
       }),
@@ -240,9 +245,10 @@ export function useGetChats(roomSlug: string) {
 
 // QUERY FOR GETTING ALL POSTS OF SPECIFIC USER (FIND-FIRST)
 export function useGetUserPosts(userId: string) {
-  return useInfiniteQuery(['get_user_posts', userId], 
+  return useInfiniteQuery(
+    ['get_user_posts', userId],
     async ({ pageParam = '' }) => {
-      const get_user_posts = fetch(`/api/modules/read/posts?cursor=${ pageParam }`, {
+      const get_user_posts = fetch(`/api/modules/read/posts?cursor=${pageParam}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -253,14 +259,15 @@ export function useGetUserPosts(userId: string) {
     },
     {
       enabled: !!userId,
-      getNextPageParam: (lastPage) => lastPage.nextId ?? undefined,
+      getNextPageParam: (lastPage) => lastPage.nextId ?? undefined
     }
   )
 }
 
 // QUERY FOR THE SPECIFIC POST QUERY INFORMATION
 export function useGetUserPost(postId: string) {
-  return useQuery(['get_user_post', postId], 
+  return useQuery(
+    ['get_user_post', postId],
     async () => {
       const get_user_post = fetch('/api/modules/read/posts/specificpost', {
         method: 'POST',
@@ -272,29 +279,31 @@ export function useGetUserPost(postId: string) {
       return (await get_user_post).json()
     },
     {
-      enabled: !!postId,
+      enabled: !!postId
     }
   )
 }
 
 // QUERY FOR GETTING ALL POSTS DISPLAYING IN NEWSFEED PAGE
 export function useGetNewsFeedPosts() {
-  return useInfiniteQuery('get_newsfeed_posts', 
+  return useInfiniteQuery(
+    'get_newsfeed_posts',
     async ({ pageParam = '' }) => {
-      const get_newsfeed_posts = fetch(`/api/modules/read/posts/newsfeed?cursor=${ pageParam }`)
+      const get_newsfeed_posts = fetch(`/api/modules/read/posts/newsfeed?cursor=${pageParam}`)
       return (await get_newsfeed_posts).json()
     },
     {
-      getNextPageParam: (lastPage) => lastPage.nextId ?? undefined,
+      getNextPageParam: (lastPage) => lastPage.nextId ?? undefined
     }
   )
 }
 
 // QUERY FOR GETTING ALL COMMENTS IN POST
 export function useGetPostComments(postId: string) {
-  return useInfiniteQuery(['get_post_comments', postId], 
+  return useInfiniteQuery(
+    ['get_post_comments', postId],
     async ({ pageParam = '' }) => {
-      const get_post_comments = fetch(`/api/modules/read/comments?cursor=${ pageParam }`, {
+      const get_post_comments = fetch(`/api/modules/read/comments?cursor=${pageParam}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -305,14 +314,15 @@ export function useGetPostComments(postId: string) {
     },
     {
       enabled: !!postId,
-      getNextPageParam: (lastPage) => lastPage.nextId ?? undefined,
+      getNextPageParam: (lastPage) => lastPage.nextId ?? undefined
     }
   )
 }
 
 // QUERY FOR COUNTING ALL COMMENTS IN SPECIFIC POST
 export function useGetTotalComments(postId: string) {
-  return useQuery(['total_comments', postId], 
+  return useQuery(
+    ['total_comments', postId],
     async () => {
       const total_comments = fetch('/api/modules/read/comments/count', {
         method: 'POST',
@@ -324,16 +334,17 @@ export function useGetTotalComments(postId: string) {
       return (await total_comments).json()
     },
     {
-      enabled: !!postId,
+      enabled: !!postId
     }
   )
 }
 
 // QUERY FOR GETTING ALL OF USER BOOKMARKS
 export function useGetBookmarks(userId: string) {
-  return useInfiniteQuery('get_bookmarks', 
+  return useInfiniteQuery(
+    'get_bookmarks',
     async ({ pageParam = '' }) => {
-      const get_bookmarks = fetch(`/api/modules/read/bookmarks?cursor=${ pageParam }`, {
+      const get_bookmarks = fetch(`/api/modules/read/bookmarks?cursor=${pageParam}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -344,16 +355,17 @@ export function useGetBookmarks(userId: string) {
     },
     {
       enabled: !!userId,
-      getNextPageParam: (lastPage) => lastPage.nextId ?? undefined,
+      getNextPageParam: (lastPage) => lastPage.nextId ?? undefined
     }
   )
 }
 
 // QUERY FOR GETTING ALL OF USER FOLLOWERS
 export function useGetFollowers(profileId: string) {
-  return useInfiniteQuery(['followers', profileId], 
+  return useInfiniteQuery(
+    ['followers', profileId],
     async ({ pageParam = '' }) => {
-      const followers = fetch(`/api/modules/read/followers?cursor=${ pageParam }`, {
+      const followers = fetch(`/api/modules/read/followers?cursor=${pageParam}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -364,16 +376,17 @@ export function useGetFollowers(profileId: string) {
     },
     {
       enabled: !!profileId,
-      getNextPageParam: (lastPage) => lastPage.nextId ?? undefined,
+      getNextPageParam: (lastPage) => lastPage.nextId ?? undefined
     }
   )
 }
 
 // QUERY FOR GETTING ALL OF USER FOLLOWING
 export function useGetFollowing(profileId: string) {
-  return useInfiniteQuery('following', 
+  return useInfiniteQuery(
+    'following',
     async ({ pageParam = '' }) => {
-      const following = fetch(`/api/modules/read/following?cursor=${ pageParam }`, {
+      const following = fetch(`/api/modules/read/following?cursor=${pageParam}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -384,18 +397,17 @@ export function useGetFollowing(profileId: string) {
     },
     {
       enabled: !!profileId,
-      getNextPageParam: (lastPage) => lastPage.nextId ?? undefined,
+      getNextPageParam: (lastPage) => lastPage.nextId ?? undefined
     }
   )
 }
-
-
 
 // ------------- REACT-QUERY (MUTATIONS) ------------- //
 
 // MUTATION FOR UPDATING THE USER ACCOUNT
 export const useChangeUserAccountMutation = () => {
-  return useMutation((_args: any) => changeAccount({
+  return useMutation((_args: any) =>
+    changeAccount({
       userId: _args.userId,
       name: _args.name,
       username: _args.username,
@@ -406,7 +418,8 @@ export const useChangeUserAccountMutation = () => {
 
 // MUTATION FOR UPDATING NEW PROFILE PHOTO
 export const useChangeProfileMutation = () => {
-  return useMutation((_args: any) => changeProfile({
+  return useMutation((_args: any) =>
+    changeProfile({
       photo: _args.photo,
       userId: _args.userId
     })
@@ -415,7 +428,8 @@ export const useChangeProfileMutation = () => {
 
 // MUTATION FOR UPDATING NEW COVER PHOTO
 export const useChangeCoverMutation = () => {
-  return useMutation((_args: any) => changeCover({
+  return useMutation((_args: any) =>
+    changeCover({
       photo: _args.photo,
       userId: _args.userId
     })
@@ -424,7 +438,8 @@ export const useChangeCoverMutation = () => {
 
 // MUTATION FOR UPDATING THE USER BIO
 export const useChangeBioMutation = () => {
-  return useMutation((_args: any) => changeBio({
+  return useMutation((_args: any) =>
+    changeBio({
       bio: _args.bio,
       userId: _args.userId
     })
@@ -433,7 +448,8 @@ export const useChangeBioMutation = () => {
 
 // MUTATION FOR ADDING HOBBIES
 export const useAddUserHobbiesMutation = () => {
-  return useMutation((_args: any) => addHobbies({
+  return useMutation((_args: any) =>
+    addHobbies({
       hobbyName: _args.hobbyName,
       userId: _args.userId
     })
@@ -442,7 +458,8 @@ export const useAddUserHobbiesMutation = () => {
 
 // MUTATION FOR DELETING HOBBIES
 export const useDeleteUserHobbiesMutation = () => {
-  return useMutation((_args: any) => deleteHobby({
+  return useMutation((_args: any) =>
+    deleteHobby({
       hobbyId: _args.hobbyId
     })
   )
@@ -450,7 +467,8 @@ export const useDeleteUserHobbiesMutation = () => {
 
 // MUTATION FOR UPDATING USER SOCIAL MEDIA LINKS
 export const useChangeSocMedMutation = () => {
-  return useMutation((_args: any) => changeSocMed({
+  return useMutation((_args: any) =>
+    changeSocMed({
       userId: _args.userId,
       facebook: _args.facebook,
       instagram: _args.instagram,
@@ -465,15 +483,17 @@ export const useChangeSocMedMutation = () => {
 // MUTATION FOR CREATING A NEW ROOM
 export const useCreateRoomMutation = () => {
   const queryClient = useQueryClient()
-  return useMutation((_args: any) => createRoom({
-      photo: _args.photo,
-      name: _args.name,
-      privacy: _args.privacy,
-      description: _args.description,
-      password: _args.password,
-      uuidSlug: _args.uuidSlug,
-      userId: _args.userId
-    }),
+  return useMutation(
+    (_args: any) =>
+      createRoom({
+        photo: _args.photo,
+        name: _args.name,
+        privacy: _args.privacy,
+        description: _args.description,
+        password: _args.password,
+        uuidSlug: _args.uuidSlug,
+        userId: _args.userId
+      }),
     {
       onSuccess: () => {
         queryClient.invalidateQueries({ queryKey: ['rooms'] })
@@ -485,15 +505,17 @@ export const useCreateRoomMutation = () => {
 // MUTATION FOR UPDATING A PARTICULAR ROOM
 export const useUpdateRoomMutation = () => {
   const queryClient = useQueryClient()
-  return useMutation((_args: any) => updateRoom({
-      photo: _args.photo,
-      name: _args.name,
-      privacy: _args.privacy,
-      description: _args.description,
-      password: _args.password,
-      roomSlug: _args.roomSlug,
-      userId: _args.userId
-    }),
+  return useMutation(
+    (_args: any) =>
+      updateRoom({
+        photo: _args.photo,
+        name: _args.name,
+        privacy: _args.privacy,
+        description: _args.description,
+        password: _args.password,
+        roomSlug: _args.roomSlug,
+        userId: _args.userId
+      }),
     {
       onSuccess: () => {
         queryClient.invalidateQueries({ queryKey: ['rooms'] })
@@ -504,7 +526,8 @@ export const useUpdateRoomMutation = () => {
 
 // MUTATION FOR JOINING A PUBLIC ROOM
 export const useJoinPublicRoomMutation = () => {
-  return useMutation((_args: any) => joinPublicRoom({
+  return useMutation((_args: any) =>
+    joinPublicRoom({
       slug: _args.slug,
       userId: _args.userId
     })
@@ -513,7 +536,8 @@ export const useJoinPublicRoomMutation = () => {
 
 // MUTATION FOR JOINING A PRIVATE ROOM
 export const useJoinPrivateRoomMutation = () => {
-  return useMutation((_args: any) => joinPrivateRoom({
+  return useMutation((_args: any) =>
+    joinPrivateRoom({
       slug: _args.slug,
       userId: _args.userId,
       passcode: _args.passcode
@@ -523,7 +547,8 @@ export const useJoinPrivateRoomMutation = () => {
 
 // MUTATION FOR SENDING CHAT AFTER JOINING NEW HOST (e.g. "Polano join the room.")
 export const useSendChatJoinMutation = () => {
-  return useMutation((_args: any) => sendChatJoin({
+  return useMutation((_args: any) =>
+    sendChatJoin({
       chatbox: _args.chatbox,
       userId: _args.userId,
       roomSlug: _args.roomSlug
@@ -533,7 +558,8 @@ export const useSendChatJoinMutation = () => {
 
 // MUTATION FOR SENDING A NORMAL CHAT
 export const useSendChatMutation = () => {
-  return useMutation((_args: any) => sendChat({
+  return useMutation((_args: any) =>
+    sendChat({
       chatbox: _args.chatbox,
       userId: _args.userId,
       roomSlug: _args.roomSlug
@@ -543,7 +569,8 @@ export const useSendChatMutation = () => {
 
 // MUTATION FOR SENDING A NORMAL CHAT
 export const useSendChatImageMutation = () => {
-  return useMutation((_args: any) => sendChatImage({
+  return useMutation((_args: any) =>
+    sendChatImage({
       chatbox: _args.chatbox,
       userId: _args.userId,
       roomSlug: _args.roomSlug
@@ -605,7 +632,8 @@ export const useSendChatImageMutation = () => {
 
 // MUTATION FOR GETTING THE LAST CHAT OF THE MEMBER
 export const useLastChatMutation = () => {
-  return useMutation((_args: any) => sendLastChat({
+  return useMutation((_args: any) =>
+    sendLastChat({
       roomSlug: _args.roomSlug,
       lastChat: _args.lastChat,
       lastChatType: _args.lastChatType,
@@ -618,7 +646,8 @@ export const useLastChatMutation = () => {
 
 // MUTATION FOR SEEN THE CHATS BY THE ROOM PARTICIPANTS
 export const useSeenChatMutation = () => {
-  return useMutation((_args: any) => seenChat({
+  return useMutation((_args: any) =>
+    seenChat({
       joinedRoomId: _args.joinedRoomId
     })
   )
@@ -626,7 +655,8 @@ export const useSeenChatMutation = () => {
 
 // MUTATION FOR CHANGING THE ROLE OF SELECTED MEMBER
 export const useChangeRole = () => {
-  return useMutation((_args: any) => changeRole({
+  return useMutation((_args: any) =>
+    changeRole({
       joinedRoomId: _args.joinedRoomId,
       role: _args.role
     })
@@ -635,7 +665,8 @@ export const useChangeRole = () => {
 
 // MUTATION FOR CHANGING THE ROLE OF SELECTED MEMBER
 export const useDeleteChat = () => {
-  return useMutation((_args: any) => deleteChat({
+  return useMutation((_args: any) =>
+    deleteChat({
       chatId: _args.chatId
     })
   )
@@ -643,7 +674,8 @@ export const useDeleteChat = () => {
 
 // MUTATION FOR LEAVE USER BY THE SPECIFIC ROOM
 export const useLeaveUser = () => {
-  return useMutation((_args: any) => leaveUser({
+  return useMutation((_args: any) =>
+    leaveUser({
       joinedRoomId: _args.joinedRoomId
     })
   )
@@ -651,7 +683,8 @@ export const useLeaveUser = () => {
 
 // MUTATION FOR KICKING OUT THE USER BY SPECIFIC ROOM
 export const useKickOutUser = () => {
-  return useMutation((_args: any) => kickOutUser({
+  return useMutation((_args: any) =>
+    kickOutUser({
       joinedRoomId: _args.joinedRoomId,
       userId: _args.userId
     })
@@ -660,7 +693,8 @@ export const useKickOutUser = () => {
 
 // MUTATION FOR DELETING SPECIFIC ROOM
 export const useDeleteRoom = () => {
-  return useMutation((_args: any) => deleteRoom({
+  return useMutation((_args: any) =>
+    deleteRoom({
       roomId: _args.roomId
     })
   )
@@ -668,11 +702,14 @@ export const useDeleteRoom = () => {
 
 // MUTATION FOR CREATING NEW POST
 export const useCreatePost = () => {
-  return useMutation((_args: any) => createPost({
-      description: _args.description,
-      postId: _args.postId,
-      userId: _args.userId
-    }), {
+  return useMutation(
+    (_args: any) =>
+      createPost({
+        description: _args.description,
+        postId: _args.postId,
+        userId: _args.userId
+      }),
+    {
       meta: { skipGlobalInvalidation: true }
     }
   )
@@ -680,7 +717,8 @@ export const useCreatePost = () => {
 
 // MUTATION FOR DELETE A POST
 export const useDeletePost = () => {
-  return useMutation((_args: { postId: string }) => deletePost({
+  return useMutation((_args: { postId: string }) =>
+    deletePost({
       postId: _args.postId
     })
   )
@@ -688,10 +726,13 @@ export const useDeletePost = () => {
 
 // MUTATION FOR CREATING NEW STORY
 export const useCreateStory = () => {
-  return useMutation((_args: any) => createStory({
-      imageUrl: _args.imageUrl,
-      postId: _args.postId
-    }), {
+  return useMutation(
+    (_args: any) =>
+      createStory({
+        imageUrl: _args.imageUrl,
+        postId: _args.postId
+      }),
+    {
       meta: { skipGlobalInvalidation: true }
     }
   )
@@ -699,7 +740,8 @@ export const useCreateStory = () => {
 
 // MUTATION FOR LIKING THE POST
 export const useLikePost = () => {
-  return useMutation((_args: { postId: string, userId: string }) => likePost({
+  return useMutation((_args: { postId: string; userId: string }) =>
+    likePost({
       postId: _args.postId,
       userId: _args.userId
     })
@@ -708,7 +750,8 @@ export const useLikePost = () => {
 
 // MUTATION FOR UNLIKING THE POST
 export const useUnlikePost = () => {
-  return useMutation((_args: { postId: string, userId: string }) => unlikePost({
+  return useMutation((_args: { postId: string; userId: string }) =>
+    unlikePost({
       postId: _args.postId,
       userId: _args.userId
     })
@@ -717,7 +760,8 @@ export const useUnlikePost = () => {
 
 // MUTATION FOR COMMENTING THE POST
 export const useCommentPost = () => {
-  return useMutation((_args: { message: string, postId: string, userId: string }) => commentPost({
+  return useMutation((_args: { message: string; postId: string; userId: string }) =>
+    commentPost({
       message: _args.message,
       postId: _args.postId,
       userId: _args.userId
@@ -727,7 +771,8 @@ export const useCommentPost = () => {
 
 // MUTATION FOR DELETING THE COMMENT
 export const useDeleteCommentPost = () => {
-  return useMutation((_args: { commentId: string }) => deleteCommentPost({
+  return useMutation((_args: { commentId: string }) =>
+    deleteCommentPost({
       commentId: _args.commentId
     })
   )
@@ -735,7 +780,8 @@ export const useDeleteCommentPost = () => {
 
 // MUTATION FOR ADD POST TO USER BOOKMARKS
 export const useAddToBookmark = () => {
-  return useMutation((_args: { postId: string, userId: string }) => addToBookmark({
+  return useMutation((_args: { postId: string; userId: string }) =>
+    addToBookmark({
       postId: _args.postId,
       userId: _args.userId
     })
@@ -744,7 +790,8 @@ export const useAddToBookmark = () => {
 
 // MUTATION FOR ADD POST TO USER BOOKMARKS
 export const useDeleteToBookmark = () => {
-  return useMutation((_args: { postId: string, userId: string }) => deleteToBookmark({
+  return useMutation((_args: { postId: string; userId: string }) =>
+    deleteToBookmark({
       postId: _args.postId,
       userId: _args.userId
     })
@@ -753,7 +800,8 @@ export const useDeleteToBookmark = () => {
 
 // MUTATION FOR FOLLOW FUNCTION
 export const useFollowUser = () => {
-  return useMutation((_args: { profileId: string, userId: string }) => followUser({
+  return useMutation((_args: { profileId: string; userId: string }) =>
+    followUser({
       profileId: _args.profileId,
       userId: _args.userId
     })
@@ -762,7 +810,8 @@ export const useFollowUser = () => {
 
 // MUTATION FOR UNFOLLOW FUNCTION
 export const useUnfollowUser = () => {
-  return useMutation((_args: { profileId: string, userId: string }) => unfollowUser({
+  return useMutation((_args: { profileId: string; userId: string }) =>
+    unfollowUser({
       profileId: _args.profileId,
       userId: _args.userId
     })

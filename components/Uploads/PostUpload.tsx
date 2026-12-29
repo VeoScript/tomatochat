@@ -7,7 +7,6 @@ interface IProps {
 }
 
 const PostUpload: React.FC<IProps> = ({ handleAddImage, disabled = false }) => {
-
   return (
     <React.Fragment>
       <label

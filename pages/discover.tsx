@@ -10,7 +10,6 @@ import { useSession } from '../lib/auth-client'
 import { useGetUser } from '../lib/ReactQuery'
 
 const Discover: NextPage = () => {
-
   const { data: session, status } = useSession()
 
   const email = session ? session.user?.email : ''
@@ -19,15 +18,11 @@ const Discover: NextPage = () => {
 
   if (status === 'unauthenticated') {
     Router.replace('/login')
-    return (
-      <LoadingPage />
-    )
+    return <LoadingPage />
   }
 
   if (status === 'loading' || isLoading) {
-    return (
-      <LoadingPage />
-    )
+    return <LoadingPage />
   }
 
   if (isError) {

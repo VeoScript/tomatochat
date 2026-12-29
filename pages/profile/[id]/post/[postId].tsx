@@ -34,25 +34,22 @@ const PostID: NextPage = () => {
   if (!router.isReady || !postId || !specificPost || !user || !profile) {
     return <LoadingPage />
   }
-  
+
   return (
     <React.Fragment>
       <Head>
-        <title>{ profile ? `Post of ${profile?.name}` : 'Loading...' }</title>
-        {specificPost && <SEO
-          title={`Post of ${specificPost.user.name}' in TomatoChat.`}
-          description={specificPost.description}
-          image={specificPost.stories.length > 0 ? specificPost.stories[0].image : null}
-          url={`${process.env.VERCEL_BASE_URL}/profile/${specificPost.userId}/post/${specificPost.id}`}
-        />}
-      </Head>
-      <MainLayout user={user}>
+        <title>{profile ? `Post of ${profile?.name}` : 'Loading...'}</title>
         {specificPost && (
-          <PostURL
-            user={user}
-            post={specificPost}
+          <SEO
+            title={`Post of ${specificPost.user.name}' in TomatoChat.`}
+            description={specificPost.description}
+            image={specificPost.stories.length > 0 ? specificPost.stories[0].image : null}
+            url={`${process.env.VERCEL_BASE_URL}/profile/${specificPost.userId}/post/${specificPost.id}`}
           />
         )}
+      </Head>
+      <MainLayout user={user}>
+        {specificPost && <PostURL user={user} post={specificPost} />}
       </MainLayout>
     </React.Fragment>
   )

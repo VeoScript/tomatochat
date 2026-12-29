@@ -18,34 +18,40 @@ interface BioFormData {
 }
 
 const ProfileInfoCard: React.FC<IProps> = ({ user, profile }) => {
-
   const changeBioMutation = useChangeBioMutation()
 
   const [isEditIntro, setIsEditIntro] = React.useState(false)
 
-  const { handleSubmit: handleSubmitBio, register: registerBio, reset: resetBio, formState: { isSubmitting: isSubmittingBio } } = useForm<BioFormData>()
+  const {
+    handleSubmit: handleSubmitBio,
+    register: registerBio,
+    reset: resetBio,
+    formState: { isSubmitting: isSubmittingBio }
+  } = useForm<BioFormData>()
 
   const onChangeBio = async (formData: BioFormData) => {
-    await changeBioMutation.mutateAsync({
-      bio: formData.bio,
-      userId: user.id
-    },
-    {
-      onError: (error) => {
-        console.error(error)
+    await changeBioMutation.mutateAsync(
+      {
+        bio: formData.bio,
+        userId: user.id
       },
-      onSuccess: () => {
-        setIsEditIntro(false)
-        toast.custom((trigger) => (
-          <CustomToaster
-            toast={toast}
-            trigger={trigger}
-            type={'Success'}
-            message={'Bio updated successfully.'}
-          />
-        ))
+      {
+        onError: (error) => {
+          console.error(error)
+        },
+        onSuccess: () => {
+          setIsEditIntro(false)
+          toast.custom((trigger) => (
+            <CustomToaster
+              toast={toast}
+              trigger={trigger}
+              type={'Success'}
+              message={'Bio updated successfully.'}
+            />
+          ))
+        }
       }
-    })
+    )
   }
 
   return (
@@ -55,7 +61,7 @@ const ProfileInfoCard: React.FC<IProps> = ({ user, profile }) => {
           <h2 className="font-bold text-lg text-zinc-700 dark:text-neutral-500">
             {!isEditIntro ? 'Intro' : 'Update Intro'}
           </h2>
-          {(!isEditIntro && user.id === profile.id) && (
+          {!isEditIntro && user.id === profile.id && (
             <button
               type="button"
               className="outline-none transition ease-in-out duration-100 transform hover:scale-95"
@@ -116,7 +122,7 @@ const ProfileInfoCard: React.FC<IProps> = ({ user, profile }) => {
         <div className="flex flex-col">
           <h2 className="font-bold text-lg text-zinc-700 dark:text-neutral-500">Hobbies</h2>
           <div className="inline w-full">
-            {profile.hobbies.map((hobby: { id: string, name: string }) => (
+            {profile.hobbies.map((hobby: { id: string; name: string }) => (
               <p
                 key={hobby.id}
                 className="inline-flex items-center justify-center mx-0.5 my-0.5 px-3 py-1 rounded-full text-xs text-center text-white cursor-default bg-tomato-orange"
@@ -131,12 +137,10 @@ const ProfileInfoCard: React.FC<IProps> = ({ user, profile }) => {
         <div className="inline-flex items-center justify-between w-full">
           <h2 className="font-bold text-lg text-zinc-700 dark:text-neutral-500">Social Links</h2>
           <div className="flex">
-            {user.id === profile.id && (
-              <UpdateSocialMediaLinks profile={profile} />
-            )}
+            {user.id === profile.id && <UpdateSocialMediaLinks profile={profile} />}
           </div>
         </div>
-        {(!profile.facebook) && (
+        {!profile.facebook && (
           <p className="font-normal text-sm text-zinc-600 dark:text-neutral-500">
             No social media links.
           </p>
@@ -145,83 +149,65 @@ const ProfileInfoCard: React.FC<IProps> = ({ user, profile }) => {
           <Link
             href={`https://www.facebook.com/${profile.facebook}`}
             className="flex items-center space-x-2 hover:text-zinc-400 dark:hover:text-tomato-orange"
-            target="_blank">
-
+            target="_blank"
+          >
             <Facebook className="w-4 h-4 fill-current text-zinc-500" />
-            <span className="font-normal text-sm">
-              @{profile.facebook}
-            </span>
-
+            <span className="font-normal text-sm">@{profile.facebook}</span>
           </Link>
         )}
         {profile.instagram && (
           <Link
             href={`https://www.instagram.com/${profile.instagram}`}
             className="flex items-center space-x-2 hover:text-zinc-400 dark:hover:text-tomato-orange"
-            target="_blank">
-
+            target="_blank"
+          >
             <Instagram className="w-4 h-4 fill-current text-zinc-500" />
-            <span className="font-normal text-sm">
-              @{profile.instagram}
-            </span>
-
+            <span className="font-normal text-sm">@{profile.instagram}</span>
           </Link>
         )}
         {profile.twitter && (
           <Link
             href={`https://www.twitter.com/${profile.twitter}`}
             className="flex items-center space-x-2 hover:text-zinc-400 dark:hover:text-tomato-orange"
-            target="_blank">
-
+            target="_blank"
+          >
             <Twitter className="w-4 h-4 fill-current text-zinc-500" />
-            <span className="font-normal text-sm">
-              @{profile.twitter}
-            </span>
-
+            <span className="font-normal text-sm">@{profile.twitter}</span>
           </Link>
         )}
         {profile.tiktok && (
           <Link
             href={`https://www.tiktok.com/${profile.tiktok}`}
             className="flex items-center space-x-2 hover:text-zinc-400 dark:hover:text-tomato-orange"
-            target="_blank">
-
+            target="_blank"
+          >
             <TikTok className="w-4 h-4 fill-current text-zinc-500" />
-            <span className="font-normal text-sm">
-              @{profile.tiktok}
-            </span>
-
+            <span className="font-normal text-sm">@{profile.tiktok}</span>
           </Link>
         )}
         {profile.linkedin && (
           <Link
             href={`${profile.linkedin}`}
             className="flex items-center space-x-2 hover:text-zinc-400 dark:hover:text-tomato-orange"
-            target="_blank">
-
+            target="_blank"
+          >
             <RiLinkedinFill className="w-4 h-4 fill-current text-zinc-500" />
-            <span className="font-normal text-sm">
-              LinkedIn
-            </span>
-
+            <span className="font-normal text-sm">LinkedIn</span>
           </Link>
         )}
         {profile.youtube && (
           <Link
             href={`${profile.youtube}`}
             className="flex items-center space-x-2 hover:text-zinc-400 dark:hover:text-tomato-orange"
-            target="_blank">
-
+            target="_blank"
+          >
             <Youtube className="w-4 h-4 fill-current text-zinc-500" />
-            <span className="font-normal text-sm">
-              YouTube
-            </span>
-
+            <span className="font-normal text-sm">YouTube</span>
           </Link>
         )}
       </div>
     </div>
-  );
+  )
 }
 
 export default ProfileInfoCard

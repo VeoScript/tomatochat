@@ -18,7 +18,6 @@ interface IProps {
 }
 
 const Login: NextPage<IProps> = ({ providers }) => {
-
   const { status } = useSession()
   const router = useRouter()
   const { error } = router.query
@@ -47,9 +46,7 @@ const Login: NextPage<IProps> = ({ providers }) => {
   }
 
   if (status === 'loading') {
-    return (
-      <LoadingPage />
-    )
+    return <LoadingPage />
   }
 
   return (
@@ -58,9 +55,7 @@ const Login: NextPage<IProps> = ({ providers }) => {
         <title>TomatoChat (Login)</title>
       </Head>
       <StaticLayout>
-        {error && (
-          <AuthenticationError error={error} errors={errors} />
-        )}
+        {error && <AuthenticationError error={error} errors={errors} />}
         <div className="flex flex-col w-full space-y-2">
           {Object.values(providers).map((provider) => (
             <div className="flex justify-center w-full" key={provider.name}>
@@ -96,12 +91,14 @@ const Login: NextPage<IProps> = ({ providers }) => {
                 Privacy Policy
               </Link>
             </p>
-            <p className="font-light text-zinc-800 dark:text-zinc-100 text-[11px]">&copy; 2022 TomatoChat. All rights reserved.</p>
+            <p className="font-light text-zinc-800 dark:text-zinc-100 text-[11px]">
+              &copy; 2022 TomatoChat. All rights reserved.
+            </p>
           </div>
         </div>
       </StaticLayout>
     </Fragment>
-  );
+  )
 }
 
 export const getServerSideProps: GetServerSideProps = async (ctx: GetServerSidePropsContext) => {

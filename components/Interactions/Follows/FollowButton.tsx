@@ -14,10 +14,12 @@ interface IProps {
 }
 
 const FollowButton: React.FC<IProps> = ({ user, profile, size }) => {
-
   const followUser = useFollowUser()
 
-  const { handleSubmit, formState: { isSubmitting } } = useForm()
+  const {
+    handleSubmit,
+    formState: { isSubmitting }
+  } = useForm()
 
   const onFollow = async () => {
     const profileId = profile.id
@@ -32,7 +34,9 @@ const FollowButton: React.FC<IProps> = ({ user, profile, size }) => {
   return (
     <React.Fragment>
       {isSubmitting && (
-        <div className={`inline-flex items-center justify-center ${size} space-x-2 outline-none px-3 py-2 rounded-md cursor-pointer text-center text-sm text-white bg-tomato-orange`}>
+        <div
+          className={`inline-flex items-center justify-center ${size} space-x-2 outline-none px-3 py-2 rounded-md cursor-pointer text-center text-sm text-white bg-tomato-orange`}
+        >
           <Spinner width={20} height={20} color={'#FFFFFF'} />
           <span>Loading...</span>
         </div>

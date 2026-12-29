@@ -20,9 +20,7 @@ const RoomSlug: NextPage = () => {
   const { data: user, isLoading, isError } = useGetUser(email as string)
 
   if (!router.isReady || !roomSlug || status === 'loading' || isLoading || !user) {
-    return (
-      <LoadingPage />
-    )
+    return <LoadingPage />
   }
 
   if (isError) {
@@ -36,9 +34,7 @@ const RoomSlug: NextPage = () => {
 
   if (status === 'unauthenticated') {
     Router.replace('/login')
-    return (
-      <LoadingPage />
-    )
+    return <LoadingPage />
   }
 
   return (

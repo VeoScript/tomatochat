@@ -21,18 +21,26 @@ function loadImage(blob: Blob): Promise<HTMLImageElement> {
 
 function canvasToBlob(canvas: HTMLCanvasElement, type: string, quality: number): Promise<Blob> {
   return new Promise((resolve, reject) => {
-    canvas.toBlob((blob) => {
-      if (!blob) {
-        reject(new Error('Unable to compress image'))
-        return
-      }
-      resolve(blob)
-    }, type, quality)
+    canvas.toBlob(
+      (blob) => {
+        if (!blob) {
+          reject(new Error('Unable to compress image'))
+          return
+        }
+        resolve(blob)
+      },
+      type,
+      quality
+    )
   })
 }
 
 export async function compressImage(file: Blob): Promise<File | Blob> {
-  if (typeof window === 'undefined' || !file.type.startsWith('image/') || file.size <= MIN_COMPRESS_BYTES) {
+  if (
+    typeof window === 'undefined' ||
+    !file.type.startsWith('image/') ||
+    file.size <= MIN_COMPRESS_BYTES
+  ) {
     return file
   }
 

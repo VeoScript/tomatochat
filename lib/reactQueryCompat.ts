@@ -17,10 +17,12 @@ type LegacyQueryOptions<TData, TSelected = TData> = Omit<
   'queryKey' | 'queryFn'
 >
 
-type LegacyInfiniteQueryOptions<TData> = Partial<Omit<
-  UseInfiniteQueryOptions<TData, Error, TData, QueryKey, string>,
-  'queryKey' | 'queryFn' | 'initialPageParam'
->>
+type LegacyInfiniteQueryOptions<TData> = Partial<
+  Omit<
+    UseInfiniteQueryOptions<TData, Error, TData, QueryKey, string>,
+    'queryKey' | 'queryFn' | 'initialPageParam'
+  >
+>
 
 type LegacyPageContext = {
   pageParam?: string
@@ -60,9 +62,4 @@ export function useMutation<TData = unknown, TVariables = void, TContext = unkno
   return useTanstackMutation({ mutationFn, ...options })
 }
 
-export {
-  MutationCache,
-  QueryClient,
-  QueryClientProvider,
-  useQueryClient
-}
+export { MutationCache, QueryClient, QueryClientProvider, useQueryClient }

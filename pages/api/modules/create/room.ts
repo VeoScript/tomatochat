@@ -2,7 +2,7 @@ import type { NextApiRequest, NextApiResponse } from 'next'
 import prisma from '../../../../lib/Prisma'
 import bcrypt from 'bcryptjs'
 
-export default async function handler( req: NextApiRequest, res: NextApiResponse) {
+export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   try {
     if (req.method === 'POST') {
       const date = new Date()
@@ -12,7 +12,7 @@ export default async function handler( req: NextApiRequest, res: NextApiResponse
 
       const salt = await bcrypt.genSalt()
       const hashedPassword = await bcrypt.hash(rawPassword, salt)
-      
+
       await prisma.room.create({
         data: {
           date: String(date),
@@ -42,9 +42,9 @@ export default async function handler( req: NextApiRequest, res: NextApiResponse
     }
   } catch (error) {
     if (error instanceof Error && 'code' in error && error.code === 'P2002') {
-        res.status(500).json({
-          message: `Name is already existed, a new room cannot be created using this name.`
-        })
+      res.status(500).json({
+        message: `Name is already existed, a new room cannot be created using this name.`
+      })
     }
     throw error
   }

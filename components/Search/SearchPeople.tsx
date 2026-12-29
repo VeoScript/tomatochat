@@ -6,7 +6,6 @@ import { useGetSearchPeople } from '../../lib/ReactQuery'
 import { RiEmotionSadLine, RiSearchLine } from 'react-icons/ri'
 
 const SearchPeople = () => {
-  
   const [searchTerm, setSearchTerm] = React.useState('')
   const [isDisplay, setIsDisplay] = React.useState(false)
 
@@ -14,16 +13,18 @@ const SearchPeople = () => {
 
   const handleChange = async (e: { target: { value: any } }) => {
     setSearchTerm(e.target.value)
-    if(!e.target.value) {
+    if (!e.target.value) {
       setIsDisplay(false)
     } else {
       setIsDisplay(true)
     }
   }
 
-  const searchResults = !searchTerm ? users : users?.filter((user: any) => 
-    user.name.toLocaleLowerCase().includes(searchTerm.toLocaleLowerCase())
-  )
+  const searchResults = !searchTerm
+    ? users
+    : users?.filter((user: any) =>
+        user.name.toLocaleLowerCase().includes(searchTerm.toLocaleLowerCase())
+      )
 
   return (
     <React.Fragment>
@@ -39,13 +40,13 @@ const SearchPeople = () => {
       </span>
       {isDisplay && (
         <React.Fragment>
-          <button 
+          <button
             className={`${isDisplay ? 'z-10 block fixed inset-0 w-full h-full cursor-default focus:outline-none' : 'hidden'}`}
             type="button"
             onClick={() => {
               setIsDisplay(false)
               setSearchTerm('')
-            }} 
+            }}
           />
           <div className="absolute top-11 z-20 w-full backdrop-blur-xl dark:backdrop-blur-sm bg-opacity-80">
             <div className="flex w-full h-full max-h-[20rem] overflow-y-auto rounded-md border back-shadow shadow-lg bg-white dark:bg-tomato-dark-secondary focus:outline-none">
@@ -65,33 +66,35 @@ const SearchPeople = () => {
                     <p className="font-light text-xs">Failed to load, try to search again.</p>
                   </div>
                 )}
-                {searchResults?.map(( user: {id: string, name: string, image: string, username: string}, i: number ) => (
-                  <Link
-                    key={i}
-                    href={`/profile/${user.id}`}
-                    className="inline-flex items-center space-x-2 p-2 font-light text-sm text-left cursor-pointer transition ease-in-out duration-200 hover:bg-zinc-100 dark:hover:bg-[#464A4D]"
-                    onClick={() => {
-                      setIsDisplay(false)
-                      setSearchTerm('')
-                    }}>
-
-                    <RoomImage src={ user.image } />
-                    <div className="flex flex-col">
-                      <span className="font-normal">{ user.name }</span>
-                      {user.username && (
-                        <span>@{ user.username }</span>
-                      )}
-                    </div>
-
-                  </Link>
-                ))}
+                {searchResults?.map(
+                  (
+                    user: { id: string; name: string; image: string; username: string },
+                    i: number
+                  ) => (
+                    <Link
+                      key={i}
+                      href={`/profile/${user.id}`}
+                      className="inline-flex items-center space-x-2 p-2 font-light text-sm text-left cursor-pointer transition ease-in-out duration-200 hover:bg-zinc-100 dark:hover:bg-[#464A4D]"
+                      onClick={() => {
+                        setIsDisplay(false)
+                        setSearchTerm('')
+                      }}
+                    >
+                      <RoomImage src={user.image} />
+                      <div className="flex flex-col">
+                        <span className="font-normal">{user.name}</span>
+                        {user.username && <span>@{user.username}</span>}
+                      </div>
+                    </Link>
+                  )
+                )}
               </div>
             </div>
           </div>
         </React.Fragment>
       )}
     </React.Fragment>
-  );
+  )
 }
 
 export default SearchPeople

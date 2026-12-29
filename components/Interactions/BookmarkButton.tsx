@@ -11,14 +11,15 @@ interface IProps {
   }
   post: {
     id: string
-    bookmarks: [{
-      userId: string
-    }]
+    bookmarks: [
+      {
+        userId: string
+      }
+    ]
   }
 }
 
 const BookmarkButton: React.FC<IProps> = ({ user, post }) => {
-
   const addToBookmark = useAddToBookmark()
   const deleteToBookmark = useDeleteToBookmark()
 
@@ -37,42 +38,46 @@ const BookmarkButton: React.FC<IProps> = ({ user, post }) => {
 
   // function for adding the post to bookmark
   async function onAddToBookmark(postId: string) {
-    await addToBookmark.mutateAsync({
-      userId,
-      postId
-    },
-    {
-      onSuccess: () => {
-        toast.custom((trigger) => (
-          <CustomToaster
-            toast={toast}
-            trigger={trigger}
-            type={'Success'}
-            message={'Saved to bookmarks successfully.'}
-          />
-        ))
+    await addToBookmark.mutateAsync(
+      {
+        userId,
+        postId
+      },
+      {
+        onSuccess: () => {
+          toast.custom((trigger) => (
+            <CustomToaster
+              toast={toast}
+              trigger={trigger}
+              type={'Success'}
+              message={'Saved to bookmarks successfully.'}
+            />
+          ))
+        }
       }
-    })
+    )
   }
 
   // function for removing the post on bookmark
   async function onDeleteToBookmark(postId: string) {
-    await deleteToBookmark.mutateAsync({
-      userId,
-      postId
-    },
-    {
-      onSuccess: () => {
-        toast.custom((trigger) => (
-          <CustomToaster
-            toast={toast}
-            trigger={trigger}
-            type={'Info'}
-            message={'Removed to your bookmarks successfully.'}
-          />
-        ))
+    await deleteToBookmark.mutateAsync(
+      {
+        userId,
+        postId
+      },
+      {
+        onSuccess: () => {
+          toast.custom((trigger) => (
+            <CustomToaster
+              toast={toast}
+              trigger={trigger}
+              type={'Info'}
+              message={'Removed to your bookmarks successfully.'}
+            />
+          ))
+        }
       }
-    })
+    )
   }
 
   return (
@@ -80,15 +85,15 @@ const BookmarkButton: React.FC<IProps> = ({ user, post }) => {
       title="Reaction"
       className="outline-none transition ease-in-out duration-200 transform hover:scale-90"
       onClick={async () => {
-      bookmark ? await onDeleteToBookmark(postId) : await onAddToBookmark(postId)
-      setBookmark(!bookmark)
-    }}>
+        bookmark ? await onDeleteToBookmark(postId) : await onAddToBookmark(postId)
+        setBookmark(!bookmark)
+      }}
+    >
       {bookmark ? (
-          <RiBookmarkFill className="w-6 h-6 text-blue-500 focus:text-neutral-400" />
-        ) : (
-          <RiBookmarkFill className="w-6 h-6 text-neutral-400 focus:text-blue-500" />
-        )
-      }
+        <RiBookmarkFill className="w-6 h-6 text-blue-500 focus:text-neutral-400" />
+      ) : (
+        <RiBookmarkFill className="w-6 h-6 text-neutral-400 focus:text-blue-500" />
+      )}
     </button>
   )
 }

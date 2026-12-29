@@ -6,9 +6,20 @@ import Spinner from '../../../utils/Spinner'
 import RoomImage from '../../Images/RoomImage'
 import { toast } from 'react-hot-toast'
 import { useForm } from 'react-hook-form'
-import { useUpdateRoomMutation, useSendChatJoinMutation, useLastChatMutation } from '../../../lib/ReactQuery'
+import {
+  useUpdateRoomMutation,
+  useSendChatJoinMutation,
+  useLastChatMutation
+} from '../../../lib/ReactQuery'
 import { uploadImageToImgBB } from '../../../lib/ImgBB'
-import { RiSettingsLine, RiCameraFill , RiText, RiAlignRight, RiKey2Line, RiCloseLine } from 'react-icons/ri'
+import {
+  RiSettingsLine,
+  RiCameraFill,
+  RiText,
+  RiAlignRight,
+  RiKey2Line,
+  RiCloseLine
+} from 'react-icons/ri'
 
 interface IProps {
   room: any
@@ -24,7 +35,6 @@ interface FormData {
 }
 
 const RoomSettings: React.FC<IProps> = ({ room, user }) => {
-
   const updateRoomMutation = useUpdateRoomMutation()
   const sendChatJoinMutation = useSendChatJoinMutation()
   const lastChat = useLastChatMutation()
@@ -42,7 +52,12 @@ const RoomSettings: React.FC<IProps> = ({ room, user }) => {
     description: room.description
   }
 
-  const { handleSubmit, register, reset, formState: { isSubmitting } } = useForm<FormData>({ defaultValues })
+  const {
+    handleSubmit,
+    register,
+    reset,
+    formState: { isSubmitting }
+  } = useForm<FormData>({ defaultValues })
 
   const openModal = () => {
     reset(defaultValues)
@@ -63,11 +78,11 @@ const RoomSettings: React.FC<IProps> = ({ room, user }) => {
     try {
       setImageUploaded(e.target.files[0])
 
-      var file    = e.target.files[0]
-      var reader  = new FileReader()
+      var file = e.target.files[0]
+      var reader = new FileReader()
       var allowedExtensions = /(\.jpg|\.jpeg|\.jfif|\.png)$/i
 
-      if(e.target.value !== '' && !allowedExtensions.exec(e.target.value)) {
+      if (e.target.value !== '' && !allowedExtensions.exec(e.target.value)) {
         e.target.value = ''
         setImageUploaded('')
         toast.custom((trigger) => (
@@ -81,18 +96,16 @@ const RoomSettings: React.FC<IProps> = ({ room, user }) => {
         return
       }
 
-
       reader.onloadend = function () {
         setPreviewImage(reader.result)
       }
 
-      if(file) {
+      if (file) {
         reader.readAsDataURL(file)
       } else {
         setPreviewImage('')
       }
-      
-    } catch(error) {
+    } catch (error) {
       console.error(error)
     }
   }
@@ -112,8 +125,7 @@ const RoomSettings: React.FC<IProps> = ({ room, user }) => {
 
       // check if there is selected photo, hence it will upload it to the gallery hosting
       if (imageUploaded || previewImage) {
-        photo = await uploadImageToImgBB(imageUploaded)
-        .catch(() => {
+        photo = await uploadImageToImgBB(imageUploaded).catch(() => {
           console.error('Upload Failed')
         })
       }
@@ -132,58 +144,54 @@ const RoomSettings: React.FC<IProps> = ({ room, user }) => {
       }
 
       // calling create_room_mutation (for insert chat to the database)
-      await updateRoomMutation.mutateAsync({
-        photo: String(photo === undefined ? room.photo : photo),
-        name: String(name),
-        privacy: String(privacy),
-        description: String(description),
-        password: String(password),
-        roomSlug: String(room.slug),
-        userId: String(userId)
-      }, 
-      {
-        onError: async (error: any) => {
-          toast.custom((trigger) => (
-            <CustomToaster
-              toast={toast}
-              trigger={trigger}
-              type={'Error'}
-              message={`${ error }`}
-            />
-          ))
+      await updateRoomMutation.mutateAsync(
+        {
+          photo: String(photo === undefined ? room.photo : photo),
+          name: String(name),
+          privacy: String(privacy),
+          description: String(description),
+          password: String(password),
+          roomSlug: String(room.slug),
+          userId: String(userId)
         },
-        onSuccess: async () => {
-          // send chat after user created the room.
-          await sendChatJoinMutation.mutateAsync({
-            chatbox: String(chatbox),
-            userId: String(user.id),
-            roomSlug: String(room.slug)
-          })
-          // send last chat after user created the room
-          await lastChat.mutateAsync({
-            roomSlug: room.slug,
-            lastChat: chatbox,
-            lastChatType: 'JOIN',
-            lastSentUserId: String(user.id),
-            lastSentUserImage: String(user.image),
-            lastSentUserName: String(user.name)
-          })
-          closeModal()
-          Router.push(`/room/${room.slug}`)
+        {
+          onError: async (error: any) => {
+            toast.custom((trigger) => (
+              <CustomToaster toast={toast} trigger={trigger} type={'Error'} message={`${error}`} />
+            ))
+          },
+          onSuccess: async () => {
+            // send chat after user created the room.
+            await sendChatJoinMutation.mutateAsync({
+              chatbox: String(chatbox),
+              userId: String(user.id),
+              roomSlug: String(room.slug)
+            })
+            // send last chat after user created the room
+            await lastChat.mutateAsync({
+              roomSlug: room.slug,
+              lastChat: chatbox,
+              lastChatType: 'JOIN',
+              lastSentUserId: String(user.id),
+              lastSentUserImage: String(user.image),
+              lastSentUserName: String(user.name)
+            })
+            closeModal()
+            Router.push(`/room/${room.slug}`)
+          }
         }
-      })
-
-    } catch(err) {
+      )
+    } catch (err) {
       console.error(err)
     }
   }
 
   return (
-    <DialogBox 
+    <DialogBox
       title="Settings"
-      isOpen={isOpen} 
-      openModal={openModal} 
-      closeModal={closeModal} 
+      isOpen={isOpen}
+      openModal={openModal}
+      closeModal={closeModal}
       className="outline-none flex w-full"
       maxWidth="max-w-md"
       button={
@@ -191,24 +199,31 @@ const RoomSettings: React.FC<IProps> = ({ room, user }) => {
           <RiSettingsLine className="w-5 h-5 text-zinc-400 transition ease-in-out duration-200 transform hover:scale-90" />
           <span>Settings</span>
         </div>
-      } 
+      }
     >
-      <form onSubmit={handleSubmit(onUpdateRoom)} className="flex flex-col items-start w-full space-y-2">
+      <form
+        onSubmit={handleSubmit(onUpdateRoom)}
+        className="flex flex-col items-start w-full space-y-2"
+      >
         <div className="inline-flex items-start w-full space-x-2">
           <div className="flex w-full max-w-[3rem]">
-            <label title="Change Photo" htmlFor="addImage" className={isSubmitting ? 'cursor-wait' : 'cursor-pointer'}>
-              {previewImage ?
-                  <RoomImage src={previewImage} />
-                :
-                  <React.Fragment>
-                    {room.photo && <RoomImage src={room.photo} />}
-                    {!room.photo && (
-                      <div className="inline-flex items-center justify-center rounded-xl object-cover w-[50px] h-[50px] bg-zinc-200 dark:bg-[#161818] transition ease-in-out duration-200 hover:bg-black hover:bg-opacity-30 dark:hover:bg-white dark:hover:bg-opacity-20">
-                        <RiCameraFill  />
-                      </div>
-                    )}
-                  </React.Fragment>
-              }
+            <label
+              title="Change Photo"
+              htmlFor="addImage"
+              className={isSubmitting ? 'cursor-wait' : 'cursor-pointer'}
+            >
+              {previewImage ? (
+                <RoomImage src={previewImage} />
+              ) : (
+                <React.Fragment>
+                  {room.photo && <RoomImage src={room.photo} />}
+                  {!room.photo && (
+                    <div className="inline-flex items-center justify-center rounded-xl object-cover w-[50px] h-[50px] bg-zinc-200 dark:bg-[#161818] transition ease-in-out duration-200 hover:bg-black hover:bg-opacity-30 dark:hover:bg-white dark:hover:bg-opacity-20">
+                      <RiCameraFill />
+                    </div>
+                  )}
+                </React.Fragment>
+              )}
             </label>
             <input
               type="file"
@@ -234,11 +249,11 @@ const RoomSettings: React.FC<IProps> = ({ room, user }) => {
                 className="w-full outline-none bg-white dark:bg-tomato-dark-secondary text-sm cursor-pointer"
                 {...register('privacy', { required: true })}
                 onInput={(e: any) => {
-                  switch(e.currentTarget.value) {
+                  switch (e.currentTarget.value) {
                     case 'Private':
                       setIsPrivate('Private')
                       break
-                    case 'Public': 
+                    case 'Public':
                       setIsPrivate('Public')
                       break
                     default:
@@ -246,7 +261,9 @@ const RoomSettings: React.FC<IProps> = ({ room, user }) => {
                   }
                 }}
               >
-                <option value="" className="hidden">Change Privacy Status</option>
+                <option value="" className="hidden">
+                  Change Privacy Status
+                </option>
                 <option value="Public">Public</option>
                 <option value="Private">Private</option>
               </select>
@@ -265,7 +282,7 @@ const RoomSettings: React.FC<IProps> = ({ room, user }) => {
             <RiAlignRight className="w-4 h-4" />
           </span>
           <div className="flex flex-col w-full space-y-2">
-            {(isPrivate === 'Private') && (
+            {isPrivate === 'Private' && (
               <React.Fragment>
                 {!isChangePasscode && (
                   <button
@@ -296,7 +313,9 @@ const RoomSettings: React.FC<IProps> = ({ room, user }) => {
                       type="password"
                       className="w-full outline-none bg-transparent text-sm"
                       placeholder="Passcode"
-                      {...register('password', { required: room.privacy === 'Public' ? true : false })}
+                      {...register('password', {
+                        required: room.privacy === 'Public' ? true : false
+                      })}
                     />
                     <RiKey2Line className="w-4 h-4" />
                   </span>
@@ -305,7 +324,9 @@ const RoomSettings: React.FC<IProps> = ({ room, user }) => {
                       type="password"
                       className="w-full outline-none bg-transparent text-sm"
                       placeholder="Re-type Passcode"
-                      {...register('repassword', { required: room.privacy === 'Public' ? true : false })}
+                      {...register('repassword', {
+                        required: room.privacy === 'Public' ? true : false
+                      })}
                     />
                     <RiKey2Line className="w-4 h-4" />
                   </span>
@@ -323,11 +344,7 @@ const RoomSettings: React.FC<IProps> = ({ room, user }) => {
               )}
               {isSubmitting && (
                 <div className="inline-flex items-center justify-center w-full space-x-2 p-2 cursor-wait rounded-md text-sm text-white bg-tomato-orange bg-opacity-80">
-                  <Spinner
-                    width={20}
-                    height={20}
-                    color={'#FFFFFF'}
-                  />
+                  <Spinner width={20} height={20} color={'#FFFFFF'} />
                   <span className="font-light">Updating...</span>
                 </div>
               )}
@@ -335,8 +352,8 @@ const RoomSettings: React.FC<IProps> = ({ room, user }) => {
           </div>
           <div className="inline-flex-wull">
             <p className="font-light text-[11px]">
-              Note: If there is a problem with your internet connection,
-              the room avatar may not be uploaded to our cloud but your room server will be automatically updated.
+              Note: If there is a problem with your internet connection, the room avatar may not be
+              uploaded to our cloud but your room server will be automatically updated.
             </p>
           </div>
         </div>

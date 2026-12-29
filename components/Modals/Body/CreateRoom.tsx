@@ -6,9 +6,13 @@ import CustomToaster from '../../CustomToaster'
 import Spinner from '../../../utils/Spinner'
 import { toast } from 'react-hot-toast'
 import { useForm } from 'react-hook-form'
-import { useCreateRoomMutation, useSendChatJoinMutation, useLastChatMutation } from '../../../lib/ReactQuery'
+import {
+  useCreateRoomMutation,
+  useSendChatJoinMutation,
+  useLastChatMutation
+} from '../../../lib/ReactQuery'
 import { uploadImageToImgBB } from '../../../lib/ImgBB'
-import { RiAddLine, RiCameraFill , RiText, RiAlignRight, RiKey2Line } from 'react-icons/ri'
+import { RiAddLine, RiCameraFill, RiText, RiAlignRight, RiKey2Line } from 'react-icons/ri'
 
 interface IProps {
   user: any
@@ -23,7 +27,6 @@ interface FormData {
 }
 
 const CreateRoom: React.FC<IProps> = ({ user }) => {
-
   const createRoomMutation = useCreateRoomMutation()
   const sendChatJoinMutation = useSendChatJoinMutation()
   const lastChat = useLastChatMutation()
@@ -34,7 +37,12 @@ const CreateRoom: React.FC<IProps> = ({ user }) => {
   const [previewImage, setPreviewImage] = React.useState<any>('')
   const [imageUploaded, setImageUploaded] = React.useState<any>('')
 
-  const { handleSubmit, register, reset, formState: { isSubmitting } } = useForm<FormData>()
+  const {
+    handleSubmit,
+    register,
+    reset,
+    formState: { isSubmitting }
+  } = useForm<FormData>()
 
   const openModal = () => {
     setIsOpen(true)
@@ -53,11 +61,11 @@ const CreateRoom: React.FC<IProps> = ({ user }) => {
     try {
       setImageUploaded(e.target.files[0])
 
-      var file    = e.target.files[0]
-      var reader  = new FileReader()
+      var file = e.target.files[0]
+      var reader = new FileReader()
       var allowedExtensions = /(\.jpg|\.jpeg|\.jfif|\.png)$/i
 
-      if(e.target.value !== '' && !allowedExtensions.exec(e.target.value)) {
+      if (e.target.value !== '' && !allowedExtensions.exec(e.target.value)) {
         e.target.value = ''
         setImageUploaded('')
         toast.custom((trigger) => (
@@ -71,18 +79,16 @@ const CreateRoom: React.FC<IProps> = ({ user }) => {
         return
       }
 
-
       reader.onloadend = function () {
         setPreviewImage(reader.result)
       }
 
-      if(file) {
+      if (file) {
         reader.readAsDataURL(file)
       } else {
         setPreviewImage('')
       }
-      
-    } catch(error) {
+    } catch (error) {
       console.error(error)
     }
   }
@@ -105,8 +111,7 @@ const CreateRoom: React.FC<IProps> = ({ user }) => {
 
       // check if there is selected photo, hence it will upload it to the gallery hosting
       if (imageUploaded || previewImage) {
-        photo = await uploadImageToImgBB(imageUploaded)
-        .catch(() => {
+        photo = await uploadImageToImgBB(imageUploaded).catch(() => {
           console.error('Upload Failed')
         })
       }
@@ -125,48 +130,44 @@ const CreateRoom: React.FC<IProps> = ({ user }) => {
       }
 
       // calling create_room_mutation (for insert chat to the database)
-      await createRoomMutation.mutateAsync({
-        photo: String(photo === undefined ? '' : photo),
-        name: String(name),
-        privacy: String(privacy),
-        description: String(description),
-        password: String(password),
-        uuidSlug: String(uuidSlug),
-        userId: String(userId)
-      }, 
-      {
-        onError: async (error: any) => {
-          toast.custom((trigger) => (
-            <CustomToaster
-              toast={toast}
-              trigger={trigger}
-              type={'Error'}
-              message={`${ error }`}
-            />
-          ))
+      await createRoomMutation.mutateAsync(
+        {
+          photo: String(photo === undefined ? '' : photo),
+          name: String(name),
+          privacy: String(privacy),
+          description: String(description),
+          password: String(password),
+          uuidSlug: String(uuidSlug),
+          userId: String(userId)
         },
-        onSuccess: async () => {
-          // send chat after user created the room.
-          await sendChatJoinMutation.mutateAsync({
-            chatbox: String(chatbox),
-            userId: String(user.id),
-            roomSlug: String(uuidSlug)
-          })
-          // send last chat after user created the room
-          await lastChat.mutateAsync({
-            roomSlug: uuidSlug,
-            lastChat: chatbox,
-            lastChatType: 'JOIN',
-            lastSentUserId: String(user.id),
-            lastSentUserImage: String(user.image),
-            lastSentUserName: String(user.name)
-          })
-          closeModal()
-          Router.push(`/room/${uuidSlug}`)
+        {
+          onError: async (error: any) => {
+            toast.custom((trigger) => (
+              <CustomToaster toast={toast} trigger={trigger} type={'Error'} message={`${error}`} />
+            ))
+          },
+          onSuccess: async () => {
+            // send chat after user created the room.
+            await sendChatJoinMutation.mutateAsync({
+              chatbox: String(chatbox),
+              userId: String(user.id),
+              roomSlug: String(uuidSlug)
+            })
+            // send last chat after user created the room
+            await lastChat.mutateAsync({
+              roomSlug: uuidSlug,
+              lastChat: chatbox,
+              lastChatType: 'JOIN',
+              lastSentUserId: String(user.id),
+              lastSentUserImage: String(user.image),
+              lastSentUserName: String(user.name)
+            })
+            closeModal()
+            Router.push(`/room/${uuidSlug}`)
+          }
         }
-      })
-
-    } catch(err) {
+      )
+    } catch (err) {
       console.error(err)
     }
   }
@@ -179,19 +180,28 @@ const CreateRoom: React.FC<IProps> = ({ user }) => {
       isOpen={isOpen}
       openModal={openModal}
       closeModal={closeModal}
-      button={<RiAddLine className="w-6 h-6 text-zinc-500 transition ease-in-out duration-200 transform hover:scale-90" />}
+      button={
+        <RiAddLine className="w-6 h-6 text-zinc-500 transition ease-in-out duration-200 transform hover:scale-90" />
+      }
     >
-      <form onSubmit={handleSubmit(onCreateRoom)} className="flex flex-col items-start w-full space-y-2">
+      <form
+        onSubmit={handleSubmit(onCreateRoom)}
+        className="flex flex-col items-start w-full space-y-2"
+      >
         <div className="inline-flex items-start w-full space-x-2">
           <div className="flex w-full max-w-[3rem]">
-            <label title="Upload Photo" htmlFor="addImage" className={isSubmitting ? 'cursor-wait' : 'cursor-pointer'}>
-              {previewImage ?
-                  <RoomImage src={previewImage} />
-                :
-                  <div className="inline-flex items-center justify-center rounded-xl object-cover w-[50px] h-[50px] bg-zinc-200 dark:bg-[#161818] transition ease-in-out duration-200 hover:bg-black hover:bg-opacity-30 dark:hover:bg-white dark:hover:bg-opacity-20">
-                    <RiCameraFill  />
-                  </div>
-              }
+            <label
+              title="Upload Photo"
+              htmlFor="addImage"
+              className={isSubmitting ? 'cursor-wait' : 'cursor-pointer'}
+            >
+              {previewImage ? (
+                <RoomImage src={previewImage} />
+              ) : (
+                <div className="inline-flex items-center justify-center rounded-xl object-cover w-[50px] h-[50px] bg-zinc-200 dark:bg-[#161818] transition ease-in-out duration-200 hover:bg-black hover:bg-opacity-30 dark:hover:bg-white dark:hover:bg-opacity-20">
+                  <RiCameraFill />
+                </div>
+              )}
             </label>
             <input
               type="file"
@@ -217,11 +227,11 @@ const CreateRoom: React.FC<IProps> = ({ user }) => {
                 className="w-full outline-none bg-white dark:bg-tomato-dark-secondary text-sm cursor-pointer"
                 {...register('privacy', { required: true })}
                 onInput={(e: any) => {
-                  switch(e.currentTarget.value) {
+                  switch (e.currentTarget.value) {
                     case 'Private':
                       setIsPrivate(true)
                       break
-                    case 'Public': 
+                    case 'Public':
                       setIsPrivate(false)
                       break
                     default:
@@ -229,7 +239,9 @@ const CreateRoom: React.FC<IProps> = ({ user }) => {
                   }
                 }}
               >
-                <option value="" className="hidden">Privacy Status</option>
+                <option value="" className="hidden">
+                  Privacy Status
+                </option>
                 <option value="Public">Public</option>
                 <option value="Private">Private</option>
               </select>
@@ -283,11 +295,7 @@ const CreateRoom: React.FC<IProps> = ({ user }) => {
               )}
               {isSubmitting && (
                 <div className="inline-flex items-center justify-center w-full space-x-2 p-2 cursor-wait rounded-md text-sm text-white bg-tomato-orange bg-opacity-80">
-                  <Spinner
-                    width={20}
-                    height={20}
-                    color={'#FFFFFF'}
-                  />
+                  <Spinner width={20} height={20} color={'#FFFFFF'} />
                   <span className="font-light">Loading...</span>
                 </div>
               )}
@@ -295,8 +303,8 @@ const CreateRoom: React.FC<IProps> = ({ user }) => {
           </div>
           <div className="inline-flex-wull">
             <p className="font-light text-[11px]">
-              Note: If there is a problem with your internet connection,
-              the room avatar may not be uploaded to our cloud but your room server will be automatically created.
+              Note: If there is a problem with your internet connection, the room avatar may not be
+              uploaded to our cloud but your room server will be automatically created.
             </p>
           </div>
         </div>
