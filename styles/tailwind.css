@@ -16,7 +16,7 @@
   content: "Unfollow";
 }
 
-[contenteditable][placeholder]:empty:before {
-  content: attr(placeholder);
+[contenteditable][data-placeholder]:empty:before {
+  content: attr(data-placeholder);
   color: #999999;
 }

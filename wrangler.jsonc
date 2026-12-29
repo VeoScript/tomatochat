@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tomatochat",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-29",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "tomatochat-db",
+      "database_id": "368dfd29-7ad0-469d-bc26-acd3a582154f",
+      "migrations_dir": "prisma/d1-migrations",
+      "remote": true
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}

@@ -23,16 +23,18 @@ const PostURL: React.FC<IProps> = ({ user, post }) => {
       <div className="flex flex-col justify-start w-full max-w-5xl p-5 space-y-3 overflow-x-hidden overflow-y-scroll scroll-smooth scrollbar-thin scrollbar-thumb-zinc-300 dark:scrollbar-thumb-neutral-700 scrollbar-track-transparent">
         <div className="flex flex-col items-start justify-center w-full px-3 space-y-5">
           <div className="flex flex-row items-center justify-between w-full">
-            <Link href={`/profile/${post.user.id}`}>
-              <a className="inline-flex items-center space-x-2 outline-none">
-                <PostProfile src={post.user.image} />
-                <div className="flex flex-col">
-                  <span className="font-semibold text-xl outline-none">{ post.user.name }</span>
-                  <span className="font-light text-xs text-zinc-400">
-                    {moment(post.createdAt).fromNow()}
-                  </span>
-                </div>
-              </a>
+            <Link
+              href={`/profile/${post.user.id}`}
+              className="inline-flex items-center space-x-2 outline-none">
+
+              <PostProfile src={post.user.image} />
+              <div className="flex flex-col">
+                <span className="font-semibold text-xl outline-none">{ post.user.name }</span>
+                <span className="font-light text-xs text-zinc-400">
+                  {moment(post.createdAt).fromNow()}
+                </span>
+              </div>
+
             </Link>
             <div className="flex items-center px-3 space-x-2">
               <div className="flex items-center space-x-2">
@@ -106,9 +108,7 @@ const PostURL: React.FC<IProps> = ({ user, post }) => {
                     blurDataURL={story.image}
                     placeholder="blur"
                     className="bg-contain bg-center"
-                    layout="fill"
-                    width="100%"
-                    height="100%"
+                    fill
                     quality={100}
                     objectFit='contain'
                     alt="Post Image"
@@ -127,7 +127,7 @@ const PostURL: React.FC<IProps> = ({ user, post }) => {
         </div>
       </div>
     </div>
-  )
+  );
 }
 
 export default PostURL

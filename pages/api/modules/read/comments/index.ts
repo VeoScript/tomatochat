@@ -23,9 +23,10 @@ export default async function handler(req: NextApiRequest,  res: NextApiResponse
         }
       }
     },
-    orderBy: {
-      index: 'desc'
-    },
+    orderBy: [
+      { createdAt: 'desc' },
+      { id: 'desc' }
+    ],
     take: limit,
     cursor: cursorObj,
     skip: cursor === '' ? 0 : 1

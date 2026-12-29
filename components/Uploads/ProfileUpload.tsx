@@ -5,6 +5,7 @@ import Spinner from '../../utils/Spinner'
 import { toast } from 'react-hot-toast'
 import { useForm } from 'react-hook-form'
 import { useChangeProfileMutation } from '../../lib/ReactQuery'
+import { uploadImageToImgBB } from '../../lib/ImgBB'
 import { RiCameraFill } from 'react-icons/ri'
 
 interface IProps {
@@ -54,19 +55,6 @@ const ProfileUpload: React.FC<IProps> = ({ profile }) => {
         return
       }
 
-      if(e.target.files[0].size > 2097152) {
-        setImageProfileUploaded('')
-        setPreviewProfileImage('')
-        toast.custom((trigger) => (
-          <CustomToaster
-            toast={toast}
-            trigger={trigger}
-            type={'Info'}
-            message={'Selected photo size exceeds 2 MB. Choose another one.'}
-          />
-        ))
-        return
-      }
 
       reader.onloadend = function () {
         setPreviewProfileImage(reader.result)
@@ -91,32 +79,10 @@ const ProfileUpload: React.FC<IProps> = ({ profile }) => {
 
       // check if there is selected photo, hence it will upload it to the gallery hosting
       if (imageProfileUploaded || previewProfileImage) {
-        const body = new FormData()
-        body.append('image', imageProfileUploaded)
-
-        await fetch(`https://api.imgbb.com/1/upload?key=${process.env.IMGBB_API}`, {
-          method: 'POST',
-          body: body
-        })
-        .then((response) => response.json())
-        .then((result) => {
-          photo = result.data.url
-        })
-        .then(async () => {
-          await changeProfileMutation.mutateAsync({
-            photo: String(photo),
-            userId: String(profile.id)
-          })
-        })
-        .catch(() => {
-          toast.custom((trigger) => (
-            <CustomToaster
-              toast={toast}
-              trigger={trigger}
-              type={'Error'}
-              message={'Profile photo upload failed. Check your internet.'}
-            />
-          ))
+        photo = await uploadImageToImgBB(imageProfileUploaded)
+        await changeProfileMutation.mutateAsync({
+          photo,
+          userId: String(profile.id)
         })
       }
 
@@ -124,6 +90,14 @@ const ProfileUpload: React.FC<IProps> = ({ profile }) => {
 
     } catch(err) {
       console.error(err)
+      toast.custom((trigger) => (
+        <CustomToaster
+          toast={toast}
+          trigger={trigger}
+          type={'Error'}
+          message={'Profile photo upload failed. Check your internet.'}
+        />
+      ))
     }
   }
 

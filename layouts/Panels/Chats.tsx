@@ -15,6 +15,7 @@ import ChatUpload from '../../components/Uploads/ChatUpload'
 import CustomToaster from '../../components/CustomToaster'
 import Moment from 'react-moment'
 import { toast } from 'react-hot-toast'
+import { uploadImageToImgBB } from '../../lib/ImgBB'
 import { useForm } from 'react-hook-form'
 import { useInView } from 'react-intersection-observer'
 import { useGetJoinedRoom, useGetChats, useSendChatMutation, useSendChatImageMutation, useLastChatMutation, useSeenChatMutation } from '../../lib/ReactQuery'
@@ -178,19 +179,6 @@ const Chats: React.FC<IProps> = ({ user, room }) => {
         return
       }
 
-      if(file.size > 2097152) {
-        setChatImages([])
-        setChatImageFiles([])
-        toast.custom((trigger) => (
-          <CustomToaster
-            toast={toast}
-            trigger={trigger}
-            type={'Info'}
-            message={'Selected photo size exceeds 2 MB. Choose another one.'}
-          />
-        ))
-        return
-      }
     }
 
     if (validImagesFiles.length > 4) {
@@ -207,6 +195,7 @@ const Chats: React.FC<IProps> = ({ user, room }) => {
 
     if (validImagesFiles.length) {
       setChatImageFiles(validImagesFiles)
+      e.target.value = ''
       return
     }
   }
@@ -218,32 +207,9 @@ const Chats: React.FC<IProps> = ({ user, room }) => {
       
       // check if there is selected photo, hence it will upload it to the gallery hosting
       if (chatImageFiles || chatImages) {
-        const body = new FormData()
-
         // uploading multiple images
         for (let i = 0; i < chatImageFiles.length; i++) {
-          body.append('image', chatImageFiles[i])
-
-          await fetch(`https://api.imgbb.com/1/upload?key=${process.env.IMGBB_API}`, {
-            method: 'POST',
-            body: body
-          })
-          .then((response) => response.json())
-          .then((result) => {
-            photo.push(result.data.url)
-          })
-          .catch((err) => {
-            console.log(err)
-            toast.custom((trigger) => (
-              <CustomToaster
-                toast={toast}
-                trigger={trigger}
-                type={'Error'}
-                message={'Upload failed. Check your internet.'}
-              />
-            ))
-            return
-          })
+          photo.push(await uploadImageToImgBB(chatImageFiles[i]))
         }
       }
 
@@ -595,15 +561,8 @@ const Chats: React.FC<IProps> = ({ user, room }) => {
                             type="button"
                             className="absolute top-1 right-1 z-30 p-1 rounded-full bg-black bg-opacity-80 hover:bg-opacity-50"
                             onClick={() => {
-                              // for deleting specific photo
-                              let previewImages = chatImages.map((photo: any) => photo).indexOf(image)
-                              let toUploadImages = chatImageFiles.map((photo: any) => photo.name).indexOf(image)
-                              if (previewImages > -1 || toUploadImages > -1) {
-                                chatImages.splice(previewImages, 1)
-                                chatImageFiles.splice(toUploadImages, 1)
-                                setChatImages(chatImages)
-                                setChatImageFiles(chatImageFiles)
-                              }
+                              setChatImages(chatImages.filter((_: any, index: number) => index !== i))
+                              setChatImageFiles(chatImageFiles.filter((_: any, index: number) => index !== i))
                             }}
                           >
                             <RiCloseFill className="w-4 h-4 text-white" />
@@ -630,6 +589,7 @@ const Chats: React.FC<IProps> = ({ user, room }) => {
               >
                 <ChatUpload
                   handleAddImage={handleAddImage}
+                  disabled={chatImageFiles.length >= 4}
                 />
                 {chatImageFiles.length > 0 && (
                   <div className="inline-flex items-start justify-between w-full space-x-2">
@@ -660,7 +620,6 @@ const Chats: React.FC<IProps> = ({ user, room }) => {
                     <div
                       id="contentEditable"
                       className="w-full h-full max-h-[15rem] overflow-y-auto cursor-text whitespace-pre-wrap outline-none p-3 font-light text-xs rounded-xl bg-white dark:bg-tomato-dark border border-zinc-200 focus:border-zinc-400 dark:border-transparent dark:focus:border-tomato-orange"
-                      placeholder="Write a message..."
                       title="Shift+Enter to execute new line."
                       contentEditable="true"
                       suppressContentEditableWarning

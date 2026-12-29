@@ -6,7 +6,7 @@ import MainLayout from '../layouts/Main'
 import DiscoverPanel from '../layouts/Panels/Discover'
 import LoadingPage from '../layouts/Loading'
 import ErrorPage from '../layouts/Error'
-import { useSession } from 'next-auth/react'
+import { useSession } from '../lib/auth-client'
 import { useGetUser } from '../lib/ReactQuery'
 
 const Discover: NextPage = () => {

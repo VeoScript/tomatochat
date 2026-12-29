@@ -1,5 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from 'next'
-import { getSession } from 'next-auth/react'
+import { getSession } from '../../../../../lib/auth-server'
 import prisma from '../../../../../lib/Prisma'
 
 export default async function handler( req: NextApiRequest, res: NextApiResponse) {
@@ -11,11 +11,10 @@ export default async function handler( req: NextApiRequest, res: NextApiResponse
   }
   
   const searchInbox = await prisma.joinedRoom.findMany({
-    orderBy: {
-      room: {
-        name: 'asc'
-      }
-    },
+    orderBy: [
+      { createdAt: 'desc' },
+      { id: 'desc' }
+    ],
     where: {
       user: {
         id: req.body.userId

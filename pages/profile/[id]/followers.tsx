@@ -6,7 +6,7 @@ import MainLayout from '../../../layouts/Main'
 import Profile from '../../../layouts/Panels/Profile'
 import LoadingPage from '../../../layouts/Loading'
 import ErrorPage from '../../../layouts/Error'
-import { useSession } from 'next-auth/react'
+import { useSession } from '../../../lib/auth-client'
 import { useGetUser, useGetProfile } from '../../../lib/ReactQuery'
 import prisma from '../../../lib/Prisma'
 

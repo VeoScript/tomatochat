@@ -33,8 +33,10 @@ const CardPost: React.FC<IProps> = ({ profile, user, post }) => {
         <div className="flex items-start space-x-2">
           <PostProfile src={(pathname === '/' || pathname === '/bookmarks') ? post.user.image : profile.image} />
           <div className="flex flex-col">
-            <Link href={`/profile/${(pathname === '/' || pathname === '/bookmarks') ? post.user.id : profile.id}`}>
-              <a className="font-bold text-base">{(pathname === '/' || pathname === '/bookmarks')? post.user.name : profile.name}</a>
+            <Link
+              href={`/profile/${(pathname === '/' || pathname === '/bookmarks') ? post.user.id : profile.id}`}
+              className="font-bold text-base">
+              {(pathname === '/' || pathname === '/bookmarks')? post.user.name : profile.name}
             </Link>
             <p className="font-light text-xs text-zinc-400">
               {moment(post.createdAt).fromNow()}
@@ -135,7 +137,7 @@ const CardPost: React.FC<IProps> = ({ profile, user, post }) => {
         </div>
       </div>
     </div>
-  )
+  );
 }
 
 export default CardPost

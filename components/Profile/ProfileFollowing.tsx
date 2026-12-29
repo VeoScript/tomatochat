@@ -71,8 +71,10 @@ const ProfileFollowing: React.FC<IProps> = ({ user, profile }) => {
                       {profile.name} isn&apos;t following anyone yet.
                     </h1>
                     <h3 className="text-lg text-zinc-500">When they do, they&apos;ll be listed here.</h3>
-                    <Link href={`/profile/${profile.id}`}>
-                      <a className="font-normal text-sm text-neutral-400 hover:underline">Back to Timeline</a>
+                    <Link
+                      href={`/profile/${profile.id}`}
+                      className="font-normal text-sm text-neutral-400 hover:underline">
+                      Back to Timeline
                     </Link>
                   </div>
                 </div>
@@ -89,11 +91,13 @@ const ProfileFollowing: React.FC<IProps> = ({ user, profile }) => {
                       >
                         <div className="inline-flex items-start space-x-2">
                           <Link href={`/profile/${followerUser.follower.id}`}>
-                            <a><PostProfile src={followerUser.follower.image} /></a>
+                            <PostProfile src={followerUser.follower.image} />
                           </Link>
                           <div className="flex flex-col justify-center">
-                            <Link href={`/profile/${followerUser.follower.id}`}>
-                              <a className="font-bold text-base">{followerUser.follower.name}</a>
+                            <Link
+                              href={`/profile/${followerUser.follower.id}`}
+                              className="font-bold text-base">
+                              {followerUser.follower.name}
                             </Link>
                             <div className="inline-flex items-center space-x-2">
                               {followerUser.follower.location && (
@@ -128,7 +132,7 @@ const ProfileFollowing: React.FC<IProps> = ({ user, profile }) => {
                           </>
                         )}
                       </div>
-                    )
+                    );
                   })}
                 </React.Fragment>
               ))}
@@ -148,7 +152,7 @@ const ProfileFollowing: React.FC<IProps> = ({ user, profile }) => {
         </div>
       </div>
     </div>
-  )
+  );
 }
 
 export default ProfileFollowing

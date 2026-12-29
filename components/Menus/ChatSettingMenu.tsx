@@ -58,11 +58,13 @@ const ChatSettingMenu: React.FC<IProps> = ({ children, role, title, room, user, 
                     user={user}
                   />
                 )}
-                <Link href="/">
-                  <a className="inline-flex items-center space-x-2 p-3 font-light text-xs text-left cursor-pointer transition ease-in-out duration-200 hover:bg-zinc-100 dark:hover:bg-[#464A4D]">
-                    <RiFeedbackLine className="w-5 h-5 text-zinc-400 transition ease-in-out duration-200 transform hover:scale-90" />
-                    <span>Report</span>
-                  </a>
+                <Link
+                  href="/"
+                  className="inline-flex items-center space-x-2 p-3 font-light text-xs text-left cursor-pointer transition ease-in-out duration-200 hover:bg-zinc-100 dark:hover:bg-[#464A4D]">
+
+                  <RiFeedbackLine className="w-5 h-5 text-zinc-400 transition ease-in-out duration-200 transform hover:scale-90" />
+                  <span>Report</span>
+
                 </Link>
                 {/* the logic here is if the admin is only one in the room, they cannot leave unless it's more than 1 admins */}
                 {(role === "ADMIN" && getAdmins.length > 1) && (
@@ -87,7 +89,7 @@ const ChatSettingMenu: React.FC<IProps> = ({ children, role, title, room, user, 
         </React.Fragment>
       )}
     </React.Fragment>
-  )
+  );
 }
 
 export default ChatSettingMenu

@@ -5,7 +5,9 @@ import PostUpload from '../components/Uploads/PostUpload'
 import Spinner from '../utils/Spinner'
 import { toast } from 'react-hot-toast'
 import { useForm } from 'react-hook-form'
+import { useQueryClient } from 'react-query'
 import { useCreatePost, useCreateStory } from '../lib/ReactQuery'
+import { uploadImageToImgBB } from '../lib/ImgBB'
 import { RiCloseFill } from 'react-icons/ri'
 
 interface IProps {
@@ -23,6 +25,7 @@ const CreatePost: React.FC<IProps> = ({ user, profile }) => {
 
   const createPost = useCreatePost()
   const createStory = useCreateStory()
+  const queryClient = useQueryClient()
 
   const [imageFiles, setImageFiles] = React.useState<any>([])
   const [images, setImages] = React.useState<any>([])
@@ -50,19 +53,6 @@ const CreatePost: React.FC<IProps> = ({ user, profile }) => {
         return
       }
 
-      if(file.size > 2097152) {
-        setImages([])
-        setImageFiles([])
-        toast.custom((trigger) => (
-          <CustomToaster
-            toast={toast}
-            trigger={trigger}
-            type={'Info'}
-            message={'Selected photo size exceeds 2 MB. Choose another one.'}
-          />
-        ))
-        return
-      }
     }
 
     if (validImagesFiles.length > 4) {
@@ -79,6 +69,7 @@ const CreatePost: React.FC<IProps> = ({ user, profile }) => {
 
     if (validImagesFiles.length) {
       setImageFiles(validImagesFiles)
+      e.target.value = ''
       return
     }
   }
@@ -89,7 +80,9 @@ const CreatePost: React.FC<IProps> = ({ user, profile }) => {
     let isCancel = false
 
     // for post caption text input
-    register('postcaption', { required: true })
+    register('postcaption', {
+      validate: (value) => String(value).trim().length > 0 || imageFiles.length > 0 || 'Add text or select an image.'
+    })
 
     if (imageFiles.length) {
       imageFiles.forEach((file: any) => {
@@ -127,32 +120,9 @@ const CreatePost: React.FC<IProps> = ({ user, profile }) => {
       
       // check if there is selected photo, hence it will upload it to the gallery hosting
       if (imageFiles || images) {
-        const body = new FormData()
-
         // uploading multiple images
         for (let i = 0; i < imageFiles.length; i++) {
-          body.append('image', imageFiles[i])
-
-          await fetch(`https://api.imgbb.com/1/upload?key=${process.env.IMGBB_API}`, {
-            method: 'POST',
-            body: body
-          })
-          .then((response) => response.json())
-          .then((result) => {
-            photo.push(result.data.url)
-          })
-          .catch((err) => {
-            console.log(err)
-            toast.custom((trigger) => (
-              <CustomToaster
-                toast={toast}
-                trigger={trigger}
-                type={'Error'}
-                message={'Upload failed. Check your internet.'}
-              />
-            ))
-            return
-          })
+          photo.push(await uploadImageToImgBB(imageFiles[i]))
         }
       }
 
@@ -161,11 +131,25 @@ const CreatePost: React.FC<IProps> = ({ user, profile }) => {
       // for creating a dynamic unique post uuid
       const postId = Math.random().toString(36).slice(-8)
       const userId = user.id
-      const description = formData.postcaption
+      const description = typeof formData.postcaption === 'string'
+        ? formData.postcaption.trim()
+        : ''
+
+      if (!description && imageFiles.length === 0) {
+        toast.custom((trigger) => (
+          <CustomToaster
+            toast={toast}
+            trigger={trigger}
+            type={'Info'}
+            message="Add a description or select an image before posting."
+          />
+        ))
+        return
+      }
 
       // send this post to post model
       await createPost.mutateAsync({
-        description: String(description),
+        description,
         postId: String(postId),
         userId: String(userId)
       },
@@ -188,6 +172,7 @@ const CreatePost: React.FC<IProps> = ({ user, profile }) => {
               postId: String(postId)
             })
           }
+          await queryClient.invalidateQueries()
           toast.custom((trigger) => (
             <CustomToaster
               toast={toast}
@@ -209,6 +194,14 @@ const CreatePost: React.FC<IProps> = ({ user, profile }) => {
 
     } catch(err) {
       console.error(err)
+      toast.custom((trigger) => (
+        <CustomToaster
+          toast={toast}
+          trigger={trigger}
+          type={'Error'}
+          message={err instanceof Error ? err.message : 'Image upload failed. Please try again.'}
+        />
+      ))
     }
   }
 
@@ -239,7 +232,7 @@ const CreatePost: React.FC<IProps> = ({ user, profile }) => {
           <div
             id="postcaption"
             className="w-full h-full max-h-[15rem] mt-0.5 overflow-y-auto cursor-text whitespace-pre outline-none font-normal text-sm"
-            placeholder="Share your thoughts here in tomatochat..."
+            data-placeholder="Share your thoughts here in tomatochat..."
             title="Shift+Enter to execute new line."
             contentEditable="true"
             suppressContentEditableWarning
@@ -254,6 +247,7 @@ const CreatePost: React.FC<IProps> = ({ user, profile }) => {
           />
           <PostUpload
             handleAddImage={handleAddImage}
+            disabled={imageFiles.length >= 4}
           />
         </div>
       </div>
@@ -269,15 +263,8 @@ const CreatePost: React.FC<IProps> = ({ user, profile }) => {
                       type="button"
                       className="absolute top-1 right-1 z-10 p-1 rounded-full bg-black bg-opacity-80 hover:bg-opacity-50"
                       onClick={() => {
-                        // for deleting specific photo
-                        let previewImages = images.map((photo: any) => photo).indexOf(image)
-                        let toUploadImages = imageFiles.map((photo: any) => photo.name).indexOf(image)
-                        if (previewImages > -1 || toUploadImages > -1) {
-                          images.splice(previewImages, 1)
-                          imageFiles.splice(toUploadImages, 1)
-                          setImages(images)
-                          setImageFiles(imageFiles)
-                        }
+                        setImages(images.filter((_: any, index: number) => index !== i))
+                        setImageFiles(imageFiles.filter((_: any, index: number) => index !== i))
                       }}
                     >
                       <RiCloseFill className="w-4 h-4 text-white" />

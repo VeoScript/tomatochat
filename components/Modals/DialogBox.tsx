@@ -2,7 +2,7 @@ import React from 'react'
 import Link from 'next/link'
 import PostProfile from '../Images/PostProfile'
 import moment from 'moment'
-import { Dialog } from '@headlessui/react'
+import { Dialog, DialogBackdrop } from '@headlessui/react'
 import { RiCloseLine } from 'react-icons/ri'
 
 interface IProps {
@@ -54,21 +54,23 @@ const DialogBox: React.FC<IProps> = ({
         className="fixed z-30 inset-0 overflow-y-auto"
       >
         <div className="flex items-center justify-center min-h-screen">
-          <Dialog.Overlay className="fixed inset-0 bg-[#333] dark:bg-white opacity-20" />
-          <div className={`relative flex flex-col w-full ${ maxWidth } mx-auto p-5 space-y-3 rounded-xl text-[#333] dark:text-white bg-tomato-light-secondary dark:bg-tomato-dark`}>
+          <DialogBackdrop className="fixed inset-0 bg-[#333] dark:bg-white opacity-20" />
+          <div className={`relative flex flex-col w-full max-h-[calc(100vh-2rem)] overflow-hidden ${ maxWidth } mx-auto p-5 space-y-3 rounded-xl text-[#333] dark:text-white bg-tomato-light-secondary dark:bg-tomato-dark`}>
             <div className="inline-flex w-full">
               {isLink
-                ? <Link href={`/profile/${linkValue}`}>
-                    <a className="inline-flex items-center space-x-2 outline-none">
-                      <PostProfile src={profile} />
-                      <div className="flex flex-col">
-                        <span className="font-semibold text-xl outline-none">{ title }</span>
-                        <span className="font-light text-xs text-zinc-400">
-                          {moment(postDate).fromNow()}
-                        </span>
-                      </div>
-                    </a>
-                  </Link>
+                ? <Link
+                href={`/profile/${linkValue}`}
+                className="inline-flex items-center space-x-2 outline-none">
+
+                <PostProfile src={profile} />
+                <div className="flex flex-col">
+                  <span className="font-semibold text-xl outline-none">{ title }</span>
+                  <span className="font-light text-xs text-zinc-400">
+                    {moment(postDate).fromNow()}
+                  </span>
+                </div>
+
+              </Link>
                 : <h2 className="font-semibold">{ title }</h2>
               }
               <button
@@ -90,7 +92,7 @@ const DialogBox: React.FC<IProps> = ({
         </div>
       </Dialog>
     </>
-  )
+  );
 }
 
 export default DialogBox

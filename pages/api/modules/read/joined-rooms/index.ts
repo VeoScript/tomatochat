@@ -1,5 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next'
-import { getSession } from 'next-auth/react'
+import type { Prisma } from '@prisma/client'
+import { getSession } from '../../../../../lib/auth-server'
 import prisma from '../../../../../lib/Prisma'
 
 export default async function handler(req: NextApiRequest,  res: NextApiResponse) {
@@ -11,15 +12,41 @@ export default async function handler(req: NextApiRequest,  res: NextApiResponse
   }
   
   const limit = 10
-  const cursor = req.query.cursor ?? ''
-  const cursorObj = cursor === '' ? undefined : { id: String(cursor) }
+  const userId = typeof req.body.userId === 'string' ? req.body.userId : ''
+  const cursor = typeof req.query.cursor === 'string' ? req.query.cursor : ''
+  const where: Prisma.JoinedRoomWhereInput = { userId }
+
+  if (cursor !== '') {
+    const cursorRoom = await prisma.joinedRoom.findFirst({
+      where: {
+        id: cursor,
+        userId
+      },
+      select: {
+        createdAt: true
+      }
+    })
+
+    if (!cursorRoom) {
+      res.status(400).json({ Error: 'INVALID_CURSOR' })
+      return
+    }
+
+    where.AND = [
+      {
+        OR: [
+          { createdAt: { lt: cursorRoom.createdAt } },
+          {
+            createdAt: cursorRoom.createdAt,
+            id: { lt: cursor }
+          }
+        ]
+      }
+    ]
+  }
 
   const joined_rooms = await prisma.joinedRoom.findMany({
-    where: {
-      user: {
-        id: req.body.userId
-      }
-    },
+    where,
     select: {
       id: true,
       index: true,
@@ -48,12 +75,11 @@ export default async function handler(req: NextApiRequest,  res: NextApiResponse
         }
       }
     },
-    orderBy: {
-      lastSentDate: 'desc'
-    },
+    orderBy: [
+      { createdAt: 'desc' },
+      { id: 'desc' }
+    ],
     take: limit,
-    cursor: cursorObj,
-    skip: cursor === '' ? 0 : 1
   })
 
   res.status(200).json({

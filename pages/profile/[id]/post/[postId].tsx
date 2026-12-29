@@ -6,7 +6,7 @@ import SEO from '../../../../components/SEO'
 import MainLayout from '../../../../layouts/Main'
 import PostURL from '../../../../layouts/Panels/PostURL'
 import ErrorPage from '../../../../layouts/Error'
-import { useSession } from 'next-auth/react'
+import { useSession } from '../../../../lib/auth-client'
 import { useGetUser, useGetProfile, useGetUserPost } from '../../../../lib/ReactQuery'
 import prisma from '../../../../lib/Prisma'
 
@@ -122,10 +122,7 @@ export const getStaticProps: GetStaticProps = async (ctx: GetStaticPropsContext)
   })
   if (!post) {
     return {
-      redirect: {
-        destination: '/404',
-        permanent: false,
-      },
+      notFound: true
     }
   }
   return {

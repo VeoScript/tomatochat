@@ -11,7 +11,7 @@ const PostProfile: React.FC<IProps> = ({ src }) => {
       src={src}
       width={50}
       height={50}
-      className="flex w-full h-full rounded-full object-cover bg-white dark:bg-[#161818]"
+      className="block w-[50px] h-[50px] shrink-0 rounded-full object-cover bg-white dark:bg-[#161818]"
       layout="intrinsic"
       quality={100}
       alt="Profile"

@@ -11,7 +11,7 @@ const Profile: React.FC<IProps> = ({ src }) => {
       src={src}
       width={30}
       height={30}
-      className="flex w-full max-w-[2.5rem] h-full max-h-[3rem] rounded-full object-cover bg-white dark:bg-[#161818]"
+      className="block w-[30px] h-[30px] shrink-0 rounded-full object-cover bg-white dark:bg-[#161818]"
       layout="intrinsic"
       quality={100}
       alt="Profile"

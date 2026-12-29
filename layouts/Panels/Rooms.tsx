@@ -43,13 +43,10 @@ const Rooms: React.FC<IProps> = ({ user }) => {
           <div className="inline-flex items-center justify-between w-full">
             <h3 className="font-bold">Inbox</h3>
             <span className="inline-flex items-center space-x-2">
-              <Link href="/">
-                <a
-                  title="Home"
-                  className="outline-none"
-                >
-                  <RiHome5Line className={`${pathname === '/' ? 'text-tomato-orange' : 'text-zinc-500'} w-6 h-6 transition ease-in-out duration-200 transform hover:scale-90`} />
-                </a>
+              <Link href="/" title="Home" className="outline-none">
+
+                <RiHome5Line className={`${pathname === '/' ? 'text-tomato-orange' : 'text-zinc-500'} w-6 h-6 transition ease-in-out duration-200 transform hover:scale-90`} />
+
               </Link>
               <button
                 title="Discover"
@@ -125,7 +122,7 @@ const Rooms: React.FC<IProps> = ({ user }) => {
                           }
                         </div>
                         <div className="block w-full space-y-1">
-                          <div className="inline-flex items-center space-x-2">
+                          <div className="flex items-center space-x-2">
                             <h3 className="font-light text-sm">{ joined_room.room.name }</h3>
                             {joined_room.room.privacy === 'Private' && <RiLockFill className="w-3 h-3 text-tomato-orange" />}
                           </div>
@@ -137,13 +134,13 @@ const Rooms: React.FC<IProps> = ({ user }) => {
                             : (
                                 <React.Fragment>
                                   {(joined_room.lastChatType === 'JOIN' || joined_room.lastChatType === 'IMAGE') && (
-                                    <div className="inline-block text-xs text-zinc-400 line-clamp-2">
+                                    <div className="block w-full text-xs text-zinc-400 line-clamp-2">
                                       { joined_room.lastChat }
                                     </div>
                                   )}
                                   {joined_room.lastChatType === 'NORMAL' && (
-                                    <div className="inline-block text-xs text-zinc-400 line-clamp-2">
-                                      <span className="text-tomato-orange">{ joined_room.lastSentUserName }: &nbsp;</span>
+                                    <div className="block w-full text-xs text-zinc-400 line-clamp-2">
+                                      <span className="text-zinc-400">{ joined_room.lastSentUserName }: &nbsp;</span>
                                       { joined_room.lastChat }
                                     </div>
                                   )}
@@ -197,10 +194,10 @@ const Rooms: React.FC<IProps> = ({ user }) => {
                         <RiChat3Line className="w-14 h-14" />
                         <h3 className="font-light text-xs">Your inbox is empty.</h3>
                       </div>
-                      <Link href="/discover">
-                        <a className="w-[12rem] p-2 rounded-md text-center text-sm text-white bg-tomato-orange transition ease-in-out duration-200 hover:bg-opacity-80">
+                      <Link
+                        href="/discover"
+                        className="w-[12rem] p-2 rounded-md text-center text-sm text-white bg-tomato-orange transition ease-in-out duration-200 hover:bg-opacity-80">
                           Discover
-                        </a>
                       </Link>
                     </div>
                   </div>
@@ -230,25 +227,25 @@ const Rooms: React.FC<IProps> = ({ user }) => {
                               }
                             </div>
                             <div className="block w-full space-y-1">
-                              <div className="inline-flex items-center space-x-2">
+                              <div className="flex items-center space-x-2">
                                 <h3 className="font-light text-sm">{ joined_room.room.name }</h3>
                                 {joined_room.room.privacy === 'Private' && <RiLockFill className="w-3 h-3 text-tomato-orange" />}
                               </div>
                               {/* check if the last chat is null (if null it will display the room description otherwise, it will displaying the last chat of the room...) */}
                               {joined_room.lastChat === null
                                 ? (
-                                    <h3 className="text-xs text-tomato-orange line-clamp-2">{ joined_room.room.description }</h3>
+                                    <h3 className="text-xs text-zinc-400 line-clamp-2">{ joined_room.room.description }</h3>
                                   )
                                 : (
                                     <React.Fragment>
                                       {(joined_room.lastChatType === 'JOIN' || joined_room.lastChatType === 'IMAGE') && (
-                                        <div className="inline-block text-xs text-zinc-400 line-clamp-2">
+                                        <div className="block w-full text-xs text-zinc-400 line-clamp-2">
                                           { joined_room.lastChat }
                                         </div>
                                       )}
                                       {joined_room.lastChatType === 'NORMAL' && (
-                                        <div className="inline-block text-xs text-zinc-400 line-clamp-2">
-                                          <span className="text-tomato-orange">{ joined_room.lastSentUserName }: &nbsp;</span>
+                                        <div className="block w-full text-xs text-zinc-400 line-clamp-2">
+                                          <span className="text-zinc-400">{ joined_room.lastSentUserName }: &nbsp;</span>
                                           { joined_room.lastChat }
                                         </div>
                                       )}
@@ -286,7 +283,7 @@ const Rooms: React.FC<IProps> = ({ user }) => {
         )}
       </div>
     </div>
-  )
+  );
 }
 
 export default Rooms
