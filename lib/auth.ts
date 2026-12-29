@@ -25,6 +25,12 @@ export const auth = betterAuth({
   advanced: {
     useSecureCookies: process.env.BETTER_AUTH_URL?.startsWith('https://') ?? false
   },
+  account: {
+    // Keep the OAuth state in an encrypted, signed cookie instead of writing it
+    // to D1 before redirecting to Google. This avoids a remote D1 write during
+    // the initial OAuth request while preserving state validation on callback.
+    storeStateStrategy: 'cookie'
+  },
   database: prismaAdapter(prisma, {
     provider: 'sqlite'
   }),
