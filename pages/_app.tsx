@@ -2,7 +2,7 @@ import '../styles/tailwind.css'
 import NextJSProgress from '../utils/NextJSProgress'
 import type { AppProps } from 'next/app'
 import { ThemeProvider } from 'next-themes'
-import { MutationCache, QueryClient, QueryClientProvider } from 'react-query'
+import { MutationCache, QueryClient, QueryClientProvider } from '../lib/reactQueryCompat'
 
 const queryClient = new QueryClient({
   mutationCache: new MutationCache({

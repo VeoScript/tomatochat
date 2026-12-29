@@ -3,7 +3,7 @@ import {
   useInfiniteQuery,
   useMutation,
   useQueryClient
-} from 'react-query'
+} from './reactQueryCompat'
 
 import {
   changeProfile,
@@ -473,7 +473,7 @@ export const useCreateRoomMutation = () => {
     }),
     {
       onSuccess: () => {
-        queryClient.invalidateQueries('rooms')
+        queryClient.invalidateQueries({ queryKey: ['rooms'] })
       }
     }
   )
@@ -493,7 +493,7 @@ export const useUpdateRoomMutation = () => {
     }),
     {
       onSuccess: () => {
-        queryClient.invalidateQueries('rooms')
+        queryClient.invalidateQueries({ queryKey: ['rooms'] })
       }
     }
   )
