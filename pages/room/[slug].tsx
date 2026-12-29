@@ -19,7 +19,7 @@ const RoomSlug: NextPage = () => {
 
   const { data: user, isLoading, isError } = useGetUser(email as string)
 
-  if (status === 'loading' || isLoading) {
+  if (!router.isReady || !roomSlug || status === 'loading' || isLoading || !user) {
     return (
       <LoadingPage />
     )

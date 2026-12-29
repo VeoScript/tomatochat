@@ -13,6 +13,21 @@ interface IProps {
   user: any
 }
 
+type JoinedRoom = {
+  id: string
+  seen: boolean
+  lastChat: string | null
+  lastChatType: string
+  lastSentUserName: string
+  lastSentDate: string
+  room: any
+  index: number
+}
+
+type JoinedRoomPage = {
+  joined_rooms?: JoinedRoom[]
+}
+
 const Rooms: React.FC<IProps> = ({ user }) => {
 
   const seenChat = useSeenChatMutation()
@@ -29,6 +44,8 @@ const Rooms: React.FC<IProps> = ({ user }) => {
   
   const { data: joined_rooms, isLoading, isError, refetch, isFetchingNextPage, fetchNextPage, hasNextPage } = useGetJoinedRooms(userId)
   const { data: searchInbox, isLoading: searchInboxLoading, isError: searchInboxError } = useGetSearchInbox(searchTerm, userId)
+  const joinedRoomPages = (joined_rooms?.pages ?? []) as JoinedRoomPage[]
+  const firstJoinedRoomPage = joinedRoomPages[0]
 
   React.useEffect(() => {
     if (inView && hasNextPage) {
@@ -61,7 +78,7 @@ const Rooms: React.FC<IProps> = ({ user }) => {
               <CreateRoom user={user} />
             </span>
           </div>
-          {joined_rooms?.pages[0].joined_rooms.length > 0 && (
+          {firstJoinedRoomPage && Array.isArray(firstJoinedRoomPage.joined_rooms) && firstJoinedRoomPage.joined_rooms.length > 0 && (
             <div className="flex justify-center w-full">
               <SearchInbox
                 searchTerm={searchTerm}
@@ -187,7 +204,7 @@ const Rooms: React.FC<IProps> = ({ user }) => {
             )}
             {!isLoading && (
               <React.Fragment>
-                {joined_rooms && joined_rooms.pages[0].joined_rooms.length === 0 && (
+                {firstJoinedRoomPage && Array.isArray(firstJoinedRoomPage.joined_rooms) && firstJoinedRoomPage.joined_rooms.length === 0 && (
                   <div className="inline-flex items-center justify-center w-full max-w-full h-full">
                     <div className="flex flex-col items-center w-full space-y-3">
                       <div className="flex flex-col items-center space-y-2 text-zinc-400">
@@ -202,9 +219,9 @@ const Rooms: React.FC<IProps> = ({ user }) => {
                     </div>
                   </div>
                 )}
-                {joined_rooms && joined_rooms.pages.map((page: any, i: number) => (
+                {joinedRoomPages.map((page, i: number) => (
                   <React.Fragment key={i}>
-                    {page.joined_rooms.map((joined_room: { id: string, seen: boolean, lastChat: string, lastChatType: string, lastSentUserName: string, lastSentDate: string, room: any, index: number }) => {
+                    {(Array.isArray(page?.joined_rooms) ? page.joined_rooms : []).map((joined_room: JoinedRoom) => {
                       return (
                         <button
                           key={joined_room.index}

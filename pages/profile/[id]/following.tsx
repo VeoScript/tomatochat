@@ -27,7 +27,7 @@ const FollowingPage: NextPage = () => {
     )
   }
 
-  if (status === 'loading' || userLoading || profileLoading) {
+  if (!router.isReady || status === 'loading' || userLoading || profileLoading || !user || !profile) {
     return (
       <LoadingPage />
     )

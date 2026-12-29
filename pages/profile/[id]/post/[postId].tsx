@@ -6,6 +6,7 @@ import SEO from '../../../../components/SEO'
 import MainLayout from '../../../../layouts/Main'
 import PostURL from '../../../../layouts/Panels/PostURL'
 import ErrorPage from '../../../../layouts/Error'
+import LoadingPage from '../../../../layouts/Loading'
 import { useSession } from '../../../../lib/auth-client'
 import { useGetUser, useGetProfile, useGetUserPost } from '../../../../lib/ReactQuery'
 const PostID: NextPage = () => {
@@ -28,6 +29,10 @@ const PostID: NextPage = () => {
         errorMessage={'Failed to fetch some data. Try to reload the page.'}
       />
     )
+  }
+
+  if (!router.isReady || !postId || !specificPost || !user || !profile) {
+    return <LoadingPage />
   }
   
   return (

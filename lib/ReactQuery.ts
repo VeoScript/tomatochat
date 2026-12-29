@@ -140,7 +140,7 @@ export function useGetRooms() {
       return (await rooms).json()
     },
     {
-      getNextPageParam: (lastPage) => lastPage.nextId ?? false,
+      getNextPageParam: (lastPage) => lastPage.nextId ?? undefined,
     }
   )
 }
@@ -162,18 +162,21 @@ export function useGetRoom(roomSlug: string) {
 export function useGetJoinedRooms(userId: string) {
   return useInfiniteQuery(['joined_rooms', userId], 
     async ({ pageParam = '' }) => {
-      const joined_rooms = fetch(`/api/modules/read/joined-rooms?cursor=${ pageParam }`, {
+      const response = await fetch(`/api/modules/read/joined-rooms?cursor=${ pageParam }`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({ userId })
       })
-      return (await joined_rooms).json()
+      if (!response.ok) {
+        throw new Error(`Failed to fetch joined rooms (${response.status})`)
+      }
+      return response.json()
     },
     {
       enabled: !!userId,
-      getNextPageParam: (lastPage) => lastPage.nextId ?? false,
+      getNextPageParam: (lastPage) => lastPage.nextId ?? undefined,
     }
   )
 }
@@ -230,7 +233,7 @@ export function useGetChats(roomSlug: string) {
         pages: [...chats.pages],
         pageParams: [...chats.pageParams].reverse()
       }),
-      getNextPageParam: (lastPage) => lastPage.nextId ?? false
+      getNextPageParam: (lastPage) => lastPage.nextId ?? undefined
     }
   )
 }
@@ -250,7 +253,7 @@ export function useGetUserPosts(userId: string) {
     },
     {
       enabled: !!userId,
-      getNextPageParam: (lastPage) => lastPage.nextId ?? false,
+      getNextPageParam: (lastPage) => lastPage.nextId ?? undefined,
     }
   )
 }
@@ -282,7 +285,7 @@ export function useGetNewsFeedPosts() {
       return (await get_newsfeed_posts).json()
     },
     {
-      getNextPageParam: (lastPage) => lastPage.nextId ?? false,
+      getNextPageParam: (lastPage) => lastPage.nextId ?? undefined,
     }
   )
 }
@@ -302,7 +305,7 @@ export function useGetPostComments(postId: string) {
     },
     {
       enabled: !!postId,
-      getNextPageParam: (lastPage) => lastPage.nextId ?? false,
+      getNextPageParam: (lastPage) => lastPage.nextId ?? undefined,
     }
   )
 }
@@ -341,7 +344,7 @@ export function useGetBookmarks(userId: string) {
     },
     {
       enabled: !!userId,
-      getNextPageParam: (lastPage) => lastPage.nextId ?? false,
+      getNextPageParam: (lastPage) => lastPage.nextId ?? undefined,
     }
   )
 }
@@ -361,7 +364,7 @@ export function useGetFollowers(profileId: string) {
     },
     {
       enabled: !!profileId,
-      getNextPageParam: (lastPage) => lastPage.nextId ?? false,
+      getNextPageParam: (lastPage) => lastPage.nextId ?? undefined,
     }
   )
 }
@@ -381,7 +384,7 @@ export function useGetFollowing(profileId: string) {
     },
     {
       enabled: !!profileId,
-      getNextPageParam: (lastPage) => lastPage.nextId ?? false,
+      getNextPageParam: (lastPage) => lastPage.nextId ?? undefined,
     }
   )
 }
