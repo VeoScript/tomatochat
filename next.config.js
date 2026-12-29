@@ -1,12 +1,10 @@
 /** @type {import('next').NextConfig} */
 const { initOpenNextCloudflareForDev } = require('@opennextjs/cloudflare')
 
-// The local Next dev server needs Wrangler's Cloudflare runtime. Production
-// builds do not: OpenNext injects the Worker context at runtime, and starting
-// Wrangler here makes CI providers such as Vercel require CLOUDFLARE_API_TOKEN.
-if (process.env.NODE_ENV === 'development') {
-  initOpenNextCloudflareForDev()
-}
+// This must run for both local Next and Vercel's Node runtime. Prisma D1 uses
+// the OpenNext context for every server-side database request, including the
+// Better Auth OAuth callback.
+initOpenNextCloudflareForDev()
 
 const nextConfig = {
   reactStrictMode: true,
