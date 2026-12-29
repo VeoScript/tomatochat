@@ -1,10 +1,11 @@
 /** @type {import('next').NextConfig} */
 const { initOpenNextCloudflareForDev } = require('@opennextjs/cloudflare')
 
-// This must run for both local Next and Vercel's Node runtime. Prisma D1 uses
-// the OpenNext context for every server-side database request, including the
-// Better Auth OAuth callback.
-initOpenNextCloudflareForDev()
+// This hook is for local `next dev`. Cloudflare injects the context itself
+// when the application runs as an OpenNext Worker.
+if (process.env.NODE_ENV === 'development') {
+  initOpenNextCloudflareForDev()
+}
 
 const nextConfig = {
   reactStrictMode: true,
